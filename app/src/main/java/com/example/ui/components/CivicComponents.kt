@@ -19,28 +19,35 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.AccountBalance
+import androidx.compose.material.icons.filled.Balance
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.material.icons.filled.Newspaper
+import androidx.compose.material.icons.filled.OndemandVideo
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.TravelExplore
 import androidx.compose.material.icons.filled.Verified
+import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -72,6 +79,7 @@ import com.example.data.catalog.UsStateInfo
 import com.example.data.catalog.UsStatesCatalog
 import com.example.data.model.CaseStatus
 import com.example.data.model.EmploymentStatus
+import com.example.data.model.EvidentiaryStatus
 import com.example.data.model.IceActivityType
 import com.example.data.model.SourceOrigin
 import com.example.data.model.UserLocation
@@ -206,11 +214,19 @@ fun CivicEmptyStateCard(
     }
 }
 
+private val LIVE_LOOKUP_KEYWORDS = listOf(
+    "police excessive force",
+    "officer OUI",
+    "42 U.S.C. § 1983",
+    "police misconduct",
+)
+
 @Composable
 fun ExpandedStateRecordsSearchCard(
     stateInfo: UsStateInfo,
     searchQuery: String,
     hasNoLocalRecords: Boolean,
+    cityFilter: String? = null,
     includeNeighboringStates: Boolean = false,
     neighborRecordCount: Int = 0,
     onToggleNeighboringStates: ((Boolean) -> Unit)? = null,
@@ -219,6 +235,10 @@ fun ExpandedStateRecordsSearchCard(
     modifier: Modifier = Modifier,
 ) {
     val civic = LocalCivicColors.current
+    var selectedKeyword by remember(stateInfo.code) { mutableStateOf(LIVE_LOOKUP_KEYWORDS.first()) }
+    val activeKeyword = searchQuery.trim().ifBlank { selectedKeyword }
+    val activeCity = cityFilter?.takeIf { it.isNotBlank() }
+
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -227,7 +247,7 @@ fun ExpandedStateRecordsSearchCard(
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(
             width = 1.dp,
-            color = if (hasNoLocalRecords) civic.docketCobalt.copy(alpha = 0.5f) else civic.hairline,
+            color = if (hasNoLocalRecords) civic.docketCobalt.copy(alpha = 0.55f) else civic.hairline,
         ),
     ) {
         Column(
@@ -248,23 +268,37 @@ fun ExpandedStateRecordsSearchCard(
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = if (hasNoLocalRecords) {
-                            "EXPANDED PUBLIC RECORDS SEARCH · ${stateInfo.name.uppercase()}"
-                        } else {
-                            "OFFICIAL ${stateInfo.code} RECORD PORTALS & FOIA"
-                        },
+                        text = "PUBLIC RECORD DISCOVERY & LIVE LOOKUP · ${stateInfo.name.uppercase()}",
                         style = MonoDocketStyle,
                         color = civic.docketCobalt,
                     )
                     Text(
                         text = if (hasNoLocalRecords) {
-                            "No local dossiers indexed for ${stateInfo.name} yet — query official state POST, court dockets, FOIA archives, or neighboring jurisdictions below."
+                            "Query official ${stateInfo.name} POST/MCJA oversight, federal RECAP dockets, FOAA/FOIA releases, investigative press archives, and bystander video channels directly."
                         } else {
-                            "Cross-verify ${stateInfo.name} entries directly in state POST & court portals."
+                            "Expand beyond local dossiers with live pre-formatted ${stateInfo.name} court, POST, FOIA, news, and video lookups."
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = "LIVE LOOKUP KEYWORD PRESET",
+                    style = MonoDocketStyle,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(LIVE_LOOKUP_KEYWORDS) { kw ->
+                        FilterChip(
+                            selected = selectedKeyword == kw && searchQuery.isBlank(),
+                            onClick = { selectedKeyword = kw },
+                            label = { Text(kw) },
+                            modifier = Modifier.testTag("live_kw_${kw.hashCode()}"),
+                        )
+                    }
                 }
             }
 
@@ -328,45 +362,108 @@ fun ExpandedStateRecordsSearchCard(
 
             HorizontalDivider(thickness = 1.dp, color = civic.hairline.copy(alpha = 0.7f))
 
-            // Official State Portals
+            // 1. State POST / Decertification & USA TODAY National Archive
             PortalLookupRow(
-                icon = Icons.Filled.Verified,
+                icon = Icons.Filled.VerifiedUser,
                 iconTint = civic.verifiedInk,
-                badge = "STATE POST / LICENSING",
+                badge = "STATE POST / DECERTIFICATION PORTAL",
                 title = stateInfo.postAgencyName,
-                subtitle = "Search decertifications & official officer discipline",
+                subtitle = "Official certification revocations, suspensions & voluntary surrenders",
                 onClick = { onOpenUrl(stateInfo.postPortalUrl) },
                 testTag = "portal_post_${stateInfo.code}",
             )
 
             PortalLookupRow(
+                icon = Icons.Filled.Storage,
+                iconTint = civic.databaseInk,
+                badge = "NATIONAL DECERTIFICATION ARCHIVE",
+                title = "USA TODAY National Police Misconduct Archive",
+                subtitle = "Cross-check multistate POST decertifications & disciplinary filings",
+                onClick = { onOpenUrl(stateInfo.ndiSearchUrl()) },
+                testTag = "portal_ndi_${stateInfo.code}",
+            )
+
+            // 2. Court & Docket Search (CourtListener RECAP + State Judicial Portal)
+            PortalLookupRow(
+                icon = Icons.Filled.Gavel,
+                iconTint = civic.docketCobalt,
+                badge = "FEDERAL RECAP DOCKETS · COURTLISTENER",
+                title = "CourtListener RECAP: \"$activeKeyword\" (${stateInfo.code})",
+                subtitle = "Live pre-filled federal civil rights (§ 1983) & criminal docket query",
+                onClick = { onOpenUrl(stateInfo.courtListenerSearchUrl(activeKeyword, activeCity)) },
+                testTag = "portal_courtlistener_${stateInfo.code}",
+            )
+
+            PortalLookupRow(
                 icon = Icons.Filled.AccountBalance,
                 iconTint = civic.docketCobalt,
-                badge = "COURT DOCKET PORTAL",
+                badge = "STATE JUDICIAL PORTAL",
                 title = stateInfo.courtPortalName,
                 subtitle = "Look up criminal & civil court filings in ${stateInfo.name}",
                 onClick = { onOpenUrl(stateInfo.courtPortalUrl) },
                 testTag = "portal_court_${stateInfo.code}",
             )
 
+            // 3. Investigative News & FOAA/FOIA Aggregators
             PortalLookupRow(
                 icon = Icons.Filled.Description,
                 iconTint = civic.communityInk,
-                badge = "OPEN RECORDS / FOIA",
-                title = stateInfo.publicRecordsLaw,
-                subtitle = "Browse MuckRock FOIA releases for ${stateInfo.name}",
-                onClick = { onOpenUrl(stateInfo.muckRockSearchUrl()) },
+                badge = "OPEN RECORDS / FOAA & FOIA ARCHIVE",
+                title = "MuckRock FOIA: ${stateInfo.publicRecordsLaw}",
+                subtitle = "Pre-filtered public records releases for ${stateInfo.name} (\"$activeKeyword\")",
+                onClick = { onOpenUrl(stateInfo.muckRockSearchUrl(activeKeyword, activeCity)) },
                 testTag = "portal_foia_${stateInfo.code}",
             )
 
+            if (stateInfo.code == "ME") {
+                PortalLookupRow(
+                    icon = Icons.Filled.Newspaper,
+                    iconTint = civic.verifiedInk,
+                    badge = "MAINE INVESTIGATIVE JOURNALISM ARCHIVE",
+                    title = "Bangor Daily News & Press Herald · \"Misconduct Concealed\"",
+                    subtitle = "Search Maine FOAA police discipline & county sheriff investigations",
+                    onClick = { onOpenUrl(stateInfo.bangorDailyNewsSearchUrl(activeKeyword)) },
+                    testTag = "portal_me_bdn",
+                )
+                PortalLookupRow(
+                    icon = Icons.Filled.Newspaper,
+                    iconTint = civic.docketCobalt,
+                    badge = "PORTLAND PRESS HERALD ARCHIVE",
+                    title = "Portland Press Herald: \"$activeKeyword\"",
+                    subtitle = "Cumberland, York & Maine State Police public records reporting",
+                    onClick = { onOpenUrl(stateInfo.pressHeraldSearchUrl(activeKeyword)) },
+                    testTag = "portal_me_pph",
+                )
+            } else {
+                PortalLookupRow(
+                    icon = Icons.Filled.Newspaper,
+                    iconTint = civic.verifiedInk,
+                    badge = "INVESTIGATIVE NEWS & PULITZER ARCHIVES",
+                    title = "Investigative Press Search: ${stateInfo.name} · \"$activeKeyword\"",
+                    subtitle = "Local newspaper FOIA investigations, settlements & IA releases",
+                    onClick = { onOpenUrl(stateInfo.investigativeNewsSearchUrl(activeKeyword, activeCity)) },
+                    testTag = "portal_news_${stateInfo.code}",
+                )
+            }
+
             PortalLookupRow(
-                icon = Icons.Filled.Storage,
-                iconTint = civic.databaseInk,
-                badge = "NATIONAL ACCOUNTABILITY DATABASES",
-                title = "Search ${stateInfo.name} on Brady List / Giglio",
-                subtitle = if (searchQuery.isNotBlank()) "Pre-filled with \"$searchQuery\"" else "Cross-check national prosecutor disclosure lists",
-                onClick = { onOpenUrl(stateInfo.bradyListSearchUrl(searchQuery)) },
-                testTag = "portal_brady_${stateInfo.code}",
+                icon = Icons.Filled.Forum,
+                iconTint = civic.communityInk,
+                badge = "LOCAL COMMUNITY THREADS · REDDIT",
+                title = "Reddit ${stateInfo.name} Police Accountability Threads",
+                subtitle = "Filtered by ${stateInfo.name}${activeCity?.let { " · $it" } ?: ""} & \"$activeKeyword\"",
+                onClick = { onOpenUrl(stateInfo.redditSearchUrl(activeKeyword, activeCity)) },
+                testTag = "portal_reddit_${stateInfo.code}",
+            )
+
+            PortalLookupRow(
+                icon = Icons.Filled.OndemandVideo,
+                iconTint = civic.alertInk,
+                badge = "BODYCAM & AUDIT CHANNELS · YOUTUBE",
+                title = "YouTube ${stateInfo.name} Bodycam & Bystander Archive",
+                subtitle = "Live search for released bodycam & First-Amendment audit footage",
+                onClick = { onOpenUrl(stateInfo.youtubeAuditSearchUrl(activeKeyword, activeCity)) },
+                testTag = "portal_youtube_${stateInfo.code}",
             )
 
             Row(
@@ -374,10 +471,12 @@ fun ExpandedStateRecordsSearchCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OutlinedButton(
-                    onClick = { onOpenUrl(stateInfo.openOversightSearchUrl()) },
-                    modifier = Modifier.weight(1f),
+                    onClick = { onOpenUrl(stateInfo.bradyListSearchUrl(searchQuery)) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("portal_brady_${stateInfo.code}"),
                 ) {
-                    Text("OpenOversight", maxLines = 1)
+                    Text("Brady / Giglio", maxLines = 1)
                 }
                 Button(
                     onClick = onSubmitForState,
@@ -385,7 +484,7 @@ fun ExpandedStateRecordsSearchCard(
                         .weight(1f)
                         .testTag("portal_submit_first_${stateInfo.code}"),
                 ) {
-                    Text("Add ${stateInfo.code} Record", maxLines = 1)
+                    Text("Add / Import ${stateInfo.code}", maxLines = 1)
                 }
             }
         }
@@ -540,6 +639,56 @@ fun CaseStatusBadge(status: CaseStatus) {
         containerColor = bg,
         icon = Icons.Filled.Gavel,
     )
+}
+
+@Composable
+fun EvidentiaryStatusBadge(
+    status: EvidentiaryStatus,
+    showSubtitleTag: Boolean = true,
+    modifier: Modifier = Modifier,
+) {
+    val civic = LocalCivicColors.current
+    val (ink, bg, icon) = when (status) {
+        EvidentiaryStatus.CONVICTED_DECERTIFIED ->
+            Triple(civic.alertInk, civic.alertSurface, Icons.Filled.VerifiedUser)
+        EvidentiaryStatus.SUBSTANTIATED_SETTLED ->
+            Triple(civic.verifiedInk, civic.verifiedSurface, Icons.Filled.Verified)
+        EvidentiaryStatus.PENDING_INDICTED ->
+            Triple(civic.communityInk, civic.communitySurface, Icons.Filled.Balance)
+        EvidentiaryStatus.VERIFIED_NEWS_ACCUSATION ->
+            Triple(civic.databaseInk, civic.databaseSurface, Icons.Filled.Newspaper)
+    }
+
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            StatusPill(
+                text = "${status.label} · ${status.badgeSubtitle}",
+                inkColor = ink,
+                containerColor = bg,
+                icon = icon,
+            )
+        }
+        if (showSubtitleTag && status == EvidentiaryStatus.PENDING_INDICTED) {
+            Surface(
+                shape = RoundedCornerShape(4.dp),
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                border = BorderStroke(1.dp, civic.communityInk.copy(alpha = 0.35f)),
+            ) {
+                Text(
+                    text = "LEGAL NOTICE: PRESUMED INNOCENT PENDING TRIAL",
+                    style = MonoDocketStyle,
+                    color = civic.communityInk,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                )
+            }
+        }
+    }
 }
 
 private data class OriginVisualStyle(

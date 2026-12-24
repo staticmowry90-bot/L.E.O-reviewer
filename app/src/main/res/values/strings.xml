@@ -18,7 +18,7 @@
     <string name="location_permission_rationale">Allow approximate location to highlight local officer dockets and nearby ICE activity alerts. You can always browse manually without sharing location.</string>
 
     <!-- Directory -->
-    <string name="search_officers_hint">Search name, badge #, department, or docket…</string>
+    <string name="search_officers_hint">Search name, badge #, department, city, or ZIP…</string>
     <string name="filter_local_only">Local Focus</string>
     <string name="filter_all_states">National</string>
     <string name="filter_verified_only">Verified Court/FOIA Only</string>

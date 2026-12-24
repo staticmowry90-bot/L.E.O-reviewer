@@ -61,6 +61,7 @@ import com.example.data.model.SourceOrigin
 import com.example.ui.components.BadgeNumberPlate
 import com.example.ui.components.CaseStatusBadge
 import com.example.ui.components.EmploymentStatusBadge
+import com.example.ui.components.EvidentiaryStatusBadge
 import com.example.ui.components.SourceLinkCard
 import com.example.ui.components.openExternalUrl
 import com.example.ui.theme.LocalCivicColors
@@ -290,6 +291,14 @@ private fun OfficerHeaderDossierCard(
                 )
             }
 
+            officer.highestVerificationStatus?.let { topVerification ->
+                EvidentiaryStatusBadge(
+                    status = topVerification,
+                    showSubtitleTag = false,
+                    modifier = Modifier.testTag("profile_top_verification_badge"),
+                )
+            }
+
             HorizontalDivider(thickness = 1.dp, color = civic.hairline)
 
             // 3-tier Provenance Metrics
@@ -421,6 +430,12 @@ private fun IncidentLogCard(
                 Spacer(Modifier.width(8.dp))
                 CaseStatusBadge(status = incident.caseStatus)
             }
+
+            EvidentiaryStatusBadge(
+                status = incident.verificationStatus,
+                showSubtitleTag = true,
+                modifier = Modifier.testTag("incident_verification_badge_${incident.id}"),
+            )
 
             Text(
                 text = incident.title,

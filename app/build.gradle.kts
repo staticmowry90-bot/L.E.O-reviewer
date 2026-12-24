@@ -16,8 +16,8 @@ android {
     applicationId = "com.aistudio.leoreviewer.kqrmvx"
     minSdk = 24
     targetSdk = 37
-    versionCode = 1
-    versionName = "1.0"
+    versionCode = 4
+    versionName = "4.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

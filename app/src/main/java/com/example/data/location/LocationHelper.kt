@@ -73,6 +73,8 @@ object LocationHelper {
                     UserLocation(
                         city = nearest.primaryCity,
                         stateCode = nearest.code,
+                        latitude = location.latitude,
+                        longitude = location.longitude,
                         isAutoDetected = true,
                     )
                 } else {
@@ -102,13 +104,15 @@ object LocationHelper {
             } ?: return null
 
             val stateInfo = address.adminArea?.let { UsStatesCatalog.findByNameOrCode(it) }
-                ?: address.postalCode?.let { UsStatesCatalog.findByZip(it) }
+                ?: address.postalCode?.let { UsStatesCatalog.findByZipOrNearest(it) }
                 ?: return null
 
             UserLocation(
                 city = address.locality ?: address.subAdminArea ?: stateInfo.primaryCity,
                 stateCode = stateInfo.code,
-                zipCode = address.postalCode?.take(5),
+                zipCode = address.postalCode?.filter { it.isDigit() }?.take(5)?.takeIf { it.length == 5 },
+                latitude = latitude,
+                longitude = longitude,
                 isAutoDetected = true,
             )
         } catch (_: Exception) {

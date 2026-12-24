@@ -20,8 +20,41 @@ data class UsStateInfo(
     val publicRecordsLaw: String,
     val neighborStates: List<String>,
 ) {
-    fun muckRockSearchUrl(): String =
-        "https://www.muckrock.com/foi/list/?q=${Uri.encode("$name police misconduct")}"
+    fun muckRockSearchUrl(query: String = "", city: String? = null): String {
+        val parts = listOfNotNull(name, city?.takeIf { it.isNotBlank() }, query.takeIf { it.isNotBlank() } ?: "police misconduct")
+            .joinToString(" ")
+        return "https://www.muckrock.com/foi/list/?q=${Uri.encode(parts)}"
+    }
+
+    fun courtListenerSearchUrl(keyword: String = "police excessive force", city: String? = null): String {
+        val parts = listOfNotNull("\"$keyword\"", name, city?.takeIf { it.isNotBlank() })
+            .joinToString(" ")
+        return "https://www.courtlistener.com/?q=${Uri.encode(parts)}&type=r"
+    }
+
+    fun investigativeNewsSearchUrl(keyword: String = "police misconduct", city: String? = null): String {
+        val parts = listOfNotNull(name, city?.takeIf { it.isNotBlank() }, keyword, "FOIA OR misconduct OR settlement")
+            .joinToString(" ")
+        return "https://news.google.com/search?q=${Uri.encode(parts)}"
+    }
+
+    fun bangorDailyNewsSearchUrl(keyword: String = "police misconduct"): String =
+        "https://www.bangordailynews.com/?s=${Uri.encode(keyword)}"
+
+    fun pressHeraldSearchUrl(keyword: String = "police misconduct"): String =
+        "https://www.pressherald.com/?s=${Uri.encode(keyword)}"
+
+    fun redditSearchUrl(keyword: String = "police misconduct", city: String? = null): String {
+        val parts = listOfNotNull(name, city?.takeIf { it.isNotBlank() }, keyword)
+            .joinToString(" ")
+        return "https://www.reddit.com/search/?q=${Uri.encode(parts)}"
+    }
+
+    fun youtubeAuditSearchUrl(keyword: String = "police bodycam", city: String? = null): String {
+        val parts = listOfNotNull(name, city?.takeIf { it.isNotBlank() }, "$keyword OR audit")
+            .joinToString(" ")
+        return "https://www.youtube.com/results?search_query=${Uri.encode(parts)}"
+    }
 
     fun bradyListSearchUrl(query: String = ""): String {
         val q = if (query.isNotBlank()) "$query $name" else name
@@ -423,6 +456,20 @@ object UsStatesCatalog {
         return allStates.firstOrNull { numeric in it.zipMin..it.zipMax }
     }
 
+    fun findByZipOrNearest(zip: String): UsStateInfo? {
+        findByZip(zip)?.let { return it }
+        val digits = zip.filter { it.isDigit() }
+        if (digits.length < 5) return null
+        val numeric = digits.take(5).toIntOrNull() ?: return null
+        return allStates.minByOrNull { state ->
+            when {
+                numeric < state.zipMin -> state.zipMin - numeric
+                numeric > state.zipMax -> numeric - state.zipMax
+                else -> 0
+            }
+        }
+    }
+
     fun searchSuggestions(query: String): List<LocationSuggestion> {
         val q = query.trim()
         if (q.isEmpty()) {
@@ -441,16 +488,20 @@ object UsStatesCatalog {
         if (q.all { it.isDigit() } && q.length >= 3) {
             val paddedMin = q.padEnd(5, '0').toIntOrNull()
             if (paddedMin != null) {
-                allStates.filter { state ->
+                val zipMatchedStates = allStates.filter { state ->
                     val stateZipMinStr = state.zipMin.toString().padStart(5, '0')
                     val stateZipMaxStr = state.zipMax.toString().padStart(5, '0')
                     paddedMin in state.zipMin..state.zipMax ||
                         stateZipMinStr.startsWith(q) ||
                         stateZipMaxStr.startsWith(q)
-                }.forEach { state ->
+                }
+                val resolvedStates = zipMatchedStates.ifEmpty {
+                    listOfNotNull(if (q.length == 5) findByZipOrNearest(q) else null)
+                }
+                resolvedStates.forEach { state ->
                     results.add(
                         LocationSuggestion(
-                            city = state.primaryCity,
+                            city = if (q.length == 5) null else state.primaryCity,
                             stateCode = state.code,
                             stateName = state.name,
                             zipHint = if (q.length == 5) q else state.zipMin.toString().padStart(5, '0'),
@@ -498,6 +549,7 @@ data class LocationSuggestion(
         get() = when {
             city != null && zipHint != null -> "$city, $stateCode ($zipHint)"
             city != null -> "$city, $stateCode"
+            zipHint != null -> "ZIP $zipHint · $stateName ($stateCode)"
             else -> "$stateName ($stateCode) — Statewide"
         }
 }

@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,7 +18,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.UploadFile
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -24,7 +30,11 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -35,13 +45,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.data.model.CaseStatus
+import com.example.data.model.EvidentiaryStatus
 import com.example.data.model.IceActivityType
 import com.example.data.model.IncidentCategory
 import com.example.data.model.SourceOrigin
+import com.example.data.repository.BulkRecordImporter
 import com.example.ui.theme.LocalCivicColors
 import com.example.ui.theme.MonoDocketStyle
 import com.example.ui.viewmodel.CaptchaChallenge
@@ -85,6 +98,7 @@ fun SubmitRecordBottomSheet(
         incidentTitle: String,
         docketNumber: String,
         caseStatus: CaseStatus,
+        verificationStatus: EvidentiaryStatus,
         summary: String,
         sourceOrigin: SourceOrigin,
         sourceTitle: String,
@@ -104,6 +118,7 @@ fun SubmitRecordBottomSheet(
         incidentTitle: String,
         docketNumber: String,
         caseStatus: CaseStatus,
+        verificationStatus: EvidentiaryStatus,
         summary: String,
         sourceOrigin: SourceOrigin,
         sourceTitle: String,
@@ -112,9 +127,19 @@ fun SubmitRecordBottomSheet(
         captchaAnswer: String,
         onError: (String) -> Unit,
     ) -> Unit,
+    onSubmitBulkImport: (
+        rawPayload: String,
+        tagAsCommunityQueue: Boolean,
+        captchaAnswer: String,
+        onError: (String) -> Unit,
+    ) -> Unit,
 ) {
+    val context = LocalContext.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val civic = LocalCivicColors.current
+
+    // 0 = Single Record, 1 = Import Public Records (CSV / JSON)
+    var activeTab by remember { mutableStateOf(0) }
 
     // Officer fields
     var fullName by remember { mutableStateOf("") }
@@ -133,6 +158,8 @@ fun SubmitRecordBottomSheet(
     var incidentTitle by remember { mutableStateOf("") }
     var docketNumber by remember { mutableStateOf("") }
     var caseStatus by remember { mutableStateOf(CaseStatus.PENDING) }
+    var verificationStatus by remember { mutableStateOf(EvidentiaryStatus.PENDING_INDICTED) }
+    var userManuallyPickedVerification by remember { mutableStateOf(false) }
     var summary by remember { mutableStateOf("") }
 
     // Source link fields
@@ -141,9 +168,38 @@ fun SubmitRecordBottomSheet(
     var sourcePublisher by remember { mutableStateOf("") }
     var sourceUrl by remember { mutableStateOf("") }
 
+    // Bulk import fields
+    var rawImportPayload by remember { mutableStateOf("") }
+    var importedFileName by remember { mutableStateOf<String?>(null) }
+    var tagAsCommunityQueue by remember { mutableStateOf(false) }
+
     // Anti-spam verification
     var captchaAnswer by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+
+    // Zero-permission SAF document picker (Play Policy compliant — no READ_EXTERNAL_STORAGE)
+    val documentPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) {
+            try {
+                val text = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                if (!text.isNullOrBlank()) {
+                    rawImportPayload = text
+                    importedFileName = uri.lastPathSegment?.substringAfterLast('/') ?: "selected_file"
+                    errorMessage = null
+                } else {
+                    errorMessage = "The selected file is empty."
+                }
+            } catch (_: Exception) {
+                errorMessage = "Could not read selected file. Try pasting CSV or JSON text directly."
+            }
+        }
+    }
+
+    val bulkPreview = remember(rawImportPayload) {
+        if (rawImportPayload.isBlank()) null else BulkRecordImporter.parse(rawImportPayload)
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -159,158 +215,372 @@ fun SubmitRecordBottomSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                text = when (target) {
-                    is RecordSubmissionTarget.AttachLinkToIncident -> "Attach Public Record / Link"
-                    is RecordSubmissionTarget.NewIncidentForOfficer -> "Log Incident for ${target.officerName}"
-                    is RecordSubmissionTarget.NewOfficerDossier -> "Submit Officer Record / Link"
+                text = if (activeTab == 1) {
+                    "Import Public Records (CSV / JSON)"
+                } else {
+                    when (target) {
+                        is RecordSubmissionTarget.AttachLinkToIncident -> "Attach Public Record / Link"
+                        is RecordSubmissionTarget.NewIncidentForOfficer -> "Log Incident for ${target.officerName}"
+                        is RecordSubmissionTarget.NewOfficerDossier -> "Submit Officer Record / Link"
+                    }
                 },
                 style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
 
-            Text(
-                text = when (target) {
-                    is RecordSubmissionTarget.AttachLinkToIncident ->
-                        "Attaching reference to: \"${target.incidentTitle}\". No account required; submissions are labeled Community Submitted."
-                    else ->
-                        "No login required. Provide objective, verifiable public docket or media links. All user contributions are clearly labeled."
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            if (target is RecordSubmissionTarget.NewOfficerDossier) {
-                Text("OFFICER IDENTIFICATION", style = MonoDocketStyle, color = MaterialTheme.colorScheme.primary)
-                OutlinedTextField(
-                    value = fullName,
-                    onValueChange = { fullName = it },
-                    label = { Text("Officer Full Name *") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("submit_officer_name"),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = badgeNumber,
-                        onValueChange = { badgeNumber = it },
-                        label = { Text("Badge #") },
-                        singleLine = true,
-                        modifier = Modifier.weight(1f).testTag("submit_badge_number"),
-                    )
-                    OutlinedTextField(
-                        value = stateCode,
-                        onValueChange = { stateCode = it.uppercase().take(2) },
-                        label = { Text("State (e.g. TX) *") },
-                        singleLine = true,
-                        modifier = Modifier.weight(1f).testTag("submit_state_code"),
-                    )
+            SingleChoiceSegmentedButtonRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("submit_modal_mode_tabs"),
+            ) {
+                SegmentedButton(
+                    selected = activeTab == 0,
+                    onClick = {
+                        activeTab = 0
+                        errorMessage = null
+                    },
+                    shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                    icon = { Icon(Icons.Filled.EditNote, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                    modifier = Modifier.testTag("tab_single_record"),
+                ) {
+                    Text("Single Record", maxLines = 1)
                 }
-                OutlinedTextField(
-                    value = department,
-                    onValueChange = { department = it },
-                    label = { Text("Department / Agency *") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("submit_department"),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = city,
-                        onValueChange = { city = it },
-                        label = { Text("City *") },
-                        singleLine = true,
-                        modifier = Modifier.weight(1.3f).testTag("submit_city"),
-                    )
-                    OutlinedTextField(
-                        value = zipCode,
-                        onValueChange = { zipCode = it.filter { c -> c.isDigit() }.take(5) },
-                        label = { Text("ZIP") },
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        modifier = Modifier.weight(1f),
-                    )
+                SegmentedButton(
+                    selected = activeTab == 1,
+                    onClick = {
+                        activeTab = 1
+                        errorMessage = null
+                    },
+                    shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                    icon = { Icon(Icons.Filled.UploadFile, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                    modifier = Modifier.testTag("tab_import_public_records"),
+                ) {
+                    Text("Import Public Records", maxLines = 1)
                 }
             }
 
-            if (target !is RecordSubmissionTarget.AttachLinkToIncident) {
-                Text("INCIDENT DETAILS", style = MonoDocketStyle, color = MaterialTheme.colorScheme.primary)
+            if (activeTab == 0) {
+                Text(
+                    text = when (target) {
+                        is RecordSubmissionTarget.AttachLinkToIncident ->
+                            "Attaching reference to: \"${target.incidentTitle}\". No account required; submissions are labeled Community Submitted."
+                        else ->
+                            "No login required. Provide objective, verifiable public docket or media links. All user contributions are clearly labeled."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                if (target is RecordSubmissionTarget.NewOfficerDossier) {
+                    Text("OFFICER IDENTIFICATION", style = MonoDocketStyle, color = MaterialTheme.colorScheme.primary)
+                    OutlinedTextField(
+                        value = fullName,
+                        onValueChange = { fullName = it },
+                        label = { Text("Officer Full Name *") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().testTag("submit_officer_name"),
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedTextField(
+                            value = badgeNumber,
+                            onValueChange = { badgeNumber = it },
+                            label = { Text("Badge #") },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f).testTag("submit_badge_number"),
+                        )
+                        OutlinedTextField(
+                            value = stateCode,
+                            onValueChange = { stateCode = it.uppercase().take(2) },
+                            label = { Text("State (e.g. ME) *") },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f).testTag("submit_state_code"),
+                        )
+                    }
+                    OutlinedTextField(
+                        value = department,
+                        onValueChange = { department = it },
+                        label = { Text("Department / Agency *") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().testTag("submit_department"),
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedTextField(
+                            value = city,
+                            onValueChange = { city = it },
+                            label = { Text("City *") },
+                            singleLine = true,
+                            modifier = Modifier.weight(1.3f).testTag("submit_city"),
+                        )
+                        OutlinedTextField(
+                            value = zipCode,
+                            onValueChange = { zipCode = it.filter { c -> c.isDigit() }.take(5) },
+                            label = { Text("ZIP") },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+
+                if (target !is RecordSubmissionTarget.AttachLinkToIncident) {
+                    Text("INCIDENT DETAILS", style = MonoDocketStyle, color = MaterialTheme.colorScheme.primary)
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(IncidentCategory.entries) { cat ->
+                            FilterChip(
+                                selected = category == cat,
+                                onClick = { category = cat },
+                                label = { Text(cat.shortLabel) },
+                            )
+                        }
+                    }
+                    OutlinedTextField(
+                        value = incidentTitle,
+                        onValueChange = { incidentTitle = it },
+                        label = { Text("Incident Headline *") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().testTag("submit_incident_title"),
+                    )
+                    OutlinedTextField(
+                        value = docketNumber,
+                        onValueChange = { docketNumber = it },
+                        label = { Text("Court Docket / IA Case # (optional)") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Text("Case Status", style = MaterialTheme.typography.labelMedium)
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(CaseStatus.entries) { status ->
+                            FilterChip(
+                                selected = caseStatus == status,
+                                onClick = {
+                                    caseStatus = status
+                                    if (!userManuallyPickedVerification) {
+                                        verificationStatus = EvidentiaryStatus.infer(
+                                            explicitKey = null,
+                                            caseStatus = status,
+                                        )
+                                    }
+                                },
+                                label = { Text(status.label) },
+                            )
+                        }
+                    }
+
+                    Text("Evidentiary Verification Standard", style = MaterialTheme.typography.labelMedium)
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(EvidentiaryStatus.entries) { tier ->
+                            FilterChip(
+                                selected = verificationStatus == tier,
+                                onClick = {
+                                    verificationStatus = tier
+                                    userManuallyPickedVerification = true
+                                },
+                                label = { Text(tier.label) },
+                                modifier = Modifier.testTag("submit_verif_${tier.name.lowercase()}"),
+                            )
+                        }
+                    }
+                    EvidentiaryStatusBadge(
+                        status = verificationStatus,
+                        showSubtitleTag = true,
+                    )
+
+                    OutlinedTextField(
+                        value = summary,
+                        onValueChange = { summary = it },
+                        label = { Text("Objective Factual Summary *") },
+                        minLines = 3,
+                        modifier = Modifier.fillMaxWidth().testTag("submit_summary"),
+                    )
+                }
+
+                Text("SUPPORTING SOURCE REFERENCE", style = MonoDocketStyle, color = MaterialTheme.colorScheme.primary)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    items(IncidentCategory.entries) { cat ->
+                    items(SourceOrigin.entries) { origin ->
                         FilterChip(
-                            selected = category == cat,
-                            onClick = { category = cat },
-                            label = { Text(cat.shortLabel) },
+                            selected = sourceOrigin == origin,
+                            onClick = { sourceOrigin = origin },
+                            label = { Text(origin.shortLabel) },
                         )
                     }
                 }
                 OutlinedTextField(
-                    value = incidentTitle,
-                    onValueChange = { incidentTitle = it },
-                    label = { Text("Incident Headline *") },
+                    value = sourceTitle,
+                    onValueChange = { sourceTitle = it },
+                    label = {
+                        Text(
+                            if (target is RecordSubmissionTarget.AttachLinkToIncident) "Document / Link Title *"
+                            else "Reference Title (optional)"
+                        )
+                    },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("submit_incident_title"),
+                    modifier = Modifier.fillMaxWidth().testTag("submit_source_title"),
                 )
                 OutlinedTextField(
-                    value = docketNumber,
-                    onValueChange = { docketNumber = it },
-                    label = { Text("Court Docket / IA Case # (optional)") },
+                    value = sourcePublisher,
+                    onValueChange = { sourcePublisher = it },
+                    label = { Text("Publisher / Court / Platform (e.g. MCJA, BDN, PACER)") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Text("Case Status", style = MaterialTheme.typography.labelMedium)
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    items(CaseStatus.entries) { status ->
-                        FilterChip(
-                            selected = caseStatus == status,
-                            onClick = { caseStatus = status },
-                            label = { Text(status.label) },
-                        )
+                OutlinedTextField(
+                    value = sourceUrl,
+                    onValueChange = { sourceUrl = it },
+                    label = { Text("Reference URL (https://…) *") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+                    modifier = Modifier.fillMaxWidth().testTag("submit_source_url"),
+                )
+            } else {
+                // Bulk Import Tab (CSV / JSON) — Zero Account Required
+                Text(
+                    text = "Upload or paste structured CSV/JSON spreadsheets from FOAA/FOIA releases, MCJA/POST rosters, or news archives. Every row MUST include a valid source_url citation.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Button(
+                        onClick = {
+                            documentPickerLauncher.launch(
+                                arrayOf(
+                                    "text/csv",
+                                    "text/comma-separated-values",
+                                    "application/json",
+                                    "text/plain",
+                                    "*/*",
+                                )
+                            )
+                        },
+                        modifier = Modifier
+                            .weight(1.3f)
+                            .testTag("bulk_pick_file_btn"),
+                    ) {
+                        Icon(Icons.Filled.UploadFile, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Upload CSV / JSON", maxLines = 1)
                     }
                 }
-                OutlinedTextField(
-                    value = summary,
-                    onValueChange = { summary = it },
-                    label = { Text("Objective Factual Summary *") },
-                    minLines = 3,
-                    modifier = Modifier.fillMaxWidth().testTag("submit_summary"),
-                )
-            }
 
-            Text("SUPPORTING SOURCE REFERENCE", style = MonoDocketStyle, color = MaterialTheme.colorScheme.primary)
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                items(SourceOrigin.entries) { origin ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    OutlinedButton(
+                        onClick = {
+                            rawImportPayload = BulkRecordImporter.SAMPLE_CSV_TEMPLATE
+                            importedFileName = "maine_foaa_sample.csv"
+                            errorMessage = null
+                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("bulk_load_sample_csv"),
+                    ) {
+                        Text("Load Sample CSV", maxLines = 1)
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            rawImportPayload = BulkRecordImporter.SAMPLE_JSON_TEMPLATE
+                            importedFileName = "maine_mcja_sample.json"
+                            errorMessage = null
+                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("bulk_load_sample_json"),
+                    ) {
+                        Text("Load Sample JSON", maxLines = 1)
+                    }
+                }
+
+                if (!importedFileName.isNullOrBlank()) {
+                    Text(
+                        text = "LOADED SOURCE: $importedFileName",
+                        style = MonoDocketStyle,
+                        color = civic.docketCobalt,
+                    )
+                }
+
+                OutlinedTextField(
+                    value = rawImportPayload,
+                    onValueChange = { rawImportPayload = it },
+                    label = { Text("Paste CSV or JSON rows (requires source_url column) *") },
+                    minLines = 5,
+                    maxLines = 10,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("bulk_import_payload_input"),
+                )
+
+                Text(
+                    text = "Required columns: officer_name, department, state_code, incident_title, source_url. Optional: badge_number, city, zip_code, category, date, docket_number, case_status, verification_status, summary, source_publisher.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                if (bulkPreview != null) {
+                    val hasValid = bulkPreview.validRows.isNotEmpty()
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("bulk_import_preview_card"),
+                        shape = RoundedCornerShape(8.dp),
+                        color = if (hasValid) civic.verifiedSurface else civic.alertSurface,
+                        border = BorderStroke(
+                            1.dp,
+                            if (hasValid) civic.verifiedInk.copy(alpha = 0.35f) else civic.alertInk.copy(alpha = 0.35f),
+                        ),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Icon(
+                                    imageVector = if (hasValid) Icons.Filled.CheckCircle else Icons.Filled.Warning,
+                                    contentDescription = null,
+                                    tint = if (hasValid) civic.verifiedInk else civic.alertInk,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                                Text(
+                                    text = "${bulkPreview.formatDetected} · ${bulkPreview.validRows.size} valid row(s) ready" +
+                                        if (bulkPreview.rowErrors.isNotEmpty()) " · ${bulkPreview.rowErrors.size} skipped" else "",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = if (hasValid) civic.verifiedInk else civic.alertInk,
+                                )
+                            }
+                            bulkPreview.rowErrors.take(3).forEach { err ->
+                                Text(
+                                    text = "• $err",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = civic.alertInk,
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Text("IMPORT DESTINATION", style = MonoDocketStyle, color = MaterialTheme.colorScheme.primary)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(
-                        selected = sourceOrigin == origin,
-                        onClick = { sourceOrigin = origin },
-                        label = { Text(origin.shortLabel) },
+                        selected = !tagAsCommunityQueue,
+                        onClick = { tagAsCommunityQueue = false },
+                        label = { Text("Local Ledger (Direct)") },
+                        modifier = Modifier.testTag("bulk_dest_local"),
+                    )
+                    FilterChip(
+                        selected = tagAsCommunityQueue,
+                        onClick = { tagAsCommunityQueue = true },
+                        label = { Text("Community Review Queue") },
+                        modifier = Modifier.testTag("bulk_dest_queue"),
                     )
                 }
             }
-            OutlinedTextField(
-                value = sourceTitle,
-                onValueChange = { sourceTitle = it },
-                label = {
-                    Text(
-                        if (target is RecordSubmissionTarget.AttachLinkToIncident) "Document / Link Title *"
-                        else "Reference Title (optional)"
-                    )
-                },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("submit_source_title"),
-            )
-            OutlinedTextField(
-                value = sourcePublisher,
-                onValueChange = { sourcePublisher = it },
-                label = { Text("Publisher / Court / Platform (e.g. PACER, YouTube)") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            OutlinedTextField(
-                value = sourceUrl,
-                onValueChange = { sourceUrl = it },
-                label = { Text("Reference URL (https://…) *") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-                modifier = Modifier.fillMaxWidth().testTag("submit_source_url"),
-            )
 
             HorizontalDivider(thickness = 1.dp, color = civic.hairline)
 
@@ -339,48 +609,58 @@ fun SubmitRecordBottomSheet(
             Button(
                 onClick = {
                     errorMessage = null
-                    when (target) {
-                        is RecordSubmissionTarget.AttachLinkToIncident -> onSubmitAttachLink(
-                            target.incidentId,
-                            sourceOrigin,
-                            sourceTitle,
-                            sourcePublisher,
-                            sourceUrl,
+                    if (activeTab == 1) {
+                        onSubmitBulkImport(
+                            rawImportPayload,
+                            tagAsCommunityQueue,
                             captchaAnswer,
                         ) { err -> errorMessage = err }
+                    } else {
+                        when (target) {
+                            is RecordSubmissionTarget.AttachLinkToIncident -> onSubmitAttachLink(
+                                target.incidentId,
+                                sourceOrigin,
+                                sourceTitle,
+                                sourcePublisher,
+                                sourceUrl,
+                                captchaAnswer,
+                            ) { err -> errorMessage = err }
 
-                        is RecordSubmissionTarget.NewIncidentForOfficer -> onSubmitNewIncident(
-                            target.officerId,
-                            category,
-                            incidentTitle,
-                            docketNumber,
-                            caseStatus,
-                            summary,
-                            sourceOrigin,
-                            sourceTitle,
-                            sourcePublisher,
-                            sourceUrl,
-                            captchaAnswer,
-                        ) { err -> errorMessage = err }
+                            is RecordSubmissionTarget.NewIncidentForOfficer -> onSubmitNewIncident(
+                                target.officerId,
+                                category,
+                                incidentTitle,
+                                docketNumber,
+                                caseStatus,
+                                verificationStatus,
+                                summary,
+                                sourceOrigin,
+                                sourceTitle,
+                                sourcePublisher,
+                                sourceUrl,
+                                captchaAnswer,
+                            ) { err -> errorMessage = err }
 
-                        is RecordSubmissionTarget.NewOfficerDossier -> onSubmitNewOfficer(
-                            fullName,
-                            badgeNumber,
-                            department,
-                            city,
-                            stateCode,
-                            zipCode,
-                            category,
-                            incidentTitle,
-                            docketNumber,
-                            caseStatus,
-                            summary,
-                            sourceOrigin,
-                            sourceTitle,
-                            sourcePublisher,
-                            sourceUrl,
-                            captchaAnswer,
-                        ) { err -> errorMessage = err }
+                            is RecordSubmissionTarget.NewOfficerDossier -> onSubmitNewOfficer(
+                                fullName,
+                                badgeNumber,
+                                department,
+                                city,
+                                stateCode,
+                                zipCode,
+                                category,
+                                incidentTitle,
+                                docketNumber,
+                                caseStatus,
+                                verificationStatus,
+                                summary,
+                                sourceOrigin,
+                                sourceTitle,
+                                sourcePublisher,
+                                sourceUrl,
+                                captchaAnswer,
+                            ) { err -> errorMessage = err }
+                        }
                     }
                 },
                 enabled = cooldownSeconds == 0,
@@ -389,8 +669,15 @@ fun SubmitRecordBottomSheet(
                     .testTag("submit_record_confirm_btn"),
             ) {
                 Text(
-                    if (cooldownSeconds > 0) "Rate Limit Cooldown (${cooldownSeconds}s)"
-                    else "Publish Anonymously to Local Ledger"
+                    when {
+                        cooldownSeconds > 0 -> "Rate Limit Cooldown (${cooldownSeconds}s)"
+                        activeTab == 1 -> {
+                            val validCount = bulkPreview?.validRows?.size ?: 0
+                            if (validCount > 0) "Import $validCount Record${if (validCount == 1) "" else "s"} Anonymously"
+                            else "Validate & Import Records"
+                        }
+                        else -> "Publish Anonymously to Local Ledger"
+                    }
                 )
             }
         }

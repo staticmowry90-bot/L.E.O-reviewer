@@ -128,8 +128,9 @@ fun CivicDocketApp(
     val civic = LocalCivicColors.current
 
     val allOfficers by viewModel.allOfficers.collectAsStateWithLifecycle()
-    val directoryOfficers by viewModel.filteredDirectoryOfficers.collectAsStateWithLifecycle()
+    val directoryResults by viewModel.directoryResults.collectAsStateWithLifecycle()
     val stateOfficers by viewModel.filteredStateOfficers.collectAsStateWithLifecycle()
+    val stateNearbyFallback by viewModel.stateNearbyZipFallback.collectAsStateWithLifecycle()
     val iceReports by viewModel.filteredIceReports.collectAsStateWithLifecycle()
     val localIceCount by viewModel.localIceReportsCount.collectAsStateWithLifecycle()
 
@@ -295,7 +296,7 @@ fun CivicDocketApp(
                     ) {
                         composable(ROUTE_DIRECTORY) {
                             DirectoryScreen(
-                                officers = directoryOfficers,
+                                results = directoryResults,
                                 totalOfficerCount = allOfficers.size,
                                 localIceAlertsCount = localIceCount,
                                 userLocation = userLocation,
@@ -330,12 +331,14 @@ fun CivicDocketApp(
                             StateDatabaseScreen(
                                 allOfficers = allOfficers,
                                 filteredOfficers = stateOfficers,
+                                nearbyZipFallback = stateNearbyFallback,
                                 filters = stateFilters,
                                 onSelectState = viewModel::selectStateInDatabase,
                                 onToggleNeighboringStates = viewModel::toggleIncludeNeighboringStates,
                                 onDepartmentQueryChange = viewModel::updateStateDepartmentQuery,
                                 onSelectCategory = viewModel::selectStateCategory,
                                 onSelectStatus = viewModel::selectStateCaseStatus,
+                                onSelectVerification = viewModel::selectStateVerificationStatus,
                                 onSelectDateRange = viewModel::selectDateRange,
                                 onClearFilters = viewModel::clearStateDatabaseFilters,
                                 onSelectOfficer = { officerId ->
@@ -376,6 +379,7 @@ fun CivicDocketApp(
                                     )
                                 },
                                 onOpenSubmitIceReport = { showIceSubmitSheet = true },
+                                onRequestLoadSchema = viewModel::loadSchemaPreviewIfNeeded,
                                 onShowMessage = viewModel::showMessage,
                             )
                         }
@@ -442,13 +446,14 @@ fun CivicDocketApp(
                     onError = onError,
                 )
             },
-            onSubmitNewIncident = { officerId, category, title, docket, status, summary, origin, srcTitle, srcPub, srcUrl, answer, onError ->
+            onSubmitNewIncident = { officerId, category, title, docket, status, verifStatus, summary, origin, srcTitle, srcPub, srcUrl, answer, onError ->
                 viewModel.submitNewIncidentForOfficer(
                     officerId = officerId,
                     category = category,
                     incidentTitle = title,
                     docketNumber = docket,
                     caseStatus = status,
+                    verificationStatus = verifStatus,
                     summary = summary,
                     sourceOrigin = origin,
                     sourceTitle = srcTitle,
@@ -459,7 +464,7 @@ fun CivicDocketApp(
                     onError = onError,
                 )
             },
-            onSubmitNewOfficer = { name, badge, dept, city, state, zip, category, title, docket, status, summary, origin, srcTitle, srcPub, srcUrl, answer, onError ->
+            onSubmitNewOfficer = { name, badge, dept, city, state, zip, category, title, docket, status, verifStatus, summary, origin, srcTitle, srcPub, srcUrl, answer, onError ->
                 viewModel.submitNewOfficerDossier(
                     fullName = name,
                     badgeNumber = badge,
@@ -471,6 +476,7 @@ fun CivicDocketApp(
                     incidentTitle = title,
                     docketNumber = docket,
                     caseStatus = status,
+                    verificationStatus = verifStatus,
                     summary = summary,
                     sourceOrigin = origin,
                     sourceTitle = srcTitle,
@@ -481,6 +487,15 @@ fun CivicDocketApp(
                         recordSubmitTarget = null
                         navController.navigate("officer/$newOfficerId")
                     },
+                    onError = onError,
+                )
+            },
+            onSubmitBulkImport = { rawPayload, tagAsCommunityQueue, answer, onError ->
+                viewModel.submitBulkImport(
+                    rawPayload = rawPayload,
+                    tagAsCommunityQueue = tagAsCommunityQueue,
+                    captchaAnswer = answer,
+                    onSuccess = { recordSubmitTarget = null },
                     onError = onError,
                 )
             },

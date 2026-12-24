@@ -7,7 +7,13 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import androidx.room.Relation
 
-@Entity(tableName = "officers")
+@Entity(
+    tableName = "officers",
+    indices = [
+        Index(value = ["stateCode", "fullName"]),
+        Index(value = ["zipCode"]),
+    ],
+)
 data class OfficerEntity(
     @PrimaryKey val id: String,
     val fullName: String,
@@ -41,6 +47,7 @@ data class IncidentEntity(
     val date: String,
     val docketNumber: String,
     val caseStatus: String,
+    val verificationStatus: String = "",
     val summary: String,
 )
 
@@ -67,7 +74,13 @@ data class SourceLinkEntity(
     val isCommunitySubmitted: Boolean,
 )
 
-@Entity(tableName = "ice_reports")
+@Entity(
+    tableName = "ice_reports",
+    indices = [
+        Index(value = ["timestampMillis"]),
+        Index(value = ["stateCode"]),
+    ],
+)
 data class IceReportEntity(
     @PrimaryKey val id: String,
     val activityType: String,

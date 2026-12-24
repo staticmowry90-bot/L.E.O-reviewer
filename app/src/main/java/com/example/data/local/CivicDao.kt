@@ -18,6 +18,12 @@ interface CivicDao {
     @Query("SELECT * FROM officers WHERE id = :officerId")
     fun observeOfficerById(officerId: String): Flow<OfficerWithIncidentsRelation?>
 
+    @Query("SELECT COUNT(*) FROM officers")
+    suspend fun getOfficerCount(): Int
+
+    @Query("SELECT COUNT(*) FROM ice_reports")
+    suspend fun getIceReportCount(): Int
+
     // Idempotent seed inserts preserve user edits, votes, and community submissions across app updates
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun seedOfficers(officers: List<OfficerEntity>)
@@ -31,7 +37,20 @@ interface CivicDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun seedIceReports(reports: List<IceReportEntity>)
 
-    // Single-record user mutations
+    @Transaction
+    suspend fun seedAll(
+        officers: List<OfficerEntity>,
+        incidents: List<IncidentEntity>,
+        sources: List<SourceLinkEntity>,
+        iceReports: List<IceReportEntity>,
+    ) {
+        seedOfficers(officers)
+        seedIncidents(incidents)
+        seedSources(sources)
+        seedIceReports(iceReports)
+    }
+
+    // Single-record and batch user mutations
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertOfficer(officer: OfficerEntity)
 
@@ -42,7 +61,47 @@ interface CivicDao {
     suspend fun insertSource(source: SourceLinkEntity)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertOfficers(officers: List<OfficerEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertIncidents(incidents: List<IncidentEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSources(sources: List<SourceLinkEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertIceReport(report: IceReportEntity)
+
+    @Transaction
+    suspend fun insertIncidentWithSource(
+        incident: IncidentEntity,
+        source: SourceLinkEntity,
+    ) {
+        insertIncident(incident)
+        insertSource(source)
+    }
+
+    @Transaction
+    suspend fun insertOfficerWithIncidentAndSource(
+        officer: OfficerEntity,
+        incident: IncidentEntity,
+        source: SourceLinkEntity,
+    ) {
+        insertOfficer(officer)
+        insertIncident(incident)
+        insertSource(source)
+    }
+
+    @Transaction
+    suspend fun insertBulkBatch(
+        officers: List<OfficerEntity>,
+        incidents: List<IncidentEntity>,
+        sources: List<SourceLinkEntity>,
+    ) {
+        insertOfficers(officers)
+        insertIncidents(incidents)
+        insertSources(sources)
+    }
 
     @Query("SELECT * FROM ice_reports ORDER BY timestampMillis DESC")
     fun observeAllIceReports(): Flow<List<IceReportEntity>>

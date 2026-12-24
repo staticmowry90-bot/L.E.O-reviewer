@@ -55,8 +55,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.catalog.UsStateInfo
 import com.example.data.catalog.UsStatesCatalog
+import com.example.data.location.NearbyOfficerMatch
+import com.example.data.location.ZipProximity
 import com.example.data.model.CaseStatus
 import com.example.data.model.DateRangeFilter
+import com.example.data.model.EvidentiaryStatus
 import com.example.data.model.IncidentCategory
 import com.example.data.model.OfficerProfile
 import com.example.ui.components.CivicEmptyStateCard
@@ -72,12 +75,14 @@ import com.example.ui.viewmodel.StateDatabaseFilterState
 fun StateDatabaseScreen(
     allOfficers: List<OfficerProfile>,
     filteredOfficers: List<OfficerProfile>,
+    nearbyZipFallback: List<NearbyOfficerMatch>,
     filters: StateDatabaseFilterState,
     onSelectState: (String?) -> Unit,
     onToggleNeighboringStates: (Boolean) -> Unit,
     onDepartmentQueryChange: (String) -> Unit,
     onSelectCategory: (IncidentCategory?) -> Unit,
     onSelectStatus: (CaseStatus?) -> Unit,
+    onSelectVerification: (EvidentiaryStatus?) -> Unit,
     onSelectDateRange: (DateRangeFilter) -> Unit,
     onClearFilters: () -> Unit,
     onSelectOfficer: (String) -> Unit,
@@ -219,9 +224,9 @@ fun StateDatabaseScreen(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                             }
-                            if (selectedStateLocalCount > 0) {
+                            if (selectedStateLocalCount > 2) {
                                 Text(
-                                    text = if (showPortalsForPopulatedState) "Hide Portals" else "POST / Courts",
+                                    text = if (showPortalsForPopulatedState) "Hide Lookup" else "Live Lookup",
                                     style = MaterialTheme.typography.labelLarge,
                                     color = civic.docketCobalt,
                                     modifier = Modifier
@@ -245,13 +250,14 @@ fun StateDatabaseScreen(
                     }
                 }
 
-                // Always expand external POST, Court Docket, FOIA & Neighboring States search when a state has 0 local records (or when toggled)
-                if (selectedStateLocalCount == 0 || showPortalsForPopulatedState) {
+                // Auto-display Public Record Discovery & Live Lookup when a state has low/zero local records (<= 2) or when toggled
+                if (selectedStateLocalCount <= 2 || showPortalsForPopulatedState) {
                     item(key = "expanded_state_portals") {
                         ExpandedStateRecordsSearchCard(
                             stateInfo = selectedStateInfo,
                             searchQuery = filters.departmentQuery,
                             hasNoLocalRecords = selectedStateLocalCount == 0,
+                            cityFilter = selectedStateInfo.primaryCity,
                             includeNeighboringStates = filters.includeNeighboringStates,
                             neighborRecordCount = neighborRecordCount,
                             onToggleNeighboringStates = onToggleNeighboringStates,
@@ -340,6 +346,22 @@ fun StateDatabaseScreen(
                         }
 
                         Text(
+                            text = "Verification Standard",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(EvidentiaryStatus.entries) { tier ->
+                                FilterChip(
+                                    selected = filters.selectedVerification == tier,
+                                    onClick = { onSelectVerification(tier) },
+                                    label = { Text(tier.label) },
+                                    modifier = Modifier.testTag("state_verif_${tier.name.lowercase()}"),
+                                )
+                            }
+                        }
+
+                        Text(
                             text = "Incident Year",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -360,17 +382,57 @@ fun StateDatabaseScreen(
 
             item(key = "results_count") {
                 Text(
-                    text = if (selectedStateInfo != null && filters.includeNeighboringStates) {
-                        "REGIONAL MATCHES (${selectedStateInfo.code} + NEIGHBORS): ${filteredOfficers.size}"
-                    } else {
-                        "MATCHING RECORDS: ${filteredOfficers.size}"
+                    text = when {
+                        filteredOfficers.isEmpty() && nearbyZipFallback.isNotEmpty() ->
+                            "CLOSEST NEARBY ZIP MATCHES: ${nearbyZipFallback.size}"
+                        selectedStateInfo != null && filters.includeNeighboringStates ->
+                            "REGIONAL MATCHES (${selectedStateInfo.code} + NEIGHBORS): ${filteredOfficers.size}"
+                        else ->
+                            "MATCHING RECORDS: ${filteredOfficers.size}"
                     },
                     style = MonoDocketStyle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (filteredOfficers.isEmpty() && nearbyZipFallback.isNotEmpty()) {
+                        civic.docketCobalt
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
                 )
             }
 
-            if (filteredOfficers.isEmpty()) {
+            if (filteredOfficers.isEmpty() && nearbyZipFallback.isNotEmpty()) {
+                val queryZip = ZipProximity.extractFiveDigitZip(filters.departmentQuery)
+                val originLabel = when {
+                    queryZip != null -> {
+                        val zipState = UsStatesCatalog.findByZipOrNearest(queryZip)
+                        if (zipState != null) "ZIP $queryZip (${zipState.code})" else "ZIP $queryZip"
+                    }
+                    selectedStateInfo != null -> "${selectedStateInfo.name} (${selectedStateInfo.code})"
+                    else -> "this area"
+                }
+                val firstNearby = nearbyZipFallback.first().officer
+                item(key = "state_nearby_zip_banner") {
+                    NearbyZipFallbackBanner(
+                        originLabel = originLabel,
+                        nearbyCount = nearbyZipFallback.size,
+                        closestZip = firstNearby.zipCode,
+                        closestLocation = "${firstNearby.city}, ${firstNearby.stateCode}",
+                        showAllStatesAction = filters.selectedStateCode != null || filters.departmentQuery.isNotBlank(),
+                        onViewAllStates = onClearFilters,
+                        onSubmitForArea = {
+                            val zipState = queryZip?.let { UsStatesCatalog.findByZipOrNearest(it)?.code }
+                            onSubmitForState(filters.selectedStateCode ?: zipState)
+                        },
+                    )
+                }
+
+                items(nearbyZipFallback, key = { "state_nearby_${it.officer.id}" }) { match ->
+                    OfficerDossierCard(
+                        officer = match.officer,
+                        proximityBadge = match.proximityBadge,
+                        onClick = { onSelectOfficer(match.officer.id) },
+                    )
+                }
+            } else if (filteredOfficers.isEmpty()) {
                 item(key = "empty_state_results") {
                     CivicEmptyStateCard(
                         title = if (selectedStateInfo != null && selectedStateLocalCount > 0) {

@@ -62,6 +62,7 @@ fun SourcesHubScreen(
     cooldownSeconds: Int,
     onOpenSubmitNewOfficer: () -> Unit,
     onOpenSubmitIceReport: () -> Unit,
+    onRequestLoadSchema: () -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -274,7 +275,11 @@ fun SourcesHubScreen(
                                 )
                             }
                             OutlinedButton(
-                                onClick = { showSchema = !showSchema },
+                                onClick = {
+                                    val next = !showSchema
+                                    showSchema = next
+                                    if (next) onRequestLoadSchema()
+                                },
                                 modifier = Modifier.testTag("toggle_json_schema_btn"),
                             ) {
                                 Text(if (showSchema) "Hide JSON" else "Inspect JSON")

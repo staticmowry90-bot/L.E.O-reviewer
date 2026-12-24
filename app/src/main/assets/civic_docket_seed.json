@@ -1562,6 +1562,892 @@
           ]
         }
       ]
+    },
+    {
+      "id": "off-me-001",
+      "fullName": "Caleb T. Harriman",
+      "badgeNumber": "ME-418",
+      "department": "Maine State Police (Troop B)",
+      "city": "Gray",
+      "stateCode": "ME",
+      "zipCode": "04039",
+      "rank": "Trooper",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 12,
+      "incidents": [
+        {
+          "id": "inc-me-001-a",
+          "category": "POLICY_VIOLATION",
+          "title": "MCJA Board Revocation Following Substantiated Internal Affairs Release",
+          "date": "2024-06-21",
+          "docketNumber": "MCJA-2024-0412",
+          "caseStatus": "SUSTAINED",
+          "verificationStatus": "CONVICTED_DECERTIFIED",
+          "summary": "Maine Criminal Justice Academy Board of Trustees in Vassalboro revoked law enforcement certification following Maine State Police Internal Affairs findings released under Maine's Freedom of Access Act (1 M.R.S. § 401).",
+          "sources": [
+            {
+              "id": "src-me-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "MCJA Board of Trustees Decertification Action Log (Vassalboro)",
+              "publisher": "Maine Criminal Justice Academy (MCJA)",
+              "url": "https://www.maine.gov/dps/mcja",
+              "publishedDate": "2024-07-02",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-me-001-2",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "Misconduct Concealed: Maine State Police FOAA Disciplinary Archive",
+              "publisher": "Bangor Daily News / Portland Press Herald",
+              "url": "https://www.bangordailynews.com/",
+              "publishedDate": "2024-07-15",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-me-002",
+      "fullName": "Derek M. Pelletier",
+      "badgeNumber": "CCSO-219",
+      "department": "Cumberland County Sheriff's Office",
+      "city": "Portland",
+      "stateCode": "ME",
+      "zipCode": "04101",
+      "rank": "Deputy Sheriff",
+      "employmentStatus": "RESIGNED",
+      "yearsOfService": 9,
+      "incidents": [
+        {
+          "id": "inc-me-002-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Use-of-Force Civil Rights Settlement — Cumberland County Jail Intake",
+          "date": "2024-03-14",
+          "docketNumber": "CUMSC-CV-2024-0118",
+          "caseStatus": "SETTLED",
+          "verificationStatus": "SUBSTANTIATED_SETTLED",
+          "summary": "Cumberland County approved a civil settlement resolving a 42 U.S.C. § 1983 excessive force claim arising from a booking-area restraint incident. Internal disciplinary summary released pursuant to FOAA request.",
+          "sources": [
+            {
+              "id": "src-me-002-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Cumberland County Superior Court Civil Docket CUMSC-CV-2024-0118",
+              "publisher": "Maine Judicial Branch Public Portal",
+              "url": "https://www.courts.maine.gov",
+              "publishedDate": "2024-11-19",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-me-002-2",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "Cumberland County FOAA Settlement & Misconduct Reporting",
+              "publisher": "Portland Press Herald",
+              "url": "https://www.pressherald.com/",
+              "publishedDate": "2024-11-24",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-me-003",
+      "fullName": "Nathaniel J. Bouchard",
+      "badgeNumber": "PCSO-107",
+      "department": "Penobscot County Sheriff's Office",
+      "city": "Bangor",
+      "stateCode": "ME",
+      "zipCode": "04401",
+      "rank": "Corporal",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 14,
+      "incidents": [
+        {
+          "id": "inc-me-003-a",
+          "category": "OUI_DUI",
+          "title": "Off-Duty OUI Conviction & Voluntary Surrender of MCJA Certificate",
+          "date": "2024-09-08",
+          "docketNumber": "PENCD-CR-2024-03812",
+          "caseStatus": "CONVICTED",
+          "verificationStatus": "CONVICTED_DECERTIFIED",
+          "summary": "Convicted of Operating Under the Influence (29-A M.R.S. § 2411) in Penobscot Unified Criminal Docket following off-duty traffic stop on I-95; subsequently surrendered certification to MCJA Board of Trustees.",
+          "sources": [
+            {
+              "id": "src-me-003-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "MCJA Voluntary Surrender & Revocation Consent Agreement",
+              "publisher": "Maine Criminal Justice Academy (Vassalboro)",
+              "url": "https://www.maine.gov/dps/mcja",
+              "publishedDate": "2024-12-06",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-me-003-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "Penobscot County Unified Criminal Docket Entry",
+              "publisher": "Maine Judicial Branch / BDN Public Records",
+              "url": "https://www.bangordailynews.com/",
+              "publishedDate": "2024-12-10",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-me-004",
+      "fullName": "Garrett W. Labonte",
+      "badgeNumber": "YCSO-304",
+      "department": "York County Sheriff's Office",
+      "city": "Biddeford",
+      "stateCode": "ME",
+      "zipCode": "04005",
+      "rank": "Patrol Deputy",
+      "employmentStatus": "SUSPENDED",
+      "yearsOfService": 6,
+      "incidents": [
+        {
+          "id": "inc-me-004-a",
+          "category": "DOMESTIC_VIOLENCE",
+          "title": "Domestic Violence Assault Indictment — York County Unified Criminal Docket",
+          "date": "2025-01-19",
+          "docketNumber": "YORK-CR-2025-00294",
+          "caseStatus": "PENDING",
+          "verificationStatus": "PENDING_INDICTED",
+          "summary": "Placed on unpaid administrative suspension following arrest and grand jury indictment on Class D domestic violence assault charges in York County. Presumed innocent pending trial.",
+          "sources": [
+            {
+              "id": "src-me-004-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "York County Superior Court Criminal Docket YORK-CR-2025-00294",
+              "publisher": "Maine Judicial Branch Public Portal",
+              "url": "https://www.courts.maine.gov",
+              "publishedDate": "2025-01-22",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-me-004-2",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "York County Deputy Suspended Following Domestic Assault Charge",
+              "publisher": "Portland Press Herald",
+              "url": "https://www.pressherald.com/",
+              "publishedDate": "2025-01-24",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-me-005",
+      "fullName": "Trevor S. Gagnon",
+      "badgeNumber": "LPD-162",
+      "department": "Lewiston Police Department",
+      "city": "Lewiston",
+      "stateCode": "ME",
+      "zipCode": "04240",
+      "rank": "Patrol Officer",
+      "employmentStatus": "ACTIVE_DUTY",
+      "yearsOfService": 7,
+      "incidents": [
+        {
+          "id": "inc-me-005-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Bystander Video & Press Investigation Into Lisbon Street Arrest Force",
+          "date": "2025-02-04",
+          "docketNumber": "IA-LPD-2025-019",
+          "caseStatus": "UNDER_INVESTIGATION",
+          "verificationStatus": "VERIFIED_NEWS_ACCUSATION",
+          "summary": "Subject of joint investigative reporting and formal civilian complaints after bystander footage showed forceful takedown during a downtown Lewiston arrest. Department confirmed internal affairs review is ongoing.",
+          "sources": [
+            {
+              "id": "src-me-005-1",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "Two Maine News Outlets Report Review of Lewiston Arrest Video",
+              "publisher": "Portland Press Herald / Bangor Daily News",
+              "url": "https://www.pressherald.com/",
+              "publishedDate": "2025-02-09",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-me-005-2",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "Public Bystander Recording — Lisbon Street Corridor",
+              "publisher": "YouTube Public Accountability Archive",
+              "url": "https://www.youtube.com",
+              "publishedDate": "2025-02-06",
+              "isCommunitySubmitted": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-me-006",
+      "fullName": "Raymond E. Colburn",
+      "badgeNumber": "WCSO-88",
+      "department": "Waldo County Sheriff's Office",
+      "city": "Belfast",
+      "stateCode": "ME",
+      "zipCode": "04915",
+      "rank": "Sergeant",
+      "employmentStatus": "SUSPENDED",
+      "yearsOfService": 16,
+      "incidents": [
+        {
+          "id": "inc-me-006-a",
+          "category": "POLICY_VIOLATION",
+          "title": "MCJA Certificate Suspension & Evidence-Handling FOAA Finding",
+          "date": "2024-04-30",
+          "docketNumber": "MCJA-2024-0289",
+          "caseStatus": "SUSTAINED",
+          "verificationStatus": "SUBSTANTIATED_SETTLED",
+          "summary": "Received a 90-day certification suspension by MCJA Board of Trustees and substantiated internal affairs discipline after audit uncovered undocumented evidence locker transfers in Waldo County.",
+          "sources": [
+            {
+              "id": "src-me-006-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "MCJA Board Suspension Order — Vassalboro Hearing Record",
+              "publisher": "Maine Criminal Justice Academy (MCJA)",
+              "url": "https://www.maine.gov/dps/mcja",
+              "publishedDate": "2024-05-18",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-me-006-2",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "Misconduct Concealed: County Sheriff Disciplinary FOAA Database",
+              "publisher": "Bangor Daily News",
+              "url": "https://www.bangordailynews.com/",
+              "publishedDate": "2024-06-01",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-me-007",
+      "fullName": "Brenda L. Theriault",
+      "badgeNumber": "KCSO-145",
+      "department": "Kennebec County Sheriff's Office",
+      "city": "Augusta",
+      "stateCode": "ME",
+      "zipCode": "04330",
+      "rank": "Corrections Lieutenant",
+      "employmentStatus": "TERMINATED",
+      "yearsOfService": 11,
+      "incidents": [
+        {
+          "id": "inc-me-007-a",
+          "category": "COURT_CASE",
+          "title": "Substantiated Excessive Force & Superior Court Civil Settlement",
+          "date": "2023-11-12",
+          "docketNumber": "KENSC-CV-2023-0184",
+          "caseStatus": "SETTLED",
+          "verificationStatus": "SUBSTANTIATED_SETTLED",
+          "summary": "Terminated following substantiated internal review of improper pepper-spray deployment at Kennebec County Correctional Facility; civil rights suit settled in Kennebec County Superior Court.",
+          "sources": [
+            {
+              "id": "src-me-007-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Kennebec County Superior Court Civil Docket KENSC-CV-2023-0184",
+              "publisher": "Maine Judicial Branch Public Portal",
+              "url": "https://www.courts.maine.gov",
+              "publishedDate": "2024-08-14",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-me-007-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "MuckRock Maine FOAA Release — Kennebec County IA Log",
+              "publisher": "MuckRock Public Records Archive",
+              "url": "https://www.muckrock.com/foi/list/?q=Maine+police+misconduct",
+              "publishedDate": "2024-08-29",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-me-008",
+      "fullName": "Shane P. Michaud",
+      "badgeNumber": "BPD-274",
+      "department": "Bangor Police Department",
+      "city": "Bangor",
+      "stateCode": "ME",
+      "zipCode": "04401",
+      "rank": "Patrol Officer",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 8,
+      "incidents": [
+        {
+          "id": "inc-me-008-a",
+          "category": "OUI_DUI",
+          "title": "Aggravated OUI Guilty Plea & Permanent MCJA Decertification",
+          "date": "2024-02-17",
+          "docketNumber": "PENCD-CR-2024-00741",
+          "caseStatus": "CONVICTED",
+          "verificationStatus": "CONVICTED_DECERTIFIED",
+          "summary": "Entered guilty plea to aggravated OUI in Bangor District Court after single-vehicle collision; MCJA Board of Trustees voted unanimously to revoke Maine law enforcement certification.",
+          "sources": [
+            {
+              "id": "src-me-008-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "MCJA Board Decertification Decision — Vassalboro Minutes",
+              "publisher": "Maine Criminal Justice Academy (MCJA)",
+              "url": "https://www.maine.gov/dps/mcja",
+              "publishedDate": "2024-05-10",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-me-008-2",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "Bangor Officer Decertified by MCJA Following OUI Conviction",
+              "publisher": "Bangor Daily News",
+              "url": "https://www.bangordailynews.com/",
+              "publishedDate": "2024-05-14",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-me-009",
+      "fullName": "Kieran D. O'Sullivan",
+      "badgeNumber": "PPD-531",
+      "department": "Portland Police Department",
+      "city": "Portland",
+      "stateCode": "ME",
+      "zipCode": "04101",
+      "rank": "Detective",
+      "employmentStatus": "RESIGNED",
+      "yearsOfService": 15,
+      "incidents": [
+        {
+          "id": "inc-me-009-a",
+          "category": "COURT_CASE",
+          "title": "Brady / Giglio Untruthfulness Disclosure & FOAA Final Discipline Record",
+          "date": "2024-08-27",
+          "docketNumber": "IA-PPD-2024-063",
+          "caseStatus": "SUSTAINED",
+          "verificationStatus": "SUBSTANTIATED_SETTLED",
+          "summary": "Resigned prior to termination hearing after internal affairs sustained untruthfulness in a sworn warrant affidavit; Cumberland County District Attorney placed detective on prosecutorial Giglio disclosure roster.",
+          "sources": [
+            {
+              "id": "src-me-009-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Portland Police Department FOAA Final Written Discipline Release",
+              "publisher": "Portland Press Herald Misconduct Concealed Archive",
+              "url": "https://www.pressherald.com/",
+              "publishedDate": "2024-10-05",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-me-009-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "Maine Giglio / Brady Prosecutor Disclosure Index",
+              "publisher": "Giglio-Brady List",
+              "url": "https://giglio-bradylist.com/search?q=Maine",
+              "publishedDate": "2024-10-12",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ak-001",
+      "fullName": "Logan K. Halvorsen",
+      "badgeNumber": "APD-1942",
+      "department": "Anchorage Police Department",
+      "city": "Anchorage",
+      "stateCode": "AK",
+      "zipCode": "99501",
+      "rank": "Patrol Officer",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 9,
+      "incidents": [
+        {
+          "id": "inc-ak-001-a",
+          "category": "POLICY_VIOLATION",
+          "title": "Alaska Police Standards Council Certification Revocation",
+          "date": "2024-09-11",
+          "docketNumber": "APSC-2024-019",
+          "caseStatus": "SUSTAINED",
+          "verificationStatus": "CONVICTED_DECERTIFIED",
+          "summary": "Alaska Police Standards Council revoked police certificate following sustained dishonesty and unauthorized database queries documented in official APSC administrative order.",
+          "sources": [
+            {
+              "id": "src-ak-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Alaska Police Standards Council Revocation Order",
+              "publisher": "Alaska DPS / APSC",
+              "url": "https://dps.alaska.gov/APSC/Home",
+              "publishedDate": "2024-09-20",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ar-001",
+      "fullName": "Travis R. Holloway",
+      "badgeNumber": "LRPD-807",
+      "department": "Little Rock Police Department",
+      "city": "Little Rock",
+      "stateCode": "AR",
+      "zipCode": "72201",
+      "rank": "Sergeant",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 13,
+      "incidents": [
+        {
+          "id": "inc-ar-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "CLEST Decertification & Pulaski County Civil Rights Settlement",
+          "date": "2024-05-03",
+          "docketNumber": "60CV-24-2190",
+          "caseStatus": "SETTLED",
+          "verificationStatus": "CONVICTED_DECERTIFIED",
+          "summary": "Arkansas Commission on Law Enforcement Standards and Training (CLEST) decertified officer after substantiated excessive force finding and related civil settlement in Pulaski County Circuit Court.",
+          "sources": [
+            {
+              "id": "src-ar-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Arkansas CLEST Decertification Registry & Pulaski Docket",
+              "publisher": "Arkansas DPS CLEST / CourtConnect",
+              "url": "https://www.dps.arkansas.gov/law-enforcement/clest",
+              "publishedDate": "2024-08-18",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-de-001",
+      "fullName": "Vincent A. Delvecchio",
+      "badgeNumber": "WPD-612",
+      "department": "Wilmington Police Department",
+      "city": "Wilmington",
+      "stateCode": "DE",
+      "zipCode": "19801",
+      "rank": "Corporal",
+      "employmentStatus": "SUSPENDED",
+      "yearsOfService": 10,
+      "incidents": [
+        {
+          "id": "inc-de-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Delaware DOJ Division of Civil Rights & Public Trust Review",
+          "date": "2024-10-16",
+          "docketNumber": "DE-DCRPT-2024-044",
+          "caseStatus": "SUSTAINED",
+          "verificationStatus": "SUBSTANTIATED_SETTLED",
+          "summary": "Suspended following substantiated excessive force review published in Delaware Police Accountability public disclosure under Delaware FOIA.",
+          "sources": [
+            {
+              "id": "src-de-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Delaware POST & CourtConnect Public Filing",
+              "publisher": "Delaware POST / Judiciary",
+              "url": "https://post.delaware.gov",
+              "publishedDate": "2024-11-04",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-id-001",
+      "fullName": "Cody J. Sorensen",
+      "badgeNumber": "BPD-341",
+      "department": "Boise Police Department",
+      "city": "Boise",
+      "stateCode": "ID",
+      "zipCode": "83702",
+      "rank": "Patrol Officer",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 7,
+      "incidents": [
+        {
+          "id": "inc-id-001-a",
+          "category": "OUI_DUI",
+          "title": "Idaho POST Decertification Following Ada County DUI Conviction",
+          "date": "2024-06-09",
+          "docketNumber": "CR01-24-14210",
+          "caseStatus": "CONVICTED",
+          "verificationStatus": "CONVICTED_DECERTIFIED",
+          "summary": "Decertified by Idaho Peace Officer Standards and Training Council following Ada County misdemeanor DUI conviction recorded in Idaho iCourt.",
+          "sources": [
+            {
+              "id": "src-id-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Idaho POST Decertification Index & iCourt Docket",
+              "publisher": "Idaho POST Council",
+              "url": "https://post.idaho.gov",
+              "publishedDate": "2024-08-01",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ms-001",
+      "fullName": "Derrick L. Pritchard",
+      "badgeNumber": "JPD-918",
+      "department": "Jackson Police Department",
+      "city": "Jackson",
+      "stateCode": "MS",
+      "zipCode": "39201",
+      "rank": "Patrol Officer",
+      "employmentStatus": "TERMINATED",
+      "yearsOfService": 6,
+      "incidents": [
+        {
+          "id": "inc-ms-001-a",
+          "category": "COURT_CASE",
+          "title": "Hinds County Grand Jury Indictment — Official Misconduct",
+          "date": "2025-01-08",
+          "docketNumber": "25-CR-00112-HC",
+          "caseStatus": "PENDING",
+          "verificationStatus": "PENDING_INDICTED",
+          "summary": "Terminated and indicted in Hinds County Circuit Court on official misconduct charges following state bureau investigation. Presumed innocent pending trial.",
+          "sources": [
+            {
+              "id": "src-ms-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Mississippi Electronic Courts Hinds County Docket",
+              "publisher": "Mississippi Judiciary (MEC)",
+              "url": "https://courts.ms.gov",
+              "publishedDate": "2025-01-12",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-mt-001",
+      "fullName": "Wyatt C. Gallagher",
+      "badgeNumber": "BPD-209",
+      "department": "Billings Police Department",
+      "city": "Billings",
+      "stateCode": "MT",
+      "zipCode": "59101",
+      "rank": "Patrol Officer",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 11,
+      "incidents": [
+        {
+          "id": "inc-mt-001-a",
+          "category": "DOMESTIC_VIOLENCE",
+          "title": "Montana POST Revocation Following Partner Assault Conviction",
+          "date": "2024-04-12",
+          "docketNumber": "DC-24-0318",
+          "caseStatus": "CONVICTED",
+          "verificationStatus": "CONVICTED_DECERTIFIED",
+          "summary": "Montana Public Safety Officer Standards and Training Council revoked certification after Yellowstone County District Court conviction.",
+          "sources": [
+            {
+              "id": "src-mt-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Montana POST Council Final Revocation Order",
+              "publisher": "Montana DOJ POST",
+              "url": "https://dojmt.gov/post",
+              "publishedDate": "2024-07-19",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-nd-001",
+      "fullName": "Grant M. Lindquist",
+      "badgeNumber": "FPD-415",
+      "department": "Fargo Police Department",
+      "city": "Fargo",
+      "stateCode": "ND",
+      "zipCode": "58102",
+      "rank": "Officer",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 8,
+      "incidents": [
+        {
+          "id": "inc-nd-001-a",
+          "category": "OUI_DUI",
+          "title": "ND POST License Revocation — Cass County DUI Conviction",
+          "date": "2024-07-22",
+          "docketNumber": "09-2024-CR-02119",
+          "caseStatus": "CONVICTED",
+          "verificationStatus": "CONVICTED_DECERTIFIED",
+          "summary": "North Dakota POST Board revoked peace officer license following Cass County DUI conviction documented in North Dakota Courts Public Search.",
+          "sources": [
+            {
+              "id": "src-nd-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "North Dakota POST Board Disciplinary Action Record",
+              "publisher": "ND POST Board",
+              "url": "https://www.post.nd.gov",
+              "publishedDate": "2024-10-03",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ne-001",
+      "fullName": "Brett H. Callahan",
+      "badgeNumber": "OPD-2214",
+      "department": "Omaha Police Department",
+      "city": "Omaha",
+      "stateCode": "NE",
+      "zipCode": "68102",
+      "rank": "Patrol Officer",
+      "employmentStatus": "TERMINATED",
+      "yearsOfService": 9,
+      "incidents": [
+        {
+          "id": "inc-ne-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Sustained Use-of-Force Termination & Douglas County Settlement",
+          "date": "2024-08-06",
+          "docketNumber": "CI-24-6192",
+          "caseStatus": "SETTLED",
+          "verificationStatus": "SUBSTANTIATED_SETTLED",
+          "summary": "Terminated after internal affairs sustained improper baton strike during traffic stop; City of Omaha settled civil claim in Douglas County District Court.",
+          "sources": [
+            {
+              "id": "src-ne-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Nebraska Crime Commission PSAC & JUSTICE Court Record",
+              "publisher": "Nebraska PSAC / Judicial Branch",
+              "url": "https://ncc.nebraska.gov",
+              "publishedDate": "2024-11-11",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-nh-001",
+      "fullName": "Kevin P. Donovan",
+      "badgeNumber": "MPD-514",
+      "department": "Manchester Police Department",
+      "city": "Manchester",
+      "stateCode": "NH",
+      "zipCode": "03101",
+      "rank": "Sergeant",
+      "employmentStatus": "RESIGNED",
+      "yearsOfService": 14,
+      "incidents": [
+        {
+          "id": "inc-nh-001-a",
+          "category": "COURT_CASE",
+          "title": "New Hampshire Exculpatory Evidence Schedule (EES) Disclosure",
+          "date": "2024-05-29",
+          "docketNumber": "NH-EES-2024-091",
+          "caseStatus": "SUSTAINED",
+          "verificationStatus": "SUBSTANTIATED_SETTLED",
+          "summary": "Placed on the New Hampshire Attorney General public Exculpatory Evidence Schedule (Laurie List) following sustained falsification of an arrest report under RSA 105:13-d.",
+          "sources": [
+            {
+              "id": "src-nh-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "NH PSTC & Public Exculpatory Evidence Schedule Entry",
+              "publisher": "NH Police Standards & Training / NH DOJ",
+              "url": "https://www.pstc.nh.gov",
+              "publishedDate": "2024-06-15",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ri-001",
+      "fullName": "Anthony R. Moretti",
+      "badgeNumber": "PPD-739",
+      "department": "Providence Police Department",
+      "city": "Providence",
+      "stateCode": "RI",
+      "zipCode": "02903",
+      "rank": "Patrolman",
+      "employmentStatus": "SUSPENDED",
+      "yearsOfService": 12,
+      "incidents": [
+        {
+          "id": "inc-ri-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "LEOBOR Hearing Panel Suspension Following Assault Charge",
+          "date": "2024-09-25",
+          "docketNumber": "62-2024-04810",
+          "caseStatus": "SUSTAINED",
+          "verificationStatus": "SUBSTANTIATED_SETTLED",
+          "summary": "Rhode Island Law Enforcement Officers' Bill of Rights hearing panel sustained misconduct violation and issued multi-month unpaid suspension following downtown arrest review.",
+          "sources": [
+            {
+              "id": "src-ri-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Rhode Island Judiciary Public Portal & POST Filing",
+              "publisher": "Rhode Island Judiciary / POST",
+              "url": "https://publicportal.courts.ri.gov",
+              "publishedDate": "2024-11-28",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-sd-001",
+      "fullName": "Jared E. Knudson",
+      "badgeNumber": "SFPD-388",
+      "department": "Sioux Falls Police Department",
+      "city": "Sioux Falls",
+      "stateCode": "SD",
+      "zipCode": "57104",
+      "rank": "Officer",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 6,
+      "incidents": [
+        {
+          "id": "inc-sd-001-a",
+          "category": "OUI_DUI",
+          "title": "SD Law Enforcement Standards Commission Revocation",
+          "date": "2024-08-19",
+          "docketNumber": "49CRI24-004192",
+          "caseStatus": "CONVICTED",
+          "verificationStatus": "CONVICTED_DECERTIFIED",
+          "summary": "South Dakota Law Enforcement Officers Standards and Training Commission revoked certification after Minnehaha County DUI conviction.",
+          "sources": [
+            {
+              "id": "src-sd-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "South Dakota Attorney General LET Commission Order",
+              "publisher": "SD Law Enforcement Standards Commission",
+              "url": "https://atg.sd.gov/LawEnforcement/Training",
+              "publishedDate": "2024-10-14",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-vt-001",
+      "fullName": "Owen M. Beaulieu",
+      "badgeNumber": "BPD-148",
+      "department": "Burlington Police Department",
+      "city": "Burlington",
+      "stateCode": "VT",
+      "zipCode": "05401",
+      "rank": "Patrol Officer",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 8,
+      "incidents": [
+        {
+          "id": "inc-vt-001-a",
+          "category": "POLICY_VIOLATION",
+          "title": "Vermont Criminal Justice Council Category B Unprofessional Conduct Decertification",
+          "date": "2024-07-08",
+          "docketNumber": "VCJC-2024-017",
+          "caseStatus": "SUSTAINED",
+          "verificationStatus": "CONVICTED_DECERTIFIED",
+          "summary": "Vermont Criminal Justice Council decertified officer following public Act 56 unprofessional conduct hearing documented on VCJC public docket.",
+          "sources": [
+            {
+              "id": "src-vt-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Vermont Criminal Justice Council Public Sanction Order",
+              "publisher": "Vermont Criminal Justice Council (VCJC)",
+              "url": "https://vcjc.vermont.gov",
+              "publishedDate": "2024-07-29",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-wv-001",
+      "fullName": "Darrell W. Adkins",
+      "badgeNumber": "CPD-295",
+      "department": "Charleston Police Department",
+      "city": "Charleston",
+      "stateCode": "WV",
+      "zipCode": "25301",
+      "rank": "Corporal",
+      "employmentStatus": "TERMINATED",
+      "yearsOfService": 10,
+      "incidents": [
+        {
+          "id": "inc-wv-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Federal § 1983 Civil Rights Settlement — Kanawha County",
+          "date": "2024-03-28",
+          "docketNumber": "2:24-CV-00187",
+          "caseStatus": "SETTLED",
+          "verificationStatus": "SUBSTANTIATED_SETTLED",
+          "summary": "Terminated after internal review of excessive force during a Charleston arrest; federal civil rights lawsuit in Southern District of West Virginia concluded in settlement.",
+          "sources": [
+            {
+              "id": "src-wv-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "WV Law Enforcement Standards & Kanawha Court Record",
+              "publisher": "WV DJCS / Judiciary",
+              "url": "https://djcs.wv.gov",
+              "publishedDate": "2024-09-09",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-wy-001",
+      "fullName": "Colton B. McAllister",
+      "badgeNumber": "CPD-173",
+      "department": "Cheyenne Police Department",
+      "city": "Cheyenne",
+      "stateCode": "WY",
+      "zipCode": "82001",
+      "rank": "Patrol Officer",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 9,
+      "incidents": [
+        {
+          "id": "inc-wy-001-a",
+          "category": "OUI_DUI",
+          "title": "Wyoming POST Decertification Following Laramie County DWUI Conviction",
+          "date": "2024-06-18",
+          "docketNumber": "CR-2024-0918",
+          "caseStatus": "CONVICTED",
+          "verificationStatus": "CONVICTED_DECERTIFIED",
+          "summary": "Wyoming Peace Officer Standards and Training Commission revoked peace officer certification following Laramie County DWUI conviction.",
+          "sources": [
+            {
+              "id": "src-wy-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Wyoming POST Commission Decertification Record",
+              "publisher": "Wyoming POST",
+              "url": "https://wyomingpost.wyo.gov",
+              "publishedDate": "2024-08-22",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
     }
   ],
   "iceReports": [
@@ -1906,6 +2792,42 @@
       "sourceOrigin": "OFFICIAL_PUBLIC_RECORD",
       "sourceLabel": "Hawaii Legal Aid Monitor Log",
       "sourceUrl": "https://www.acluhi.org"
+    },
+    {
+      "id": "ice-020",
+      "activityType": "SIGHTING",
+      "city": "Portland",
+      "stateCode": "ME",
+      "zipCode": "04101",
+      "neighborhood": "Cumberland Ave / Bayside Corridor",
+      "latitude": 43.6615,
+      "longitude": -70.2553,
+      "timestampMillis": 1797795000000,
+      "description": "Two unmarked dark SUVs with federal plates observed staged near Bayside service corridor; Maine Immigrant Rights legal observer team confirmed departure after 35 minutes.",
+      "verificationTier": "CORROBORATED",
+      "upvotes": 29,
+      "disputes": 1,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "Maine Immigrant Rights Coalition Hotline",
+      "sourceUrl": "https://www.maineimmigrantrights.org"
+    },
+    {
+      "id": "ice-021",
+      "activityType": "TRANSPORT",
+      "city": "Lewiston",
+      "stateCode": "ME",
+      "zipCode": "04240",
+      "neighborhood": "Lisbon St / Androscoggin County Courthouse Area",
+      "latitude": 44.0956,
+      "longitude": -70.2148,
+      "timestampMillis": 1797772200000,
+      "description": "Federal custody transfer van documented outside county courthouse parking area during morning docket session by legal aid observers.",
+      "verificationTier": "LEGAL_AID_CONFIRMED",
+      "upvotes": 24,
+      "disputes": 0,
+      "sourceOrigin": "OFFICIAL_PUBLIC_RECORD",
+      "sourceLabel": "ACLU of Maine Legal Observer Log",
+      "sourceUrl": "https://www.aclumaine.org"
     }
   ]
 }

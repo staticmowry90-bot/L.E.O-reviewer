@@ -232,6 +232,7 @@ private fun IceActivityMapCard(
     val gridColor = Color(0xFF233A57)
     val landFill = Color(0xFF1A304B)
     val landStroke = Color(0xFF476991)
+    val landPath = remember { Path() }
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -301,24 +302,13 @@ private fun IceActivityMapCard(
                         drawLine(gridColor, Offset(0f, y), Offset(w, y), strokeWidth = 1f)
                     }
 
-                    // Stylized continental U.S. polygon outline (normalized lon/lat coordinates)
-                    val usOutlineCoords = listOf(
-                        48.4 to -124.7, 49.0 to -122.7, 49.0 to -95.2, 47.5 to -90.0,
-                        46.5 to -84.3, 43.0 to -82.4, 42.3 to -79.0, 44.5 to -75.0,
-                        45.0 to -71.5, 47.2 to -68.0, 44.8 to -67.0, 41.5 to -70.0,
-                        40.6 to -74.0, 38.8 to -75.0, 35.2 to -75.5, 32.0 to -80.8,
-                        25.2 to -80.2, 25.0 to -81.4, 29.8 to -84.0, 30.2 to -89.2,
-                        29.2 to -94.8, 26.0 to -97.2, 29.5 to -101.0, 31.8 to -106.5,
-                        31.3 to -111.0, 32.5 to -117.1, 34.4 to -120.5, 38.0 to -123.0,
-                        42.0 to -124.3, 46.2 to -124.0,
-                    )
-                    val landPath = Path().apply {
-                        usOutlineCoords.forEachIndexed { idx, (lat, lng) ->
-                            val pt = projectUsCoordinate(lat, lng, w, h)
-                            if (idx == 0) moveTo(pt.x, pt.y) else lineTo(pt.x, pt.y)
-                        }
-                        close()
+                    // Stylized continental U.S. polygon outline (reusing remembered Path to avoid per-frame allocations)
+                    landPath.reset()
+                    US_OUTLINE_COORDS.forEachIndexed { idx, (lat, lng) ->
+                        val pt = projectUsCoordinate(lat, lng, w, h)
+                        if (idx == 0) landPath.moveTo(pt.x, pt.y) else landPath.lineTo(pt.x, pt.y)
                     }
+                    landPath.close()
                     drawPath(landPath, color = landFill)
                     drawPath(landPath, color = landStroke, style = Stroke(width = 2f))
 
@@ -527,8 +517,11 @@ private fun IceActivityFeedCard(
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(14.dp),
                 )
+                val formattedTimestamp = remember(report.timestampMillis) {
+                    "${formatRelativeTime(report.timestampMillis)} · ${formatExactTimestamp(report.timestampMillis)}"
+                }
                 Text(
-                    text = "${formatRelativeTime(report.timestampMillis)} · ${formatExactTimestamp(report.timestampMillis)}",
+                    text = formattedTimestamp,
                     style = MonoDocketStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -694,7 +687,20 @@ private fun formatRelativeTime(timestampMillis: Long): String {
     }
 }
 
-private fun formatExactTimestamp(timestampMillis: Long): String {
-    val sdf = SimpleDateFormat("MMM dd, yyyy · HH:mm", Locale.US)
-    return sdf.format(Date(timestampMillis))
+private val US_OUTLINE_COORDS: List<Pair<Double, Double>> = listOf(
+    48.4 to -124.7, 49.0 to -122.7, 49.0 to -95.2, 47.5 to -90.0,
+    46.5 to -84.3, 43.0 to -82.4, 42.3 to -79.0, 44.5 to -75.0,
+    45.0 to -71.5, 47.2 to -68.0, 44.8 to -67.0, 41.5 to -70.0,
+    40.6 to -74.0, 38.8 to -75.0, 35.2 to -75.5, 32.0 to -80.8,
+    25.2 to -80.2, 25.0 to -81.4, 29.8 to -84.0, 30.2 to -89.2,
+    29.2 to -94.8, 26.0 to -97.2, 29.5 to -101.0, 31.8 to -106.5,
+    31.3 to -111.0, 32.5 to -117.1, 34.4 to -120.5, 38.0 to -123.0,
+    42.0 to -124.3, 46.2 to -124.0,
+)
+
+private val EXACT_TIMESTAMP_FORMATTER = object : ThreadLocal<SimpleDateFormat>() {
+    override fun initialValue(): SimpleDateFormat = SimpleDateFormat("MMM dd, yyyy · HH:mm", Locale.US)
 }
+
+private fun formatExactTimestamp(timestampMillis: Long): String =
+    requireNotNull(EXACT_TIMESTAMP_FORMATTER.get()).format(Date(timestampMillis))

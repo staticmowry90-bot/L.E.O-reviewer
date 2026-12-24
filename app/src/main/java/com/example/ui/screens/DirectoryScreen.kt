@@ -26,9 +26,11 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.LocationCity
 import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.material.icons.filled.NearMe
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Verified
+import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -54,6 +56,8 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.R
 import com.example.data.catalog.UsStatesCatalog
+import com.example.data.location.DirectoryResultsState
+import com.example.data.location.ProximityTier
 import com.example.data.model.IncidentCategory
 import com.example.data.model.OfficerProfile
 import com.example.data.model.UserLocation
@@ -61,8 +65,10 @@ import com.example.ui.components.BadgeNumberPlate
 import com.example.ui.components.CivicEmptyStateCard
 import com.example.ui.components.CivicSearchField
 import com.example.ui.components.EmploymentStatusBadge
+import com.example.ui.components.EvidentiaryStatusBadge
 import com.example.ui.components.ExpandedStateRecordsSearchCard
 import com.example.ui.components.IndependentPortalBanner
+import com.example.ui.components.StatusPill
 import com.example.ui.components.openExternalUrl
 import com.example.ui.theme.LocalCivicColors
 import com.example.ui.theme.MonoDocketStyle
@@ -71,7 +77,7 @@ import com.example.ui.viewmodel.DirectoryFilterState
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DirectoryScreen(
-    officers: List<OfficerProfile>,
+    results: DirectoryResultsState,
     totalOfficerCount: Int,
     localIceAlertsCount: Int,
     userLocation: UserLocation,
@@ -91,10 +97,20 @@ fun DirectoryScreen(
 ) {
     val context = LocalContext.current
     val civic = LocalCivicColors.current
+    val officers = results.officers
 
     // Detect if the user's current location or search text refers to a specific U.S. state for expanded external search
-    val matchedEmptyStateInfo = remember(officers.size, filters.searchQuery, filters.localScopeOnly, userLocation) {
-        if (officers.isNotEmpty()) {
+    val matchedEmptyStateInfo = remember(
+        officers.size,
+        results.isNearbyZipFallback,
+        results.fallbackStateInfo,
+        filters.searchQuery,
+        filters.localScopeOnly,
+        userLocation,
+    ) {
+        if (results.isNearbyZipFallback && results.fallbackStateInfo != null) {
+            results.fallbackStateInfo
+        } else if (officers.isNotEmpty()) {
             null
         } else {
             val fromQuery = UsStatesCatalog.findByNameOrCode(filters.searchQuery)
@@ -127,6 +143,7 @@ fun DirectoryScreen(
                 LocalBriefHeroCard(
                     userLocation = userLocation,
                     localOfficerCount = officers.size,
+                    isNearbyZipFallback = results.isNearbyZipFallback,
                     localIceAlertsCount = localIceAlertsCount,
                     locationPermissionDenied = locationPermissionDenied,
                     onRequestDetectLocation = onRequestDetectLocation,
@@ -160,8 +177,12 @@ fun DirectoryScreen(
                                     onClick = { onToggleLocalScope(!filters.localScopeOnly) },
                                     label = {
                                         Text(
-                                            if (filters.localScopeOnly) "${userLocation.stateCode} Local"
-                                            else "National (All 50)"
+                                            if (filters.localScopeOnly) {
+                                                userLocation.zipCode?.let { "ZIP $it" }
+                                                    ?: "${userLocation.stateCode} Local"
+                                            } else {
+                                                "National (All 50)"
+                                            }
                                         )
                                     },
                                     leadingIcon = {
@@ -213,9 +234,13 @@ fun DirectoryScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Text(
-                            text = "${officers.size} OF $totalOfficerCount INDEXED DOSSIERS",
+                            text = if (results.isNearbyZipFallback) {
+                                "${results.nearbyMatches.size} CLOSEST NEARBY ZIP DOSSIERS"
+                            } else {
+                                "${officers.size} OF $totalOfficerCount INDEXED DOSSIERS"
+                            },
                             style = MonoDocketStyle,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = if (results.isNearbyZipFallback) civic.docketCobalt else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         if (filters.searchQuery.isNotBlank() ||
                             filters.selectedCategory != null ||
@@ -236,7 +261,48 @@ fun DirectoryScreen(
                 }
             }
 
-            if (officers.isEmpty()) {
+            if (results.isNearbyZipFallback && results.nearbyMatches.isNotEmpty()) {
+                item(key = "nearby_zip_banner") {
+                    NearbyZipFallbackBanner(
+                        originLabel = results.fallbackOriginLabel ?: userLocation.displayLabel(),
+                        nearbyCount = results.nearbyMatches.size,
+                        closestZip = results.nearbyMatches.first().officer.zipCode,
+                        closestLocation = "${results.nearbyMatches.first().officer.city}, ${results.nearbyMatches.first().officer.stateCode}",
+                        showAllStatesAction = filters.localScopeOnly && !userLocation.isNational && filters.searchQuery.isBlank(),
+                        onViewAllStates = { onToggleLocalScope(false) },
+                        onSubmitForArea = {
+                            onOpenSubmitNewRecord(results.fallbackStateInfo?.code ?: userLocation.stateCode)
+                        },
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
+                }
+
+                items(results.nearbyMatches, key = { "nearby_${it.officer.id}" }) { match ->
+                    OfficerDossierCard(
+                        officer = match.officer,
+                        proximityBadge = match.proximityBadge,
+                        onClick = { onSelectOfficer(match.officer.id) },
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
+                }
+
+                if (matchedEmptyStateInfo != null) {
+                    val hasSameStateRecords = results.nearbyMatches.any {
+                        it.tier == ProximityTier.SAME_ZIP_PREFIX || it.tier == ProximityTier.SAME_STATE
+                    }
+                    item(key = "expanded_external_search_after_nearby") {
+                        ExpandedStateRecordsSearchCard(
+                            stateInfo = matchedEmptyStateInfo,
+                            searchQuery = filters.searchQuery,
+                            hasNoLocalRecords = !hasSameStateRecords,
+                            cityFilter = userLocation.city,
+                            onOpenUrl = { url -> openExternalUrl(context, url, onShowMessage) },
+                            onSubmitForState = { onOpenSubmitNewRecord(matchedEmptyStateInfo.code) },
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                        )
+                    }
+                }
+            } else if (officers.isEmpty()) {
                 item(key = "empty_state") {
                     CivicEmptyStateCard(
                         title = if (filters.localScopeOnly && !userLocation.isNational) {
@@ -271,6 +337,7 @@ fun DirectoryScreen(
                             stateInfo = matchedEmptyStateInfo,
                             searchQuery = filters.searchQuery,
                             hasNoLocalRecords = true,
+                            cityFilter = userLocation.city,
                             onOpenUrl = { url -> openExternalUrl(context, url, onShowMessage) },
                             onSubmitForState = { onOpenSubmitNewRecord(matchedEmptyStateInfo.code) },
                             modifier = Modifier.padding(horizontal = 16.dp),
@@ -285,6 +352,99 @@ fun DirectoryScreen(
                         modifier = Modifier.padding(horizontal = 16.dp),
                     )
                 }
+
+                val lowRecordLocalState = if (filters.localScopeOnly && !userLocation.isNational && officers.size <= 2) {
+                    userLocation.stateCode?.let { UsStatesCatalog.byCode[it.uppercase()] }
+                } else {
+                    null
+                }
+                if (lowRecordLocalState != null) {
+                    item(key = "low_record_local_live_lookup") {
+                        ExpandedStateRecordsSearchCard(
+                            stateInfo = lowRecordLocalState,
+                            searchQuery = filters.searchQuery,
+                            hasNoLocalRecords = false,
+                            cityFilter = userLocation.city,
+                            onOpenUrl = { url -> openExternalUrl(context, url, onShowMessage) },
+                            onSubmitForState = { onOpenSubmitNewRecord(lowRecordLocalState.code) },
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun NearbyZipFallbackBanner(
+    originLabel: String,
+    nearbyCount: Int,
+    closestZip: String,
+    closestLocation: String,
+    showAllStatesAction: Boolean,
+    onViewAllStates: () -> Unit,
+    onSubmitForArea: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val civic = LocalCivicColors.current
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("nearby_zip_fallback_banner"),
+        shape = RoundedCornerShape(12.dp),
+        color = civic.docketCobaltSurface,
+        border = BorderStroke(1.dp, civic.docketCobalt.copy(alpha = 0.45f)),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.NearMe,
+                    contentDescription = null,
+                    tint = civic.docketCobalt,
+                    modifier = Modifier.size(18.dp),
+                )
+                Text(
+                    text = "CLOSEST NEARBY ZIP CODES · LAW ENFORCEMENT NEARBY",
+                    style = MonoDocketStyle,
+                    color = civic.docketCobalt,
+                )
+            }
+            Text(
+                text = "No indexed records in $originLabel",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = "Showing $nearbyCount closest law enforcement dossier${if (nearbyCount == 1) "" else "s"} in nearby ZIP codes, starting with ZIP $closestZip ($closestLocation).",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (showAllStatesAction) {
+                    OutlinedButton(
+                        onClick = onViewAllStates,
+                        modifier = Modifier.testTag("nearby_view_all_states_btn"),
+                    ) {
+                        Text("All 50 States")
+                    }
+                }
+                Button(
+                    onClick = onSubmitForArea,
+                    modifier = Modifier.testTag("nearby_submit_local_btn"),
+                ) {
+                    Text("Submit Local Record")
+                }
             }
         }
     }
@@ -294,6 +454,7 @@ fun DirectoryScreen(
 private fun LocalBriefHeroCard(
     userLocation: UserLocation,
     localOfficerCount: Int,
+    isNearbyZipFallback: Boolean,
     localIceAlertsCount: Int,
     locationPermissionDenied: Boolean,
     onRequestDetectLocation: () -> Unit,
@@ -385,7 +546,7 @@ private fun LocalBriefHeroCard(
                                 color = civic.bannerInk,
                             )
                             Text(
-                                text = "Matching LEO Dossiers",
+                                text = if (isNearbyZipFallback) "Closest Nearby LEOs" else "Matching LEO Dossiers",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = civic.bannerInk.copy(alpha = 0.85f),
                             )
@@ -455,6 +616,7 @@ fun OfficerDossierCard(
     officer: OfficerProfile,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    proximityBadge: String? = null,
 ) {
     val civic = LocalCivicColors.current
     Surface(
@@ -482,6 +644,24 @@ fun OfficerDossierCard(
                 EmploymentStatusBadge(status = officer.employmentStatus)
             }
 
+            if (!proximityBadge.isNullOrBlank()) {
+                StatusPill(
+                    text = proximityBadge,
+                    inkColor = civic.docketCobalt,
+                    containerColor = civic.docketCobaltSurface,
+                    icon = Icons.Filled.NearMe,
+                    modifier = Modifier.testTag("proximity_badge_${officer.id}"),
+                )
+            }
+
+            officer.highestVerificationStatus?.let { topVerification ->
+                EvidentiaryStatusBadge(
+                    status = topVerification,
+                    showSubtitleTag = false,
+                    modifier = Modifier.testTag("officer_verification_${officer.id}"),
+                )
+            }
+
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = officer.fullName,
@@ -493,8 +673,9 @@ fun OfficerDossierCard(
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                val zipSuffix = if (officer.zipCode.isNotBlank()) " ${officer.zipCode}" else ""
                 Text(
-                    text = "${officer.city}, ${officer.stateCode} · ${officer.rank}",
+                    text = "${officer.city}, ${officer.stateCode}$zipSuffix · ${officer.rank}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

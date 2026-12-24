@@ -10,6 +10,7 @@ import com.example.data.local.OfficerWithIncidentsRelation
 import com.example.data.local.SourceLinkEntity
 import com.example.data.model.CaseStatus
 import com.example.data.model.EmploymentStatus
+import com.example.data.model.EvidentiaryStatus
 import com.example.data.model.IceActivityReport
 import com.example.data.model.IceActivityType
 import com.example.data.model.IncidentCategory
@@ -20,9 +21,9 @@ import com.example.data.model.SourceOrigin
 import com.example.data.model.SourceReference
 import com.example.data.model.VerificationTier
 import com.squareup.moshi.Moshi
-import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
@@ -34,28 +35,43 @@ class CivicRepository(
     private val context: Context,
     private val dao: CivicDao,
 ) {
-    private val moshi: Moshi = Moshi.Builder()
-        .addLast(KotlinJsonAdapterFactory())
-        .build()
+    // All Seed*Dto models use KSP-generated adapters (@JsonClass(generateAdapter = true)),
+    // avoiding kotlin-reflect startup overhead from KotlinJsonAdapterFactory.
+    private val moshi: Moshi = Moshi.Builder().build()
+
+    private val seedPrefs by lazy {
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    }
 
     val officersFlow: Flow<List<OfficerProfile>> =
-        dao.observeAllOfficersWithIncidents().map { relations ->
-            relations.map { it.toDomain() }
-        }
+        dao.observeAllOfficersWithIncidents()
+            .map { relations -> relations.map { it.toDomain() } }
+            .flowOn(Dispatchers.Default)
 
     val iceReportsFlow: Flow<List<IceActivityReport>> =
-        dao.observeAllIceReports().map { entities ->
-            entities.map { it.toDomain() }
-        }
+        dao.observeAllIceReports()
+            .map { entities -> entities.map { it.toDomain() } }
+            .flowOn(Dispatchers.Default)
 
     fun observeOfficer(officerId: String): Flow<OfficerProfile?> =
-        dao.observeOfficerById(officerId).map { it?.toDomain() }
+        dao.observeOfficerById(officerId)
+            .map { it?.toDomain() }
+            .flowOn(Dispatchers.Default)
 
     /**
      * Idempotently seeds bundled JSON records using IGNORE conflict resolution so newly expanded
      * state dossiers are added on existing installs without overwriting user votes or submissions.
+     * Skips JSON parsing on subsequent launches once the current seed version is confirmed present.
      */
     suspend fun ensureSeeded() = withContext(Dispatchers.IO) {
+        val appliedVersion = seedPrefs.getString(KEY_SEED_VERSION, null)
+        if (appliedVersion == CURRENT_SEED_VERSION &&
+            dao.getOfficerCount() > 0 &&
+            dao.getIceReportCount() > 0
+        ) {
+            return@withContext
+        }
+
         val json = context.assets.open("civic_docket_seed.json")
             .bufferedReader()
             .use { it.readText() }
@@ -91,6 +107,7 @@ class CivicRepository(
                         date = inc.date,
                         docketNumber = inc.docketNumber,
                         caseStatus = inc.caseStatus,
+                        verificationStatus = inc.verificationStatus.orEmpty(),
                         summary = inc.summary,
                     )
                 )
@@ -138,10 +155,13 @@ class CivicRepository(
             )
         }
 
-        dao.seedOfficers(officerEntities)
-        dao.seedIncidents(incidentEntities)
-        dao.seedSources(sourceEntities)
-        dao.seedIceReports(iceEntities)
+        dao.seedAll(
+            officers = officerEntities,
+            incidents = incidentEntities,
+            sources = sourceEntities,
+            iceReports = iceEntities,
+        )
+        seedPrefs.edit().putString(KEY_SEED_VERSION, CURRENT_SEED_VERSION).apply()
     }
 
     suspend fun loadRawSeedSchemaPreview(): String = withContext(Dispatchers.IO) {
@@ -159,7 +179,7 @@ class CivicRepository(
         publisher: String,
         url: String,
     ) = withContext(Dispatchers.IO) {
-        val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        val today = formatIsoToday()
         val normalizedUrl = normalizeUrl(url)
         dao.insertSource(
             SourceLinkEntity(
@@ -181,16 +201,17 @@ class CivicRepository(
         incidentTitle: String,
         docketNumber: String,
         caseStatus: CaseStatus,
+        verificationStatus: EvidentiaryStatus,
         summary: String,
         sourceOrigin: SourceOrigin,
         sourceTitle: String,
         sourcePublisher: String,
         sourceUrl: String,
     ) = withContext(Dispatchers.IO) {
-        val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        val today = formatIsoToday()
         val incidentId = "inc-usr-${UUID.randomUUID().toString().take(8)}"
-        dao.insertIncident(
-            IncidentEntity(
+        dao.insertIncidentWithSource(
+            incident = IncidentEntity(
                 id = incidentId,
                 officerId = officerId,
                 category = category.name,
@@ -198,11 +219,10 @@ class CivicRepository(
                 date = today,
                 docketNumber = docketNumber.trim().ifEmpty { "COMMUNITY-${today.replace("-", "")}" },
                 caseStatus = caseStatus.name,
+                verificationStatus = verificationStatus.name,
                 summary = summary.trim(),
-            )
-        )
-        dao.insertSource(
-            SourceLinkEntity(
+            ),
+            source = SourceLinkEntity(
                 id = "src-usr-${UUID.randomUUID().toString().take(8)}",
                 incidentId = incidentId,
                 origin = sourceOrigin.name,
@@ -211,7 +231,7 @@ class CivicRepository(
                 url = normalizeUrl(sourceUrl),
                 publishedDate = today,
                 isCommunitySubmitted = true,
-            )
+            ),
         )
     }
 
@@ -226,6 +246,7 @@ class CivicRepository(
         incidentTitle: String,
         docketNumber: String,
         caseStatus: CaseStatus,
+        verificationStatus: EvidentiaryStatus,
         summary: String,
         sourceOrigin: SourceOrigin,
         sourceTitle: String,
@@ -233,12 +254,19 @@ class CivicRepository(
         sourceUrl: String,
     ): String = withContext(Dispatchers.IO) {
         val officerId = "off-usr-${UUID.randomUUID().toString().take(8)}"
+        val incidentId = "inc-usr-${UUID.randomUUID().toString().take(8)}"
+        val today = formatIsoToday()
         val state = stateCode.trim().uppercase()
         val resolvedZip = zipCode.trim().ifEmpty {
             UsStatesCatalog.byCode[state]?.zipMin?.toString()?.padStart(5, '0') ?: "00000"
         }
-        dao.insertOfficer(
-            OfficerEntity(
+        val empStatus = if (verificationStatus == EvidentiaryStatus.CONVICTED_DECERTIFIED) {
+            EmploymentStatus.DECERTIFIED
+        } else {
+            EmploymentStatus.ACTIVE_DUTY
+        }
+        dao.insertOfficerWithIncidentAndSource(
+            officer = OfficerEntity(
                 id = officerId,
                 fullName = fullName.trim(),
                 badgeNumber = badgeNumber.trim().ifEmpty { "UNLISTED" },
@@ -247,23 +275,90 @@ class CivicRepository(
                 stateCode = state,
                 zipCode = resolvedZip,
                 rank = "Officer",
-                employmentStatus = EmploymentStatus.ACTIVE_DUTY.name,
+                employmentStatus = empStatus.name,
                 yearsOfService = 0,
-            )
-        )
-        submitIncidentAndSourceForOfficer(
-            officerId = officerId,
-            category = category,
-            incidentTitle = incidentTitle,
-            docketNumber = docketNumber,
-            caseStatus = caseStatus,
-            summary = summary,
-            sourceOrigin = sourceOrigin,
-            sourceTitle = sourceTitle,
-            sourcePublisher = sourcePublisher,
-            sourceUrl = sourceUrl,
+            ),
+            incident = IncidentEntity(
+                id = incidentId,
+                officerId = officerId,
+                category = category.name,
+                title = incidentTitle.trim(),
+                date = today,
+                docketNumber = docketNumber.trim().ifEmpty { "COMMUNITY-${today.replace("-", "")}" },
+                caseStatus = caseStatus.name,
+                verificationStatus = verificationStatus.name,
+                summary = summary.trim(),
+            ),
+            source = SourceLinkEntity(
+                id = "src-usr-${UUID.randomUUID().toString().take(8)}",
+                incidentId = incidentId,
+                origin = sourceOrigin.name,
+                title = sourceTitle.trim(),
+                publisher = sourcePublisher.trim().ifEmpty { "Community Submission" },
+                url = normalizeUrl(sourceUrl),
+                publishedDate = today,
+                isCommunitySubmitted = true,
+            ),
         )
         officerId
+    }
+
+    suspend fun bulkImportRecords(
+        rows: List<BulkRecordRow>,
+        tagAsCommunityQueue: Boolean,
+    ): Int = withContext(Dispatchers.IO) {
+        if (rows.isEmpty()) return@withContext 0
+        val today = formatIsoToday()
+        val officerEntities = mutableListOf<OfficerEntity>()
+        val incidentEntities = mutableListOf<IncidentEntity>()
+        val sourceEntities = mutableListOf<SourceLinkEntity>()
+
+        rows.forEach { row ->
+            val officerId = "off-imp-${UUID.randomUUID().toString().take(8)}"
+            val incidentId = "inc-imp-${UUID.randomUUID().toString().take(8)}"
+            val sourceId = "src-imp-${UUID.randomUUID().toString().take(8)}"
+            officerEntities.add(
+                OfficerEntity(
+                    id = officerId,
+                    fullName = row.fullName,
+                    badgeNumber = row.badgeNumber,
+                    department = row.department,
+                    city = row.city,
+                    stateCode = row.stateCode,
+                    zipCode = row.zipCode,
+                    rank = row.rank,
+                    employmentStatus = row.employmentStatus.name,
+                    yearsOfService = 0,
+                )
+            )
+            incidentEntities.add(
+                IncidentEntity(
+                    id = incidentId,
+                    officerId = officerId,
+                    category = row.category.name,
+                    title = row.incidentTitle,
+                    date = row.date,
+                    docketNumber = row.docketNumber,
+                    caseStatus = row.caseStatus.name,
+                    verificationStatus = row.verificationStatus.name,
+                    summary = row.summary,
+                )
+            )
+            sourceEntities.add(
+                SourceLinkEntity(
+                    id = sourceId,
+                    incidentId = incidentId,
+                    origin = row.sourceOrigin.name,
+                    title = row.sourceTitle,
+                    publisher = if (tagAsCommunityQueue) "${row.sourcePublisher} (Community Queue)" else row.sourcePublisher,
+                    url = row.sourceUrl,
+                    publishedDate = today,
+                    isCommunitySubmitted = tagAsCommunityQueue,
+                )
+            )
+        }
+        dao.insertBulkBatch(officerEntities, incidentEntities, sourceEntities)
+        rows.size
     }
 
     suspend fun submitIceActivityReport(
@@ -335,30 +430,23 @@ class CivicRepository(
         )
     }
 
-    private fun OfficerWithIncidentsRelation.toDomain(): OfficerProfile = OfficerProfile(
-        id = officer.id,
-        fullName = officer.fullName,
-        badgeNumber = officer.badgeNumber,
-        department = officer.department,
-        city = officer.city,
-        stateCode = officer.stateCode,
-        zipCode = officer.zipCode,
-        rank = officer.rank,
-        employmentStatus = EmploymentStatus.fromKey(officer.employmentStatus),
-        yearsOfService = officer.yearsOfService,
-        incidents = incidents
-            .sortedByDescending { it.incident.date }
-            .map { incRel ->
-                IncidentRecord(
-                    id = incRel.incident.id,
-                    officerId = incRel.incident.officerId,
-                    category = IncidentCategory.fromKey(incRel.incident.category),
-                    title = incRel.incident.title,
-                    date = incRel.incident.date,
-                    docketNumber = incRel.incident.docketNumber,
-                    caseStatus = CaseStatus.fromKey(incRel.incident.caseStatus),
-                    summary = incRel.incident.summary,
-                    sources = incRel.sources.map { src ->
+    private fun OfficerWithIncidentsRelation.toDomain(): OfficerProfile {
+        val empStatus = EmploymentStatus.fromKey(officer.employmentStatus)
+        return OfficerProfile(
+            id = officer.id,
+            fullName = officer.fullName,
+            badgeNumber = officer.badgeNumber,
+            department = officer.department,
+            city = officer.city,
+            stateCode = officer.stateCode,
+            zipCode = officer.zipCode,
+            rank = officer.rank,
+            employmentStatus = empStatus,
+            yearsOfService = officer.yearsOfService,
+            incidents = incidents
+                .sortedByDescending { it.incident.date }
+                .map { incRel ->
+                    val mappedSources = incRel.sources.map { src ->
                         SourceReference(
                             id = src.id,
                             incidentId = src.incidentId,
@@ -369,10 +457,28 @@ class CivicRepository(
                             publishedDate = src.publishedDate,
                             isCommunitySubmitted = src.isCommunitySubmitted,
                         )
-                    },
-                )
-            },
-    )
+                    }
+                    val mappedStatus = CaseStatus.fromKey(incRel.incident.caseStatus)
+                    IncidentRecord(
+                        id = incRel.incident.id,
+                        officerId = incRel.incident.officerId,
+                        category = IncidentCategory.fromKey(incRel.incident.category),
+                        title = incRel.incident.title,
+                        date = incRel.incident.date,
+                        docketNumber = incRel.incident.docketNumber,
+                        caseStatus = mappedStatus,
+                        verificationStatus = EvidentiaryStatus.infer(
+                            explicitKey = incRel.incident.verificationStatus,
+                            caseStatus = mappedStatus,
+                            employmentStatus = empStatus,
+                            sources = mappedSources,
+                        ),
+                        summary = incRel.incident.summary,
+                        sources = mappedSources,
+                    )
+                },
+        )
+    }
 
     private fun IceReportEntity.toDomain(): IceActivityReport = IceActivityReport(
         id = id,
@@ -396,6 +502,17 @@ class CivicRepository(
     )
 
     companion object {
+        private const val PREFS_NAME = "civic_seed_prefs"
+        private const val KEY_SEED_VERSION = "seeded_schema_version"
+        private const val CURRENT_SEED_VERSION = "3.0-all-51-me"
+
+        private val ISO_DATE_FORMATTER = object : ThreadLocal<SimpleDateFormat>() {
+            override fun initialValue(): SimpleDateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        }
+
+        private fun formatIsoToday(): String =
+            requireNotNull(ISO_DATE_FORMATTER.get()).format(Date())
+
         private val URL_HOST_REGEX = Regex(
             pattern = "^(https?://)?[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)+(:\\d+)?(/\\S*)?$"
         )

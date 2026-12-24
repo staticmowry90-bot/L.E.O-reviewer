@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [
@@ -12,7 +14,7 @@ import androidx.room.RoomDatabase
         SourceLinkEntity::class,
         IceReportEntity::class,
     ],
-    version = 1,
+    version = 3,
     exportSchema = false,
 )
 abstract class CivicDatabase : RoomDatabase() {
@@ -22,13 +24,38 @@ abstract class CivicDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: CivicDatabase? = null
 
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE incidents ADD COLUMN verificationStatus TEXT NOT NULL DEFAULT ''"
+                )
+            }
+        }
+
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_officers_stateCode_fullName` ON `officers` (`stateCode`, `fullName`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_officers_zipCode` ON `officers` (`zipCode`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_ice_reports_timestampMillis` ON `ice_reports` (`timestampMillis`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_ice_reports_stateCode` ON `ice_reports` (`stateCode`)"
+                )
+            }
+        }
+
         fun getInstance(context: Context): CivicDatabase =
             INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
                     CivicDatabase::class.java,
                     "civic_docket.db",
-                ).build().also { INSTANCE = it }
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { INSTANCE = it }
             }
     }
 }

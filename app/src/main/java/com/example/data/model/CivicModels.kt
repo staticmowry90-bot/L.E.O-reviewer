@@ -92,6 +92,70 @@ enum class VerificationTier(val label: String) {
     }
 }
 
+enum class EvidentiaryStatus(
+    val label: String,
+    val badgeSubtitle: String,
+    val description: String,
+) {
+    CONVICTED_DECERTIFIED(
+        label = "Convicted / Decertified",
+        badgeSubtitle = "High Verification",
+        description = "Backed by criminal court conviction, guilty plea, or official state POST / MCJA revocation.",
+    ),
+    SUBSTANTIATED_SETTLED(
+        label = "Substantiated / Settled",
+        badgeSubtitle = "Verified Record",
+        description = "Backed by an internal affairs finding, civil lawsuit settlement, or official FOAA/FOIA disciplinary release.",
+    ),
+    PENDING_INDICTED(
+        label = "Pending Charges / Indicted",
+        badgeSubtitle = "Presumed Innocent Pending Trial",
+        description = "Backed by active court dockets, grand jury indictments, or official arrest records.",
+    ),
+    VERIFIED_NEWS_ACCUSATION(
+        label = "Verified News / Public Accusation",
+        badgeSubtitle = "Reported / Under Review",
+        description = "Backed by 2+ reputable news reports, public bodycam/bystander video, or formal civilian complaints under investigation.",
+    );
+
+    companion object {
+        fun fromKeyOrNull(key: String?): EvidentiaryStatus? {
+            if (key.isNullOrBlank()) return null
+            val normalized = key.trim().uppercase().replace("-", "_").replace(" ", "_")
+            return entries.find { it.name == normalized } ?: when {
+                normalized.contains("CONVICT") || normalized.contains("DECERT") -> CONVICTED_DECERTIFIED
+                normalized.contains("SUBSTAN") || normalized.contains("SETTL") || normalized.contains("FOIA") || normalized.contains("FOAA") -> SUBSTANTIATED_SETTLED
+                normalized.contains("PEND") || normalized.contains("INDICT") || normalized.contains("CHARGE") -> PENDING_INDICTED
+                normalized.contains("NEWS") || normalized.contains("ACCUS") || normalized.contains("MEDIA") -> VERIFIED_NEWS_ACCUSATION
+                else -> null
+            }
+        }
+
+        fun infer(
+            explicitKey: String?,
+            caseStatus: CaseStatus,
+            employmentStatus: EmploymentStatus = EmploymentStatus.ACTIVE_DUTY,
+            sources: List<SourceReference> = emptyList(),
+        ): EvidentiaryStatus {
+            fromKeyOrNull(explicitKey)?.let { return it }
+            return when {
+                caseStatus == CaseStatus.CONVICTED || employmentStatus == EmploymentStatus.DECERTIFIED ->
+                    CONVICTED_DECERTIFIED
+                caseStatus == CaseStatus.SUSTAINED || caseStatus == CaseStatus.SETTLED ->
+                    SUBSTANTIATED_SETTLED
+                caseStatus == CaseStatus.PENDING ->
+                    PENDING_INDICTED
+                caseStatus == CaseStatus.UNDER_INVESTIGATION ->
+                    VERIFIED_NEWS_ACCUSATION
+                sources.any { it.origin == SourceOrigin.OFFICIAL_PUBLIC_RECORD } ->
+                    SUBSTANTIATED_SETTLED
+                else ->
+                    VERIFIED_NEWS_ACCUSATION
+            }
+        }
+    }
+}
+
 enum class DateRangeFilter(val label: String) {
     ALL("All Dates"),
     RECENT_2025_2026("2025–2026"),
@@ -104,13 +168,21 @@ data class UserLocation(
     val city: String? = null,
     val stateCode: String? = null,
     val zipCode: String? = null,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
     val isAutoDetected: Boolean = false,
 ) {
-    val isNational: Boolean get() = stateCode.isNullOrBlank()
+    val isNational: Boolean get() = stateCode.isNullOrBlank() && zipCode.isNullOrBlank()
 
     fun displayLabel(): String = when {
-        !city.isNullOrBlank() && !stateCode.isNullOrBlank() -> "$city, $stateCode"
-        !stateCode.isNullOrBlank() -> stateCode
+        !city.isNullOrBlank() && !stateCode.isNullOrBlank() && !zipCode.isNullOrBlank() ->
+            "$city, $stateCode · $zipCode"
+        !city.isNullOrBlank() && !stateCode.isNullOrBlank() ->
+            "$city, $stateCode"
+        !zipCode.isNullOrBlank() && !stateCode.isNullOrBlank() ->
+            "ZIP $zipCode ($stateCode)"
+        !stateCode.isNullOrBlank() ->
+            stateCode
         else -> "All 50 States"
     }
 }
@@ -134,11 +206,12 @@ data class IncidentRecord(
     val date: String,
     val docketNumber: String,
     val caseStatus: CaseStatus,
+    val verificationStatus: EvidentiaryStatus,
     val summary: String,
     val sources: List<SourceReference>,
 ) {
-    val hasVerifiedOfficialSource: Boolean
-        get() = sources.any { it.origin == SourceOrigin.OFFICIAL_PUBLIC_RECORD }
+    val hasVerifiedOfficialSource: Boolean =
+        sources.any { it.origin == SourceOrigin.OFFICIAL_PUBLIC_RECORD }
 }
 
 data class OfficerProfile(
@@ -154,29 +227,29 @@ data class OfficerProfile(
     val yearsOfService: Int,
     val incidents: List<IncidentRecord>,
 ) {
-    val verifiedRecordCount: Int
-        get() = incidents.sumOf { inc ->
-            inc.sources.count { it.origin == SourceOrigin.OFFICIAL_PUBLIC_RECORD }
-        }
+    val verifiedRecordCount: Int = incidents.sumOf { inc ->
+        inc.sources.count { it.origin == SourceOrigin.OFFICIAL_PUBLIC_RECORD }
+    }
 
-    val databaseIndexCount: Int
-        get() = incidents.sumOf { inc ->
-            inc.sources.count { it.origin == SourceOrigin.ACCOUNTABILITY_DATABASE }
-        }
+    val databaseIndexCount: Int = incidents.sumOf { inc ->
+        inc.sources.count { it.origin == SourceOrigin.ACCOUNTABILITY_DATABASE }
+    }
 
-    val communityLinkCount: Int
-        get() = incidents.sumOf { inc ->
-            inc.sources.count { it.origin == SourceOrigin.SOCIAL_MEDIA_VIDEO || it.isCommunitySubmitted }
-        }
+    val communityLinkCount: Int = incidents.sumOf { inc ->
+        inc.sources.count { it.origin == SourceOrigin.SOCIAL_MEDIA_VIDEO || it.isCommunitySubmitted }
+    }
 
-    val categories: Set<IncidentCategory>
-        get() = incidents.map { it.category }.toSet()
+    val categories: Set<IncidentCategory> = incidents.mapTo(LinkedHashSet()) { it.category }
 
-    val statuses: Set<CaseStatus>
-        get() = incidents.map { it.caseStatus }.toSet()
+    val statuses: Set<CaseStatus> = incidents.mapTo(LinkedHashSet()) { it.caseStatus }
 
-    val hasVerifiedOfficialRecord: Boolean
-        get() = verifiedRecordCount > 0
+    val verificationStatuses: Set<EvidentiaryStatus> =
+        incidents.mapTo(LinkedHashSet()) { it.verificationStatus }
+
+    val highestVerificationStatus: EvidentiaryStatus? =
+        incidents.minByOrNull { it.verificationStatus.ordinal }?.verificationStatus
+
+    val hasVerifiedOfficialRecord: Boolean = verifiedRecordCount > 0
 }
 
 data class IceActivityReport(
@@ -236,6 +309,7 @@ data class SeedIncidentDto(
     val date: String,
     val docketNumber: String,
     val caseStatus: String,
+    val verificationStatus: String? = null,
     val summary: String,
     val sources: List<SeedSourceDto>,
 )
