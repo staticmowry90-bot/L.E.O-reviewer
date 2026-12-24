@@ -1,0 +1,1911 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetNotice": "Structured sample civic transparency dataset combining illustrative public-docket schemas and community report formats for immediate offline and local testing.",
+  "officers": [
+    {
+      "id": "off-tx-001",
+      "fullName": "Marcus R. Vance",
+      "badgeNumber": "4821",
+      "department": "Austin Police Department",
+      "city": "Austin",
+      "stateCode": "TX",
+      "zipCode": "78701",
+      "rank": "Senior Patrol Officer",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 11,
+      "incidents": [
+        {
+          "id": "inc-tx-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Use of Less-Lethal Projectile During Downtown Assembly",
+          "date": "2024-05-18",
+          "docketNumber": "D-1-DC-24-301192",
+          "caseStatus": "SETTLED",
+          "summary": "Civil rights complaint alleging improper deployment of kinetic impact munitions at close range during a downtown public assembly. City council approved civil settlement following internal review.",
+          "sources": [
+            {
+              "id": "src-tx-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Travis County District Court Civil Docket D-1-DC-24-301192",
+              "publisher": "Travis County District Clerk (FOIA Release)",
+              "url": "https://www.traviscountytx.gov/district-clerk",
+              "publishedDate": "2025-02-14",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-tx-001-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "Texas TCOLE Disciplinary & Decertification Entry",
+              "publisher": "OpenOversight / National Decertification Index",
+              "url": "https://openoversight.com",
+              "publishedDate": "2025-03-01",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-tx-001-3",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "Bystander & Released Bodycam Sync Analysis (6th St)",
+              "publisher": "YouTube Public Records Archive",
+              "url": "https://www.youtube.com",
+              "publishedDate": "2024-06-03",
+              "isCommunitySubmitted": true
+            }
+          ]
+        },
+        {
+          "id": "inc-tx-001-b",
+          "category": "POLICY_VIOLATION",
+          "title": "Failure to Activate Body-Worn Camera During Traffic Stop",
+          "date": "2023-09-12",
+          "docketNumber": "IA-2023-0844",
+          "caseStatus": "SUSTAINED",
+          "summary": "Internal Affairs sustained a General Order 303 violation after officer deactivated body-worn camera audio prior to a roadside vehicle search.",
+          "sources": [
+            {
+              "id": "src-tx-001-4",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "APD Office of Police Oversight Disciplinary Memo",
+              "publisher": "City of Austin Open Records",
+              "url": "https://www.austintexas.gov/department/office-police-oversight",
+              "publishedDate": "2023-12-08",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-tx-002",
+      "fullName": "Elena M. Delgado",
+      "badgeNumber": "7194",
+      "department": "Houston Police Department",
+      "city": "Houston",
+      "stateCode": "TX",
+      "zipCode": "77002",
+      "rank": "Sergeant",
+      "employmentStatus": "SUSPENDED",
+      "yearsOfService": 14,
+      "incidents": [
+        {
+          "id": "inc-tx-002-a",
+          "category": "COURT_CASE",
+          "title": "Brady Disclosure & Warrant Affidavit Discrepancy",
+          "date": "2025-01-22",
+          "docketNumber": "4:25-CR-00148",
+          "caseStatus": "PENDING",
+          "summary": "Harris County District Attorney placed officer on Brady disclosure roster following evidentiary hearing examining inaccuracies in a narcotics search warrant affidavit.",
+          "sources": [
+            {
+              "id": "src-tx-002-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Harris County Evidentiary Suppression Order",
+              "publisher": "U.S. District Court / PACER Public Index",
+              "url": "https://pacer.uscourts.gov",
+              "publishedDate": "2025-04-11",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-tx-002-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "Giglio / Brady List Profile #TX-7194",
+              "publisher": "Brady List Accountability Project",
+              "url": "https://giglio-bradylist.com",
+              "publishedDate": "2025-04-19",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ca-001",
+      "fullName": "Devon K. Holloway",
+      "badgeNumber": "39042",
+      "department": "Los Angeles Police Department",
+      "city": "Los Angeles",
+      "stateCode": "CA",
+      "zipCode": "90012",
+      "rank": "Police Officer III",
+      "employmentStatus": "TERMINATED",
+      "yearsOfService": 9,
+      "incidents": [
+        {
+          "id": "inc-ca-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Unauthorized Carotid Restraint Hold During Foot Pursuit",
+          "date": "2023-11-04",
+          "docketNumber": "24STCV08112",
+          "caseStatus": "SETTLED",
+          "summary": "SB 1421 public disclosure release confirmed sustained Board of Rights finding for applying a prohibited neck restraint after suspect was already handcuffed.",
+          "sources": [
+            {
+              "id": "src-ca-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "California SB 1421 Public Records Release #2024-0419",
+              "publisher": "California POST / LAPD Public Disclosure",
+              "url": "https://post.ca.gov",
+              "publishedDate": "2024-08-19",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-ca-001-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "California Reporting Project Officer File",
+              "publisher": "CopCheck / Clean Slate Index",
+              "url": "https://openoversight.com",
+              "publishedDate": "2024-09-02",
+              "isCommunitySubmitted": false
+            }
+          ]
+        },
+        {
+          "id": "inc-ca-001-b",
+          "category": "OUI_DUI",
+          "title": "Off-Duty Misdemeanor DUI Arrest on I-10",
+          "date": "2022-07-19",
+          "docketNumber": "2CR04892",
+          "caseStatus": "CONVICTED",
+          "summary": "Arrested by California Highway Patrol while off duty with BAC exceeding legal threshold. Entered no-contest plea to Vehicle Code 23152(b).",
+          "sources": [
+            {
+              "id": "src-ca-001-3",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "LA County Superior Court Criminal Disposition",
+              "publisher": "Los Angeles Superior Court Portal",
+              "url": "https://www.lacourt.org",
+              "publishedDate": "2023-01-14",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ca-002",
+      "fullName": "Trevor J. Callahan",
+      "badgeNumber": "2147",
+      "department": "San Francisco Police Department",
+      "city": "San Francisco",
+      "stateCode": "CA",
+      "zipCode": "94103",
+      "rank": "Inspector",
+      "employmentStatus": "ACTIVE_DUTY",
+      "yearsOfService": 16,
+      "incidents": [
+        {
+          "id": "inc-ca-002-a",
+          "category": "POLICY_VIOLATION",
+          "title": "Improper Database Query of Protected Witness Records",
+          "date": "2025-03-09",
+          "docketNumber": "DPA-25-0194",
+          "caseStatus": "UNDER_INVESTIGATION",
+          "summary": "Department of Police Accountability audit identified non-case-related CLETS queries accessing personal records of local journalists and organizers.",
+          "sources": [
+            {
+              "id": "src-ca-002-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "SF Department of Police Accountability Monthly Docket",
+              "publisher": "City and County of San Francisco DPA",
+              "url": "https://www.sf.gov/departments/department-police-accountability",
+              "publishedDate": "2025-06-01",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-ca-002-2",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "Local Investigative Thread & Sunshine Ordinance PDF",
+              "publisher": "MuckRock / Civic Journalism Archive",
+              "url": "https://www.muckrock.com",
+              "publishedDate": "2025-06-15",
+              "isCommunitySubmitted": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ny-001",
+      "fullName": "Anthony P. Moretti",
+      "badgeNumber": "18492",
+      "department": "New York Police Department",
+      "city": "New York",
+      "stateCode": "NY",
+      "zipCode": "10013",
+      "rank": "Detective",
+      "employmentStatus": "ACTIVE_DUTY",
+      "yearsOfService": 13,
+      "incidents": [
+        {
+          "id": "inc-ny-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Substantiated CCRB Force Complaint in Brooklyn Precinct",
+          "date": "2024-02-11",
+          "docketNumber": "CCRB-202401482",
+          "caseStatus": "SUSTAINED",
+          "summary": "Civilian Complaint Review Board substantiated physical force and discourtesy allegations following subway platform arrest captured on station cameras.",
+          "sources": [
+            {
+              "id": "src-ny-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "NYC CCRB Officer Disciplinary History Export",
+              "publisher": "NYC Civilian Complaint Review Board",
+              "url": "https://www.nyc.gov/site/ccrb/index.page",
+              "publishedDate": "2024-11-20",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-ny-001-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "50-a.org / OpenOversight NYPD Officer Ledger",
+              "publisher": "OpenOversight NY",
+              "url": "https://www.50-a.org",
+              "publishedDate": "2024-12-01",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-ny-001-3",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "Commuter Video Footage of Platform Arrest",
+              "publisher": "Reddit r/nyc Public Thread",
+              "url": "https://www.reddit.com",
+              "publishedDate": "2024-02-12",
+              "isCommunitySubmitted": true
+            }
+          ]
+        },
+        {
+          "id": "inc-ny-001-b",
+          "category": "COURT_CASE",
+          "title": "Federal Section 1983 False Arrest Civil Suit",
+          "date": "2022-08-29",
+          "docketNumber": "1:22-CV-07314",
+          "caseStatus": "SETTLED",
+          "summary": "Eastern District of New York civil action alleging unlawful stop and prolonged detention without probable cause; resolved via municipal stipulation.",
+          "sources": [
+            {
+              "id": "src-ny-001-4",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "EDNY Civil Stipulation of Settlement",
+              "publisher": "PACER Federal Court Records",
+              "url": "https://pacer.uscourts.gov",
+              "publishedDate": "2023-10-04",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-il-001",
+      "fullName": "Gregory L. Kowalski",
+      "badgeNumber": "9204",
+      "department": "Chicago Police Department",
+      "city": "Chicago",
+      "stateCode": "IL",
+      "zipCode": "60607",
+      "rank": "Patrol Officer",
+      "employmentStatus": "SUSPENDED",
+      "yearsOfService": 8,
+      "incidents": [
+        {
+          "id": "inc-il-001-a",
+          "category": "DOMESTIC_VIOLENCE",
+          "title": "Off-Duty Domestic Battery Charge & Order of Protection",
+          "date": "2024-10-15",
+          "docketNumber": "24-DV-74108",
+          "caseStatus": "PENDING",
+          "summary": "Relieved of police powers pending Cook County Domestic Violence Division court proceedings following emergency order of protection filing.",
+          "sources": [
+            {
+              "id": "src-il-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "COPA Log #2024-0008192 Summary Report",
+              "publisher": "Chicago Civilian Office of Police Accountability",
+              "url": "https://www.chicagocopa.org",
+              "publishedDate": "2025-01-09",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-il-001-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "CPDP / Invisible Institute Officer Profile",
+              "publisher": "Citizens Police Data Project",
+              "url": "https://cpdp.co",
+              "publishedDate": "2025-01-18",
+              "isCommunitySubmitted": false
+            }
+          ]
+        },
+        {
+          "id": "inc-il-001-b",
+          "category": "POLICY_VIOLATION",
+          "title": "Improper Vehicle Pursuit Violating Foot & Auto Chase Policy",
+          "date": "2023-04-21",
+          "docketNumber": "COPA-2023-02210",
+          "caseStatus": "SUSTAINED",
+          "summary": "Initiated high-speed pursuit for minor equipment infraction in residential zone without supervisor authorization.",
+          "sources": [
+            {
+              "id": "src-il-001-3",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "COPA Final Summary Finding",
+              "publisher": "Chicago COPA Portal",
+              "url": "https://www.chicagocopa.org",
+              "publishedDate": "2023-11-30",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-fl-001",
+      "fullName": "Carlos E. Navarro",
+      "badgeNumber": "5518",
+      "department": "Miami-Dade Police Department",
+      "city": "Miami",
+      "stateCode": "FL",
+      "zipCode": "33130",
+      "rank": "Corporal",
+      "employmentStatus": "RESIGNED",
+      "yearsOfService": 10,
+      "incidents": [
+        {
+          "id": "inc-fl-001-a",
+          "category": "OUI_DUI",
+          "title": "DUI Crash Involving Unmarked Department Vehicle",
+          "date": "2025-02-03",
+          "docketNumber": "F25-002841",
+          "caseStatus": "CONVICTED",
+          "summary": "Charged with DUI property damage after colliding with parked vehicles in Coral Gables. Resigned prior to administrative termination hearing; Florida FDLE review initiated.",
+          "sources": [
+            {
+              "id": "src-fl-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Florida FDLE CJSTC Disciplinary Docket",
+              "publisher": "Florida Dept. of Law Enforcement Public Records",
+              "url": "https://www.fdle.state.fl.us",
+              "publishedDate": "2025-07-12",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-fl-001-2",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "Coral Gables PD Dashcam Release Coverage",
+              "publisher": "YouTube Local News Broadcast",
+              "url": "https://www.youtube.com",
+              "publishedDate": "2025-02-28",
+              "isCommunitySubmitted": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-wa-001",
+      "fullName": "Nathaniel B. Lindholm",
+      "badgeNumber": "8312",
+      "department": "Seattle Police Department",
+      "city": "Seattle",
+      "stateCode": "WA",
+      "zipCode": "98104",
+      "rank": "Patrol Officer",
+      "employmentStatus": "ACTIVE_DUTY",
+      "yearsOfService": 12,
+      "incidents": [
+        {
+          "id": "inc-wa-001-a",
+          "category": "POLICY_VIOLATION",
+          "title": "Unprofessional Conduct & De-escalation Policy Breach",
+          "date": "2024-09-07",
+          "docketNumber": "OPA-2024-0391",
+          "caseStatus": "SUSTAINED",
+          "summary": "Office of Police Accountability sustained allegation of failing to follow mandatory crisis de-escalation standards during wellness check in Capitol Hill.",
+          "sources": [
+            {
+              "id": "src-wa-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Seattle OPA Closed Case Summary 2024OPA-0391",
+              "publisher": "City of Seattle OPA",
+              "url": "https://www.seattle.gov/opa",
+              "publishedDate": "2025-03-14",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-wa-001-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "Washington State Officer Misconduct Index",
+              "publisher": "CopCheck / WA CJTC Portal",
+              "url": "https://cjtc.wa.gov",
+              "publishedDate": "2025-04-02",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ga-001",
+      "fullName": "Derrick T. Simmons",
+      "badgeNumber": "6429",
+      "department": "Atlanta Police Department",
+      "city": "Atlanta",
+      "stateCode": "GA",
+      "zipCode": "30303",
+      "rank": "Patrol Officer",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 6,
+      "incidents": [
+        {
+          "id": "inc-ga-001-a",
+          "category": "COURT_CASE",
+          "title": "Violation of Oath by Public Officer & False Report",
+          "date": "2024-01-19",
+          "docketNumber": "24SC191404",
+          "caseStatus": "CONVICTED",
+          "summary": "Fulton County prosecution for falsifying incident report entries that contradicted patrol vehicle camera recordings. Georgia POST revoked peace officer certification.",
+          "sources": [
+            {
+              "id": "src-ga-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Georgia POST Revocation Order #2024-1182",
+              "publisher": "Georgia POST Council",
+              "url": "https://gapost.org",
+              "publishedDate": "2024-12-03",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-ga-001-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "Brady List Georgia Verification Entry",
+              "publisher": "Brady List Database",
+              "url": "https://giglio-bradylist.com",
+              "publishedDate": "2025-01-10",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-co-001",
+      "fullName": "Bradley W. Mercer",
+      "badgeNumber": "P1409",
+      "department": "Denver Police Department",
+      "city": "Denver",
+      "stateCode": "CO",
+      "zipCode": "80202",
+      "rank": "Technician",
+      "employmentStatus": "TERMINATED",
+      "yearsOfService": 9,
+      "incidents": [
+        {
+          "id": "inc-co-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Disproportionate Physical Force During LoDo Detainment",
+          "date": "2024-07-26",
+          "docketNumber": "2024CV32904",
+          "caseStatus": "SETTLED",
+          "summary": "Colorado POST database lists termination for excessive force during a late-night disturbance response; bystander footage prompted independent monitor investigation.",
+          "sources": [
+            {
+              "id": "src-co-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Colorado SB20-217 Public Misconduct Database Record",
+              "publisher": "Colorado POST Attorney General Portal",
+              "url": "https://post.colorado.gov",
+              "publishedDate": "2025-01-30",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-co-001-2",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "LoDo Sidewalk Witness Recording",
+              "publisher": "YouTube Public Watch Channel",
+              "url": "https://www.youtube.com",
+              "publishedDate": "2024-07-28",
+              "isCommunitySubmitted": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-az-001",
+      "fullName": "Hector V. Morales",
+      "badgeNumber": "9941",
+      "department": "Phoenix Police Department",
+      "city": "Phoenix",
+      "stateCode": "AZ",
+      "zipCode": "85003",
+      "rank": "Sergeant",
+      "employmentStatus": "ACTIVE_DUTY",
+      "yearsOfService": 15,
+      "incidents": [
+        {
+          "id": "inc-az-001-a",
+          "category": "COURT_CASE",
+          "title": "Fourth Amendment Unlawful Detention Ruling",
+          "date": "2024-04-10",
+          "docketNumber": "2:24-CV-00841",
+          "caseStatus": "PENDING",
+          "summary": "Federal civil rights complaint citing detention of community legal observers without reasonable suspicion; cited in municipal pattern-or-practice audit.",
+          "sources": [
+            {
+              "id": "src-az-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "District of Arizona Civil Docket 2:24-CV-00841",
+              "publisher": "U.S. District Court Arizona",
+              "url": "https://pacer.uscourts.gov",
+              "publishedDate": "2024-09-12",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-az-001-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "Arizona Brady List Public Entry",
+              "publisher": "Brady List / AZ Integrity Index",
+              "url": "https://giglio-bradylist.com",
+              "publishedDate": "2024-10-05",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-mn-001",
+      "fullName": "Kirsten A. Sorensen",
+      "badgeNumber": "4108",
+      "department": "Minneapolis Police Department",
+      "city": "Minneapolis",
+      "stateCode": "MN",
+      "zipCode": "55415",
+      "rank": "Patrol Officer",
+      "employmentStatus": "SUSPENDED",
+      "yearsOfService": 7,
+      "incidents": [
+        {
+          "id": "inc-mn-001-a",
+          "category": "POLICY_VIOLATION",
+          "title": "Failure to Intervene & Report Improper Force",
+          "date": "2025-01-14",
+          "docketNumber": "OPCR-25-0082",
+          "caseStatus": "SUSTAINED",
+          "summary": "Office of Police Conduct Review sustained duty-to-intervene violation after officer omitted a colleague's use of chemical irritant from incident documentation.",
+          "sources": [
+            {
+              "id": "src-mn-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Minneapolis OPCR Disciplinary Determination",
+              "publisher": "City of Minneapolis Civil Rights Dept.",
+              "url": "https://www.minneapolismn.gov",
+              "publishedDate": "2025-05-22",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ma-001",
+      "fullName": "Patrick S. Gallagher",
+      "badgeNumber": "3088",
+      "department": "Boston Police Department",
+      "city": "Boston",
+      "stateCode": "MA",
+      "zipCode": "02108",
+      "rank": "Detective",
+      "employmentStatus": "RESIGNED",
+      "yearsOfService": 18,
+      "incidents": [
+        {
+          "id": "inc-ma-001-a",
+          "category": "COURT_CASE",
+          "title": "Overtime Fraud & Payroll Falsification Indictment",
+          "date": "2023-06-30",
+          "docketNumber": "1:23-CR-10192",
+          "caseStatus": "CONVICTED",
+          "summary": "Convicted in federal court of submitting fraudulent detail overtime vouchers for unworked shifts; listed in Massachusetts POST Commission disciplinary index.",
+          "sources": [
+            {
+              "id": "src-ma-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Massachusetts POST Commission Disciplinary Record",
+              "publisher": "Mass. Peace Officer Standards & Training",
+              "url": "https://www.mass.gov/orgs/peace-officer-standards-and-training-commission",
+              "publishedDate": "2024-03-11",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-ma-001-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "Woke Windows / BPD Accountability Profile",
+              "publisher": "Civic Transparency Data Collective",
+              "url": "https://openoversight.com",
+              "publishedDate": "2024-03-20",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-pa-001",
+      "fullName": "Raymond C. Kowalczyk",
+      "badgeNumber": "6125",
+      "department": "Philadelphia Police Department",
+      "city": "Philadelphia",
+      "stateCode": "PA",
+      "zipCode": "19107",
+      "rank": "Patrol Officer",
+      "employmentStatus": "TERMINATED",
+      "yearsOfService": 12,
+      "incidents": [
+        {
+          "id": "inc-pa-001-a",
+          "category": "DOMESTIC_VIOLENCE",
+          "title": "Simple Assault & Protection From Abuse Violation",
+          "date": "2024-03-27",
+          "docketNumber": "MC-51-CR-0006214",
+          "caseStatus": "CONVICTED",
+          "summary": "Convicted in Philadelphia Municipal Court for violating an active Protection From Abuse order; subsequently dismissed by Police Board of Inquiry.",
+          "sources": [
+            {
+              "id": "src-pa-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "PA Unified Judicial System Municipal Docket",
+              "publisher": "Unified Judicial System of Pennsylvania",
+              "url": "https://ujsportal.pacourts.us",
+              "publishedDate": "2024-09-18",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-oh-001",
+      "fullName": "Caleb D. Pritchard",
+      "badgeNumber": "2759",
+      "department": "Columbus Division of Police",
+      "city": "Columbus",
+      "stateCode": "OH",
+      "zipCode": "43215",
+      "rank": "Patrol Officer",
+      "employmentStatus": "ACTIVE_DUTY",
+      "yearsOfService": 5,
+      "incidents": [
+        {
+          "id": "inc-oh-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Chemical Spray Use Against Seated Demonstrators",
+          "date": "2024-08-14",
+          "docketNumber": "2:24-CV-03910",
+          "caseStatus": "PENDING",
+          "summary": "Pending federal civil action alleging deployment of pepper spray on non-violent demonstrators without audible dispersal warning.",
+          "sources": [
+            {
+              "id": "src-oh-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Southern District of Ohio Complaint Filing",
+              "publisher": "PACER Federal Court Index",
+              "url": "https://pacer.uscourts.gov",
+              "publishedDate": "2024-11-02",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-oh-001-2",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "Downtown High St Livestream Clip",
+              "publisher": "YouTube Civic Watch",
+              "url": "https://www.youtube.com",
+              "publishedDate": "2024-08-15",
+              "isCommunitySubmitted": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-or-001",
+      "fullName": "Shane M. Whitaker",
+      "badgeNumber": "50341",
+      "department": "Portland Police Bureau",
+      "city": "Portland",
+      "stateCode": "OR",
+      "zipCode": "97204",
+      "rank": "Officer",
+      "employmentStatus": "ACTIVE_DUTY",
+      "yearsOfService": 11,
+      "incidents": [
+        {
+          "id": "inc-or-001-a",
+          "category": "POLICY_VIOLATION",
+          "title": "Incomplete Use-of-Force Reporting & Identification Concealment",
+          "date": "2024-11-11",
+          "docketNumber": "IPR-2024-C-0412",
+          "caseStatus": "SUSTAINED",
+          "summary": "Independent Police Review documented failure to display required badge identifier during crowd-management assignment.",
+          "sources": [
+            {
+              "id": "src-or-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Oregon DPSST Officer Discipline Ledger",
+              "publisher": "Oregon Dept. of Public Safety Standards",
+              "url": "https://www.oregon.gov/dpsst",
+              "publishedDate": "2025-02-19",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-nc-001",
+      "fullName": "Jeremiah L. Boone",
+      "badgeNumber": "4410",
+      "department": "Charlotte-Mecklenburg Police Department",
+      "city": "Charlotte",
+      "stateCode": "NC",
+      "zipCode": "28202",
+      "rank": "Patrol Officer",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 4,
+      "incidents": [
+        {
+          "id": "inc-nc-001-a",
+          "category": "OUI_DUI",
+          "title": "DWI Arrest & Refusal of Breath Analysis",
+          "date": "2024-06-08",
+          "docketNumber": "24CR049201",
+          "caseStatus": "CONVICTED",
+          "summary": "Arrested in Mecklenburg County for driving while impaired off-duty; North Carolina Criminal Justice Standards Commission suspended certification.",
+          "sources": [
+            {
+              "id": "src-nc-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "NC DOJ Law Enforcement Certification Action",
+              "publisher": "NC Dept. of Justice Public Records",
+              "url": "https://ncdoj.gov",
+              "publishedDate": "2025-01-21",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-mi-001",
+      "fullName": "Victor N. Petrosian",
+      "badgeNumber": "3190",
+      "department": "Detroit Police Department",
+      "city": "Detroit",
+      "stateCode": "MI",
+      "zipCode": "48226",
+      "rank": "Detective",
+      "employmentStatus": "SUSPENDED",
+      "yearsOfService": 14,
+      "incidents": [
+        {
+          "id": "inc-mi-001-a",
+          "category": "COURT_CASE",
+          "title": "Facial Recognition Misidentification Civil Action",
+          "date": "2024-09-29",
+          "docketNumber": "2:24-CV-12488",
+          "caseStatus": "SETTLED",
+          "summary": "Civil lawsuit stemming from arrest warrant sought solely on an uncorroborated facial recognition match without independent alibi verification.",
+          "sources": [
+            {
+              "id": "src-mi-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Eastern District of Michigan Settlement Order",
+              "publisher": "U.S. District Court EDMI",
+              "url": "https://pacer.uscourts.gov",
+              "publishedDate": "2025-06-05",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-mi-001-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "Michigan MCOLES & Brady Tracker Entry",
+              "publisher": "CopCheck Accountability Index",
+              "url": "https://openoversight.com",
+              "publishedDate": "2025-06-14",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-la-001",
+      "fullName": "Dwayne R. Thibodeaux",
+      "badgeNumber": "1762",
+      "department": "New Orleans Police Department",
+      "city": "New Orleans",
+      "stateCode": "LA",
+      "zipCode": "70112",
+      "rank": "Patrol Officer",
+      "employmentStatus": "TERMINATED",
+      "yearsOfService": 8,
+      "incidents": [
+        {
+          "id": "inc-la-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Unauthorized Taser Deployment on Compliant Detainee",
+          "date": "2023-12-16",
+          "docketNumber": "PIB-2023-0719",
+          "caseStatus": "SUSTAINED",
+          "summary": "Public Integrity Bureau sustained excessive force and truthfulness violations following consent-decree compliance review.",
+          "sources": [
+            {
+              "id": "src-la-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "NOPD Public Integrity Bureau Final Disposition",
+              "publisher": "City of New Orleans Open Data",
+              "url": "https://nola.gov/nopd",
+              "publishedDate": "2024-06-11",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-la-001-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "Louisiana Law Enforcement Accountability Database",
+              "publisher": "LLEAD Public Index",
+              "url": "https://llead.co",
+              "publishedDate": "2024-07-01",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-nv-001",
+      "fullName": "Scott E. Abernathy",
+      "badgeNumber": "14820",
+      "department": "Las Vegas Metropolitan Police Dept.",
+      "city": "Las Vegas",
+      "stateCode": "NV",
+      "zipCode": "89101",
+      "rank": "Officer",
+      "employmentStatus": "ACTIVE_DUTY",
+      "yearsOfService": 10,
+      "incidents": [
+        {
+          "id": "inc-nv-001-a",
+          "category": "COURT_CASE",
+          "title": "Acquittal Following Excessive Force Misdemeanor Trial",
+          "date": "2023-08-05",
+          "docketNumber": "C-23-376109",
+          "caseStatus": "ACQUITTED",
+          "summary": "Tried in Clark County Justice Court on oppression under color of office charge; jury returned acquittal while internal administrative review issued formal reprimand.",
+          "sources": [
+            {
+              "id": "src-nv-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Clark County Court Minutes C-23-376109",
+              "publisher": "Clark County Courts Portal",
+              "url": "https://www.clarkcountycourts.us",
+              "publishedDate": "2024-04-22",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-va-001",
+      "fullName": "Kendra M. Alston",
+      "badgeNumber": "2294",
+      "department": "Richmond Police Department",
+      "city": "Richmond",
+      "stateCode": "VA",
+      "zipCode": "23219",
+      "rank": "Corporal",
+      "employmentStatus": "RESIGNED",
+      "yearsOfService": 7,
+      "incidents": [
+        {
+          "id": "inc-va-001-a",
+          "category": "DOMESTIC_VIOLENCE",
+          "title": "Off-Duty Domestic Assault Charge & Emergency Protective Order",
+          "date": "2025-04-02",
+          "docketNumber": "JA092418-01",
+          "caseStatus": "PENDING",
+          "summary": "Resigned during pending Juvenile and Domestic Relations District Court proceedings; Virginia DCJS notified for decertification evaluation.",
+          "sources": [
+            {
+              "id": "src-va-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Virginia Court Case Information Docket",
+              "publisher": "Virginia Judicial System",
+              "url": "https://www.vacourts.gov",
+              "publishedDate": "2025-05-03",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-tn-001",
+      "fullName": "Garrett H. McAllister",
+      "badgeNumber": "7803",
+      "department": "Metro Nashville Police Department",
+      "city": "Nashville",
+      "stateCode": "TN",
+      "zipCode": "37201",
+      "rank": "Patrol Officer",
+      "employmentStatus": "TERMINATED",
+      "yearsOfService": 6,
+      "incidents": [
+        {
+          "id": "inc-tn-001-a",
+          "category": "POLICY_VIOLATION",
+          "title": "Unauthorized Search & Missing Evidence Chain of Custody",
+          "date": "2024-12-09",
+          "docketNumber": "OPA-TN-2024-119",
+          "caseStatus": "SUSTAINED",
+          "summary": "Terminated after Office of Professional Accountability found warrantless vehicle search lacked consent and seized property was improperly logged.",
+          "sources": [
+            {
+              "id": "src-tn-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Tennessee POST Decertification Notice",
+              "publisher": "TN Peace Officer Standards Commission",
+              "url": "https://www.tn.gov/commerce/post.html",
+              "publishedDate": "2025-04-15",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-md-001",
+      "fullName": "Terrence J. Okafor",
+      "badgeNumber": "K841",
+      "department": "Baltimore Police Department",
+      "city": "Baltimore",
+      "stateCode": "MD",
+      "zipCode": "21202",
+      "rank": "Sergeant",
+      "employmentStatus": "SUSPENDED",
+      "yearsOfService": 13,
+      "incidents": [
+        {
+          "id": "inc-md-001-a",
+          "category": "COURT_CASE",
+          "title": "Anton's Law Disciplinary Disclosure — Untruthfulness Finding",
+          "date": "2024-05-25",
+          "docketNumber": "PIB-24-0492",
+          "caseStatus": "SUSTAINED",
+          "summary": "Released under Maryland Anton's Law transparency statute; Trial Board sustained false statement during internal administrative interview.",
+          "sources": [
+            {
+              "id": "src-md-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Maryland MPIA / Anton's Law Public Release",
+              "publisher": "Baltimore Police Public Integrity Portal",
+              "url": "https://www.baltimorepolice.org",
+              "publishedDate": "2025-01-11",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-md-001-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "Maryland Police Accountability Watch",
+              "publisher": "OpenOversight MD",
+              "url": "https://openoversight.com",
+              "publishedDate": "2025-01-19",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-nj-001",
+      "fullName": "Vincent A. DeLuca",
+      "badgeNumber": "1142",
+      "department": "Newark Police Division",
+      "city": "Newark",
+      "stateCode": "NJ",
+      "zipCode": "07102",
+      "rank": "Patrol Officer",
+      "employmentStatus": "ACTIVE_DUTY",
+      "yearsOfService": 9,
+      "incidents": [
+        {
+          "id": "inc-nj-001-a",
+          "category": "OUI_DUI",
+          "title": "NJ Attorney General Major Discipline — Off-Duty DWI",
+          "date": "2024-07-04",
+          "docketNumber": "NJAG-2024-0918",
+          "caseStatus": "SUSTAINED",
+          "summary": "Published in the New Jersey Attorney General Major Discipline Annual Report following 30-day suspension for off-duty DWI violation.",
+          "sources": [
+            {
+              "id": "src-nj-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "NJ Office of Attorney General Major Discipline Table",
+              "publisher": "NJ Attorney General Public Integrity",
+              "url": "https://www.njoag.gov",
+              "publishedDate": "2025-02-01",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-wi-001",
+      "fullName": "Logan P. Halvorsen",
+      "badgeNumber": "5621",
+      "department": "Milwaukee Police Department",
+      "city": "Milwaukee",
+      "stateCode": "WI",
+      "zipCode": "53202",
+      "rank": "Patrol Officer",
+      "employmentStatus": "RESIGNED",
+      "yearsOfService": 10,
+      "incidents": [
+        {
+          "id": "inc-wi-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Improper Kneeling Restraint During Traffic Arrest",
+          "date": "2024-08-29",
+          "docketNumber": "FPC-2024-0118",
+          "caseStatus": "SETTLED",
+          "summary": "Fire and Police Commission complaint followed by civil settlement after dashcam video showed prolonged pressure on prone detainee's upper back.",
+          "sources": [
+            {
+              "id": "src-wi-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Milwaukee Fire & Police Commission Hearing Record",
+              "publisher": "City of Milwaukee FPC",
+              "url": "https://city.milwaukee.gov/fpc",
+              "publishedDate": "2025-01-15",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-wi-001-2",
+              "origin": "SOCIAL_MEDIA_VIDEO",
+              "title": "FOIA Dashcam Video Analysis",
+              "publisher": "YouTube Public Accountability Archive",
+              "url": "https://www.youtube.com",
+              "publishedDate": "2024-10-03",
+              "isCommunitySubmitted": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-mo-001",
+      "fullName": "Brenton C. Langford",
+      "badgeNumber": "7342",
+      "department": "St. Louis Metropolitan Police Dept.",
+      "city": "St. Louis",
+      "stateCode": "MO",
+      "zipCode": "63103",
+      "rank": "Patrol Officer",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 8,
+      "incidents": [
+        {
+          "id": "inc-mo-001-a",
+          "category": "COURT_CASE",
+          "title": "Circuit Attorney Exclusion List & Evidence Tampering",
+          "date": "2023-10-18",
+          "docketNumber": "2322-CR01984",
+          "caseStatus": "CONVICTED",
+          "summary": "Placed on St. Louis Circuit Attorney exclusion list and convicted of tampering with physical evidence; Missouri POST revoked license.",
+          "sources": [
+            {
+              "id": "src-mo-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Missouri Case.net Criminal Judgment 2322-CR01984",
+              "publisher": "Missouri Courts Case.net",
+              "url": "https://www.courts.mo.gov",
+              "publishedDate": "2024-08-08",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-mo-001-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "Missouri POST & Brady Exclusion Entry",
+              "publisher": "Brady List Database",
+              "url": "https://giglio-bradylist.com",
+              "publishedDate": "2024-08-20",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ut-001",
+      "fullName": "Mitchell K. Sorenson",
+      "badgeNumber": "1940",
+      "department": "Salt Lake City Police Department",
+      "city": "Salt Lake City",
+      "stateCode": "UT",
+      "zipCode": "84111",
+      "rank": "Patrol Officer",
+      "employmentStatus": "SUSPENDED",
+      "yearsOfService": 9,
+      "incidents": [
+        {
+          "id": "inc-ut-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "K-9 Deployment on Compliant Motorist During Misdemeanor Stop",
+          "date": "2024-06-18",
+          "docketNumber": "240904182",
+          "caseStatus": "SETTLED",
+          "summary": "Utah POST Council reviewed bodycam showing police canine release after detainee had already raised hands; department revised canine deployment directive.",
+          "sources": [
+            {
+              "id": "src-ut-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Utah POST Council Administrative Order #2024-88",
+              "publisher": "Utah Peace Officer Standards & Training",
+              "url": "https://post.utah.gov",
+              "publishedDate": "2025-01-22",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-nm-001",
+      "fullName": "Gabriel R. Lucero",
+      "badgeNumber": "3812",
+      "department": "Albuquerque Police Department",
+      "city": "Albuquerque",
+      "stateCode": "NM",
+      "zipCode": "87102",
+      "rank": "Patrol Officer",
+      "employmentStatus": "RESIGNED",
+      "yearsOfService": 11,
+      "incidents": [
+        {
+          "id": "inc-nm-001-a",
+          "category": "COURT_CASE",
+          "title": "DWI Case Dismissal Inquiry & Improper Court Attendance",
+          "date": "2024-11-05",
+          "docketNumber": "D-202-CR-2024-02819",
+          "caseStatus": "PENDING",
+          "summary": "Resigned during federal-state probe into coordinated failures to appear for scheduled DWI court hearings in Bernalillo County.",
+          "sources": [
+            {
+              "id": "src-nm-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "New Mexico Courts Case Lookup Docket",
+              "publisher": "New Mexico Judiciary",
+              "url": "https://caselookup.nmcourts.gov",
+              "publishedDate": "2025-02-10",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-al-001",
+      "fullName": "Curtis W. Holloway",
+      "badgeNumber": "6204",
+      "department": "Birmingham Police Department",
+      "city": "Birmingham",
+      "stateCode": "AL",
+      "zipCode": "35203",
+      "rank": "Patrol Officer",
+      "employmentStatus": "TERMINATED",
+      "yearsOfService": 7,
+      "incidents": [
+        {
+          "id": "inc-al-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Unprovoked Physical Force During Municipal Court Hallway Arrest",
+          "date": "2024-04-12",
+          "docketNumber": "CC-2024-001892",
+          "caseStatus": "CONVICTED",
+          "summary": "Jefferson County jury returned misdemeanor assault conviction following courthouse surveillance video review; APOSTC initiated revocation.",
+          "sources": [
+            {
+              "id": "src-al-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Alabama APOSTC Certification Revocation Record",
+              "publisher": "Alabama Peace Officers' Standards Commission",
+              "url": "https://www.apostc.alabama.gov",
+              "publishedDate": "2025-03-04",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-sc-001",
+      "fullName": "Wesley T. Gadsden",
+      "badgeNumber": "1489",
+      "department": "Charleston Police Department",
+      "city": "Charleston",
+      "stateCode": "SC",
+      "zipCode": "29401",
+      "rank": "Corporal",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 8,
+      "incidents": [
+        {
+          "id": "inc-sc-001-a",
+          "category": "OUI_DUI",
+          "title": "Off-Duty DUI & Leaving Scene of Property Collision",
+          "date": "2024-03-03",
+          "docketNumber": "2024GS1001420",
+          "caseStatus": "CONVICTED",
+          "summary": "South Carolina Law Enforcement Training Council permanently revoked certification following Charleston County guilty plea.",
+          "sources": [
+            {
+              "id": "src-sc-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "SC Criminal Justice Academy Final Decertification Order",
+              "publisher": "SC Criminal Justice Academy",
+              "url": "https://sccja.sc.gov",
+              "publishedDate": "2024-11-18",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ky-001",
+      "fullName": "Brandon S. Whitaker",
+      "badgeNumber": "7415",
+      "department": "Louisville Metro Police Department",
+      "city": "Louisville",
+      "stateCode": "KY",
+      "zipCode": "40202",
+      "rank": "Detective",
+      "employmentStatus": "TERMINATED",
+      "yearsOfService": 10,
+      "incidents": [
+        {
+          "id": "inc-ky-001-a",
+          "category": "POLICY_VIOLATION",
+          "title": "Unverified Informant Statements in Residential Search Warrant",
+          "date": "2024-01-29",
+          "docketNumber": "PSU-2024-0041",
+          "caseStatus": "SUSTAINED",
+          "summary": "Professional Standards Unit sustained untruthfulness and warrant preparation SOP violations; listed on Jefferson County Brady roster.",
+          "sources": [
+            {
+              "id": "src-ky-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "LMPD Professional Standards Unit Termination Letter",
+              "publisher": "Louisville Metro Open Records",
+              "url": "https://klecs.ky.gov",
+              "publishedDate": "2024-10-12",
+              "isCommunitySubmitted": false
+            },
+            {
+              "id": "src-ky-001-2",
+              "origin": "ACCOUNTABILITY_DATABASE",
+              "title": "Kentucky Brady / Giglio Public Index Entry",
+              "publisher": "Brady List Database",
+              "url": "https://giglio-bradylist.com",
+              "publishedDate": "2024-10-25",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ok-001",
+      "fullName": "Travis D. Redfern",
+      "badgeNumber": "5029",
+      "department": "Oklahoma City Police Department",
+      "city": "Oklahoma City",
+      "stateCode": "OK",
+      "zipCode": "73102",
+      "rank": "Patrol Officer",
+      "employmentStatus": "ACTIVE_DUTY",
+      "yearsOfService": 12,
+      "incidents": [
+        {
+          "id": "inc-ok-001-a",
+          "category": "COURT_CASE",
+          "title": "Civil Action Regarding Prolonged Roadside Detention",
+          "date": "2024-07-11",
+          "docketNumber": "CIV-24-00912",
+          "caseStatus": "PENDING",
+          "summary": "Western District of Oklahoma complaint alleging Fourth Amendment violation during extended traffic stop without articulable suspicion.",
+          "sources": [
+            {
+              "id": "src-ok-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "OSCN & Federal Civil Docket CIV-24-00912",
+              "publisher": "Oklahoma State Courts Network",
+              "url": "https://www.oscn.net/dockets",
+              "publishedDate": "2024-10-01",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ks-001",
+      "fullName": "Jared M. Halstead",
+      "badgeNumber": "2381",
+      "department": "Wichita Police Department",
+      "city": "Wichita",
+      "stateCode": "KS",
+      "zipCode": "67202",
+      "rank": "Officer",
+      "employmentStatus": "DECERTIFIED",
+      "yearsOfService": 6,
+      "incidents": [
+        {
+          "id": "inc-ks-001-a",
+          "category": "DOMESTIC_VIOLENCE",
+          "title": "Domestic Battery Misdemeanor & KSCPOST Revocation",
+          "date": "2024-05-09",
+          "docketNumber": "24CR001294",
+          "caseStatus": "CONVICTED",
+          "summary": "Sedgwick County District Court conviction for domestic battery; Kansas Commission on Peace Officers' Standards revoked certification.",
+          "sources": [
+            {
+              "id": "src-ks-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "KSCPOST Final Revocation Order #2024-119",
+              "publisher": "Kansas CPOST",
+              "url": "https://www.kscpost.gov",
+              "publishedDate": "2025-01-14",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ia-001",
+      "fullName": "Derek P. Lindstrom",
+      "badgeNumber": "4119",
+      "department": "Des Moines Police Department",
+      "city": "Des Moines",
+      "stateCode": "IA",
+      "zipCode": "50309",
+      "rank": "Senior Officer",
+      "employmentStatus": "RESIGNED",
+      "yearsOfService": 14,
+      "incidents": [
+        {
+          "id": "inc-ia-001-a",
+          "category": "POLICY_VIOLATION",
+          "title": "Unauthorized Access to NCIC Criminal History Records",
+          "date": "2024-09-18",
+          "docketNumber": "ILEA-24-0302",
+          "caseStatus": "SUSTAINED",
+          "summary": "State audit confirmed repeated personal queries of restricted law enforcement databases; officer resigned prior to ILEA hearing.",
+          "sources": [
+            {
+              "id": "src-ia-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Iowa Law Enforcement Academy Decertification Docket",
+              "publisher": "Iowa Law Enforcement Academy",
+              "url": "https://ilea.iowa.gov",
+              "publishedDate": "2025-02-05",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-ct-001",
+      "fullName": "Thomas E. Brennan",
+      "badgeNumber": "1098",
+      "department": "Hartford Police Department",
+      "city": "Hartford",
+      "stateCode": "CT",
+      "zipCode": "06103",
+      "rank": "Trooper / Patrol",
+      "employmentStatus": "TERMINATED",
+      "yearsOfService": 11,
+      "incidents": [
+        {
+          "id": "inc-ct-001-a",
+          "category": "COURT_CASE",
+          "title": "Falsified Traffic Stop Demographic & Citation Entries",
+          "date": "2023-11-28",
+          "docketNumber": "HHD-CR24-074192",
+          "caseStatus": "CONVICTED",
+          "summary": "Audit revealed hundreds of fabricated traffic ticket entries submitted to state racial profiling reporting database; CT POST revoked certification.",
+          "sources": [
+            {
+              "id": "src-ct-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Connecticut POST Council Revocation Listing",
+              "publisher": "CT POST Council",
+              "url": "https://portal.ct.gov/POST",
+              "publishedDate": "2024-12-10",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-in-001",
+      "fullName": "Kevin R. Albright",
+      "badgeNumber": "D882",
+      "department": "Indianapolis Metropolitan Police Dept.",
+      "city": "Indianapolis",
+      "stateCode": "IN",
+      "zipCode": "46204",
+      "rank": "Patrol Officer",
+      "employmentStatus": "SUSPENDED",
+      "yearsOfService": 9,
+      "incidents": [
+        {
+          "id": "inc-in-001-a",
+          "category": "EXCESSIVE_FORCE",
+          "title": "Excessive Force Complaint Following Foot Stop Near Monument Circle",
+          "date": "2024-10-03",
+          "docketNumber": "49D31-2411-F6-03182",
+          "caseStatus": "PENDING",
+          "summary": "Marion County Prosecutor filed official misconduct and battery charges after review of multi-officer body-worn camera recordings.",
+          "sources": [
+            {
+              "id": "src-in-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Indiana MyCase Marion County Criminal Docket",
+              "publisher": "Indiana Judicial Branch MyCase",
+              "url": "https://public.courts.in.gov/mycase",
+              "publishedDate": "2025-01-08",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-dc-001",
+      "fullName": "Andre L. Caldwell",
+      "badgeNumber": "4927",
+      "department": "Metropolitan Police Department (DC)",
+      "city": "Washington",
+      "stateCode": "DC",
+      "zipCode": "20001",
+      "rank": "Officer",
+      "employmentStatus": "ACTIVE_DUTY",
+      "yearsOfService": 8,
+      "incidents": [
+        {
+          "id": "inc-dc-001-a",
+          "category": "POLICY_VIOLATION",
+          "title": "Sustained OPC Complaint for Unlawful Stop & Frisk",
+          "date": "2024-08-22",
+          "docketNumber": "OPC-24-0319",
+          "caseStatus": "SUSTAINED",
+          "summary": "DC Office of Police Complaints examiner sustained harassment and unlawful pat-down finding in Columbia Heights; recommended retraining.",
+          "sources": [
+            {
+              "id": "src-dc-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "DC Office of Police Complaints Examiner Decision",
+              "publisher": "DC Office of Police Complaints",
+              "url": "https://policecomplaints.dc.gov",
+              "publishedDate": "2025-02-28",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-hi-001",
+      "fullName": "Keoni M. Kahale",
+      "badgeNumber": "3104",
+      "department": "Honolulu Police Department",
+      "city": "Honolulu",
+      "stateCode": "HI",
+      "zipCode": "96813",
+      "rank": "Corporal",
+      "employmentStatus": "SUSPENDED",
+      "yearsOfService": 13,
+      "incidents": [
+        {
+          "id": "inc-hi-001-a",
+          "category": "OUI_DUI",
+          "title": "OVUII Arrest & Annual Legislative Disciplinary Disclosure",
+          "date": "2024-07-14",
+          "docketNumber": "1DTA-24-01829",
+          "caseStatus": "CONVICTED",
+          "summary": "Reported in Honolulu Police Department's annual Hawaii Legislature disciplinary disclosure following off-duty impaired driving conviction.",
+          "sources": [
+            {
+              "id": "src-hi-001-1",
+              "origin": "OFFICIAL_PUBLIC_RECORD",
+              "title": "Hawaii Legislature HPD Annual Discipline Report",
+              "publisher": "Hawaii State Judiciary / HPD Disclosure",
+              "url": "https://www.courts.state.hi.us",
+              "publishedDate": "2025-01-31",
+              "isCommunitySubmitted": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "iceReports": [
+    {
+      "id": "ice-001",
+      "activityType": "CHECKPOINT",
+      "city": "Austin",
+      "stateCode": "TX",
+      "zipCode": "78741",
+      "neighborhood": "E. Riverside Dr & Pleasant Valley Rd",
+      "latitude": 30.2366,
+      "longitude": -97.7219,
+      "timestampMillis": 1798114800000,
+      "description": "Three unmarked white SUVs and ERO-vested agents observed conducting vehicle identification checks near transit stop. Community legal observers on site documenting license plates.",
+      "verificationTier": "LEGAL_AID_CONFIRMED",
+      "upvotes": 42,
+      "disputes": 2,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "Texas Rapid Response Legal Hotline Update",
+      "sourceUrl": "https://www.aclu.org/know-your-rights/immigrants-rights"
+    },
+    {
+      "id": "ice-002",
+      "activityType": "RAID",
+      "city": "Los Angeles",
+      "stateCode": "CA",
+      "zipCode": "90057",
+      "neighborhood": "Westlake / MacArthur Park Commercial Corridor",
+      "latitude": 34.0594,
+      "longitude": -118.2778,
+      "timestampMillis": 1798109400000,
+      "description": "Early-morning HSI and ERO enforcement action reported outside commercial wholesale warehouse. Multiple bystander videos posted; rapid response attorneys notified.",
+      "verificationTier": "CORROBORATED",
+      "upvotes": 67,
+      "disputes": 3,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "CHIRLA Community Alert & Witness Video",
+      "sourceUrl": "https://www.chirla.org"
+    },
+    {
+      "id": "ice-003",
+      "activityType": "SIGHTING",
+      "city": "Chicago",
+      "stateCode": "IL",
+      "zipCode": "60623",
+      "neighborhood": "Little Village — W. 26th St & Kedzie Ave",
+      "latitude": 41.8445,
+      "longitude": -87.7052,
+      "timestampMillis": 1798102200000,
+      "description": "Two federal unmarked vans parked near municipal parking lot; agents observed conferring outside vehicles for 25 minutes before departing westbound.",
+      "verificationTier": "CORROBORATED",
+      "upvotes": 31,
+      "disputes": 4,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "ICIRR Rapid Response Thread",
+      "sourceUrl": "https://www.icirr.org"
+    },
+    {
+      "id": "ice-004",
+      "activityType": "TRANSPORT",
+      "city": "New York",
+      "stateCode": "NY",
+      "zipCode": "10007",
+      "neighborhood": "26 Federal Plaza — Foley Square",
+      "latitude": 40.7155,
+      "longitude": -74.0042,
+      "timestampMillis": 1798095000000,
+      "description": "Scheduled detention transport vans arriving at Federal Plaza courtyard entrance alongside civil court check-in hours. Legal aid volunteers present outside entrance.",
+      "verificationTier": "LEGAL_AID_CONFIRMED",
+      "upvotes": 29,
+      "disputes": 1,
+      "sourceOrigin": "OFFICIAL_PUBLIC_RECORD",
+      "sourceLabel": "NY Immigration Coalition Court Watch Log",
+      "sourceUrl": "https://www.nyic.org"
+    },
+    {
+      "id": "ice-005",
+      "activityType": "CHECKPOINT",
+      "city": "Houston",
+      "stateCode": "TX",
+      "zipCode": "77036",
+      "neighborhood": "Sharpstown — Bellaire Blvd & Fondren Rd",
+      "latitude": 29.7042,
+      "longitude": -95.5125,
+      "timestampMillis": 1798084200000,
+      "description": "Reported coordinated traffic stop staging involving unmarked federal sedans near shopping center entrance. Local mutual aid network verifying warrant scope.",
+      "verificationTier": "COMMUNITY_REPORTED",
+      "upvotes": 19,
+      "disputes": 5,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "Community Witness Submission",
+      "sourceUrl": "https://www.reddit.com"
+    },
+    {
+      "id": "ice-006",
+      "activityType": "RAID",
+      "city": "Phoenix",
+      "stateCode": "AZ",
+      "zipCode": "85009",
+      "neighborhood": "Maryvale — W. McDowell Rd Industrial Park",
+      "latitude": 33.4658,
+      "longitude": -112.1342,
+      "timestampMillis": 1798073400000,
+      "description": "Worksite enforcement action reported at distribution facility; at least 6 federal vehicles observed blocking loading bay perimeter.",
+      "verificationTier": "LEGAL_AID_CONFIRMED",
+      "upvotes": 54,
+      "disputes": 2,
+      "sourceOrigin": "OFFICIAL_PUBLIC_RECORD",
+      "sourceLabel": "Local Press & Legal Aid Dispatch",
+      "sourceUrl": "https://www.acluaz.org"
+    },
+    {
+      "id": "ice-007",
+      "activityType": "SIGHTING",
+      "city": "Miami",
+      "stateCode": "FL",
+      "zipCode": "33127",
+      "neighborhood": "Allapattah — NW 20th St & 17th Ave",
+      "latitude": 25.7946,
+      "longitude": -80.2236,
+      "timestampMillis": 1798055400000,
+      "description": "Unmarked dark SUVs with federal government license plates observed patrolling near produce market loading zone.",
+      "verificationTier": "COMMUNITY_REPORTED",
+      "upvotes": 16,
+      "disputes": 3,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "Florida Immigrant Coalition Tip",
+      "sourceUrl": "https://floridaimmigrant.org"
+    },
+    {
+      "id": "ice-008",
+      "activityType": "TRANSPORT",
+      "city": "Seattle",
+      "stateCode": "WA",
+      "zipCode": "98108",
+      "neighborhood": "Boeing Field / King County Int'l Airport",
+      "latitude": 47.5300,
+      "longitude": -122.3019,
+      "timestampMillis": 1798037400000,
+      "description": "Documented ICE Air charter bus transfer from Northwest Detention Center staging area toward southern tarmac gate.",
+      "verificationTier": "LEGAL_AID_CONFIRMED",
+      "upvotes": 48,
+      "disputes": 1,
+      "sourceOrigin": "OFFICIAL_PUBLIC_RECORD",
+      "sourceLabel": "UW Center for Human Rights Flight Monitor",
+      "sourceUrl": "https://jsis.washington.edu/humanrights"
+    },
+    {
+      "id": "ice-009",
+      "activityType": "SIGHTING",
+      "city": "Denver",
+      "stateCode": "CO",
+      "zipCode": "80010",
+      "neighborhood": "Aurora — Peoria St & E. Colfax Ave",
+      "latitude": 39.7400,
+      "longitude": -104.8470,
+      "timestampMillis": 1798019400000,
+      "description": "Three agents in plainclothes with visible badges canvassing apartment complex parking area; resident requested judicial warrant before opening door.",
+      "verificationTier": "CORROBORATED",
+      "upvotes": 37,
+      "disputes": 2,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "Colorado Rapid Response Network",
+      "sourceUrl": "https://www.coloradorapidresponsenetwork.com"
+    },
+    {
+      "id": "ice-010",
+      "activityType": "CHECKPOINT",
+      "city": "Atlanta",
+      "stateCode": "GA",
+      "zipCode": "30340",
+      "neighborhood": "Buford Highway NE & Chamblee Tucker Rd",
+      "latitude": 33.8902,
+      "longitude": -84.2816,
+      "timestampMillis": 1797994200000,
+      "description": "Joint 287(g) county-federal traffic stop operation observed along Buford Hwy corridor during morning commute.",
+      "verificationTier": "CORROBORATED",
+      "upvotes": 44,
+      "disputes": 4,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "GLAHR Community Alert Log",
+      "sourceUrl": "https://glahr.org"
+    },
+    {
+      "id": "ice-011",
+      "activityType": "SIGHTING",
+      "city": "Boston",
+      "stateCode": "MA",
+      "zipCode": "02128",
+      "neighborhood": "East Boston — Maverick Square",
+      "latitude": 42.3691,
+      "longitude": -71.0395,
+      "timestampMillis": 1797969000000,
+      "description": "Two unmarked vehicles observed outside Suffolk County courthouse annex; legal observers confirmed presence of ERO officers.",
+      "verificationTier": "LEGAL_AID_CONFIRMED",
+      "upvotes": 26,
+      "disputes": 1,
+      "sourceOrigin": "OFFICIAL_PUBLIC_RECORD",
+      "sourceLabel": "LUCE Immigrant Justice Network MA",
+      "sourceUrl": "https://www.aclu.org"
+    },
+    {
+      "id": "ice-012",
+      "activityType": "RAID",
+      "city": "Minneapolis",
+      "stateCode": "MN",
+      "zipCode": "55407",
+      "neighborhood": "East Lake St & Bloomington Ave",
+      "latitude": 44.9483,
+      "longitude": -93.2524,
+      "timestampMillis": 1797943800000,
+      "description": "Enforcement team executed administrative arrest outside commercial plaza; bystanders recorded interaction and distributed Know Your Rights cards.",
+      "verificationTier": "CORROBORATED",
+      "upvotes": 33,
+      "disputes": 2,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "Twin Cities Rapid Response Video",
+      "sourceUrl": "https://www.youtube.com"
+    },
+    {
+      "id": "ice-013",
+      "activityType": "SIGHTING",
+      "city": "San Francisco",
+      "stateCode": "CA",
+      "zipCode": "94110",
+      "neighborhood": "Mission District — 24th St BART Plaza",
+      "latitude": 37.7525,
+      "longitude": -122.4184,
+      "timestampMillis": 1797907800000,
+      "description": "Unconfirmed sighting of two unmarked sedans near 630 Sansome field office shuttle route; rapid response dispatch monitoring.",
+      "verificationTier": "COMMUNITY_REPORTED",
+      "upvotes": 14,
+      "disputes": 6,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "SF Rapid Response Network Tip",
+      "sourceUrl": "https://sfilen.org"
+    },
+    {
+      "id": "ice-014",
+      "activityType": "TRANSPORT",
+      "city": "Newark",
+      "stateCode": "NJ",
+      "zipCode": "07105",
+      "neighborhood": "Delaney Hall / Port Newark Corridor",
+      "latitude": 40.7180,
+      "longitude": -74.1422,
+      "timestampMillis": 1797871800000,
+      "description": "Evening detainee transfer convoy departing detention facility gate toward Newark Liberty staging apron.",
+      "verificationTier": "LEGAL_AID_CONFIRMED",
+      "upvotes": 39,
+      "disputes": 0,
+      "sourceOrigin": "OFFICIAL_PUBLIC_RECORD",
+      "sourceLabel": "NJ Alliance for Immigrant Justice Watch",
+      "sourceUrl": "https://www.njimmigrantjustice.org"
+    },
+    {
+      "id": "ice-015",
+      "activityType": "CHECKPOINT",
+      "city": "Charlotte",
+      "stateCode": "NC",
+      "zipCode": "28205",
+      "neighborhood": "Central Ave & Eastway Dr",
+      "latitude": 35.2211,
+      "longitude": -80.7852,
+      "timestampMillis": 1797835800000,
+      "description": "Reports of mobile federal units parked near apartment complex exits during early morning commute hours.",
+      "verificationTier": "COMMUNITY_REPORTED",
+      "upvotes": 22,
+      "disputes": 3,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "Comunidad Colectiva NC Alert",
+      "sourceUrl": "https://www.acluofnorthcarolina.org"
+    },
+    {
+      "id": "ice-016",
+      "activityType": "SIGHTING",
+      "city": "Columbus",
+      "stateCode": "OH",
+      "zipCode": "43229",
+      "neighborhood": "Morse Rd & Cleveland Ave",
+      "latitude": 40.0617,
+      "longitude": -82.9571,
+      "timestampMillis": 1797799800000,
+      "description": "Two unmarked vehicles with out-of-state plates observed near municipal courthouse parking deck; verified by community observer.",
+      "verificationTier": "CORROBORATED",
+      "upvotes": 18,
+      "disputes": 2,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "Ohio Immigrant Alliance Bulletin",
+      "sourceUrl": "https://www.ohioimmigrant.org"
+    },
+    {
+      "id": "ice-017",
+      "activityType": "SIGHTING",
+      "city": "Salt Lake City",
+      "stateCode": "UT",
+      "zipCode": "84104",
+      "neighborhood": "Glendale — Redwood Rd & 1700 S",
+      "latitude": 40.7330,
+      "longitude": -111.9388,
+      "timestampMillis": 1797772800000,
+      "description": "Two unmarked dark SUVs observed parked near strip mall entrance; legal observers confirmed departure without detentions.",
+      "verificationTier": "COMMUNITY_REPORTED",
+      "upvotes": 15,
+      "disputes": 2,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "Utah Rapid Response Network",
+      "sourceUrl": "https://www.acluutah.org"
+    },
+    {
+      "id": "ice-018",
+      "activityType": "CHECKPOINT",
+      "city": "Albuquerque",
+      "stateCode": "NM",
+      "zipCode": "87105",
+      "neighborhood": "South Valley — Bridge Blvd SW & Isleta Blvd",
+      "latitude": 35.0631,
+      "longitude": -106.6798,
+      "timestampMillis": 1797751200000,
+      "description": "Morning staging of four federal vehicles reported near transit corridor; community hotline dispatched Know Your Rights observers.",
+      "verificationTier": "CORROBORATED",
+      "upvotes": 27,
+      "disputes": 1,
+      "sourceOrigin": "SOCIAL_MEDIA_VIDEO",
+      "sourceLabel": "NM Immigrant Law Center Alert",
+      "sourceUrl": "https://www.nmilc.org"
+    },
+    {
+      "id": "ice-019",
+      "activityType": "TRANSPORT",
+      "city": "Honolulu",
+      "stateCode": "HI",
+      "zipCode": "96819",
+      "neighborhood": "Honolulu Federal Detention Center — Elliott St",
+      "latitude": 21.3264,
+      "longitude": -157.9041,
+      "timestampMillis": 1797729600000,
+      "description": "Scheduled transfer van departure documented outside FDC Honolulu perimeter by legal aid monitors.",
+      "verificationTier": "LEGAL_AID_CONFIRMED",
+      "upvotes": 21,
+      "disputes": 0,
+      "sourceOrigin": "OFFICIAL_PUBLIC_RECORD",
+      "sourceLabel": "Hawaii Legal Aid Monitor Log",
+      "sourceUrl": "https://www.acluhi.org"
+    }
+  ]
+}

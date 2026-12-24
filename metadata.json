@@ -1,0 +1,6 @@
+{
+  "name": "L.E.O reviewer",
+  "description": "Zero-friction public records directory and community tracker for law enforcement accountability records and ICE activity across all 50 U.S. states.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

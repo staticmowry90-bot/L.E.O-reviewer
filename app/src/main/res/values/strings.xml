@@ -1,0 +1,44 @@
+<resources>
+    <string name="app_name">L.E.O reviewer</string>
+    <string name="app_tagline">Independent Public Records &amp; Community Transparency Portal</string>
+    <string name="disclaimer_non_gov">Independent civic research portal. Not affiliated with any government agency.</string>
+
+    <!-- Navigation -->
+    <string name="nav_directory">Directory</string>
+    <string name="nav_states">50 States</string>
+    <string name="nav_ice">ICE Tracker</string>
+    <string name="nav_sources">Sources</string>
+
+    <!-- Location -->
+    <string name="location_national">All 50 States</string>
+    <string name="location_detect">Detect My Location</string>
+    <string name="location_change">Change Location</string>
+    <string name="location_sheet_title">Select Jurisdiction</string>
+    <string name="location_search_hint">Search city, state, or 5-digit ZIP…</string>
+    <string name="location_permission_rationale">Allow approximate location to highlight local officer dockets and nearby ICE activity alerts. You can always browse manually without sharing location.</string>
+
+    <!-- Directory -->
+    <string name="search_officers_hint">Search name, badge #, department, or docket…</string>
+    <string name="filter_local_only">Local Focus</string>
+    <string name="filter_all_states">National</string>
+    <string name="filter_verified_only">Verified Court/FOIA Only</string>
+    <string name="empty_officers_title">No matching records</string>
+    <string name="empty_officers_body">Try broadening your state, category, or search query, or contribute a public record link.</string>
+
+    <!-- Actions -->
+    <string name="action_submit_record">Submit Record / Link</string>
+    <string name="action_report_ice">Report ICE Activity</string>
+    <string name="action_back">Navigate back</string>
+    <string name="action_clear_filters">Clear Filters</string>
+    <string name="action_open_source">Open external reference</string>
+    <string name="action_corroborate">Corroborate</string>
+    <string name="action_dispute">Flag</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_location_pin">Location selector</string>
+    <string name="cd_search_clear">Clear search</string>
+    <string name="cd_banner_art">L.E.O reviewer architectural masthead illustration</string>
+    <string name="cd_verified_badge">Verified official public record</string>
+    <string name="cd_community_badge">Community submitted link</string>
+    <string name="cd_database_badge">Accountability database index</string>
+</resources>
