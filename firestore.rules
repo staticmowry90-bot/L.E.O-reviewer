@@ -1,0 +1,316 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null && request.auth.uid.size() > 0;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_.-]+$');
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidHttpsUrl(url) {
+      return url is string && url.size() >= 10 && url.size() <= 1024 && url.matches('^https://[^\\s]+$');
+    }
+
+    function isOptionalHttpsUrl(data, field) {
+      return !(field in data) || (data[field] is string && (data[field] == '' || isValidHttpsUrl(data[field])));
+    }
+
+    function isValidServerTs(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidDevice(data, userId) {
+      return data.keys().hasAll(['ownerId', 'deviceName', 'platform', 'createdAt', 'lastSyncedAt'])
+        && data.keys().hasOnly(['ownerId', 'deviceName', 'platform', 'createdAt', 'lastSyncedAt'])
+        && data.ownerId == userId
+        && isNonEmptyString(data.deviceName, 100)
+        && data.platform in ['android', 'web', 'ios', 'desktop']
+        && isValidServerTs(data.createdAt)
+        && isValidServerTs(data.lastSyncedAt);
+    }
+
+    function isValidDossier(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'fullName', 'department', 'city', 'stateCode', 'destination',
+          'incidentId', 'category', 'incidentTitle', 'date', 'caseStatus',
+          'verificationStatus', 'summary', 'lautenbergFlag',
+          'sourceOrigin', 'sourceTitle', 'sourcePublisher', 'sourceUrl',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'fullName', 'badgeNumber', 'department', 'city', 'stateCode',
+          'zipCode', 'rank', 'employmentStatus', 'yearsOfService', 'destination',
+          'incidentId', 'category', 'incidentTitle', 'date', 'docketNumber',
+          'caseStatus', 'verificationStatus', 'summary', 'dvChargeDetail', 'lautenbergFlag',
+          'sourceId', 'sourceOrigin', 'sourceTitle', 'sourcePublisher', 'sourceUrl',
+          'publishedDate', 'isCommunitySubmitted', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == userId
+        && isNonEmptyString(data.fullName, 160)
+        && isOptionalString(data, 'badgeNumber', 64)
+        && isNonEmptyString(data.department, 200)
+        && isNonEmptyString(data.city, 100)
+        && isNonEmptyString(data.stateCode, 16)
+        && isOptionalString(data, 'zipCode', 16)
+        && isOptionalString(data, 'rank', 80)
+        && isOptionalString(data, 'employmentStatus', 40)
+        && (!('yearsOfService' in data) || (data.yearsOfService is int && data.yearsOfService >= 0 && data.yearsOfService <= 80))
+        && data.destination in ['local', 'community_queue', 'verified_ledger']
+        && isNonEmptyString(data.incidentId, 128)
+        && isNonEmptyString(data.category, 64)
+        && isNonEmptyString(data.incidentTitle, 300)
+        && isNonEmptyString(data.date, 32)
+        && isOptionalString(data, 'docketNumber', 120)
+        && isNonEmptyString(data.caseStatus, 64)
+        && isNonEmptyString(data.verificationStatus, 64)
+        && isNonEmptyString(data.summary, 4000)
+        && isOptionalString(data, 'dvChargeDetail', 1000)
+        && data.lautenbergFlag is bool
+        && isOptionalString(data, 'sourceId', 128)
+        && isNonEmptyString(data.sourceOrigin, 64)
+        && isNonEmptyString(data.sourceTitle, 300)
+        && isNonEmptyString(data.sourcePublisher, 200)
+        && isValidHttpsUrl(data.sourceUrl)
+        && isOptionalString(data, 'publishedDate', 32)
+        && (!('isCommunitySubmitted' in data) || data.isCommunitySubmitted is bool)
+        && isValidServerTs(data.createdAt)
+        && isValidServerTs(data.updatedAt);
+    }
+
+    function isValidAppendedIncident(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'officerId', 'incidentId', 'category', 'title', 'date',
+          'caseStatus', 'verificationStatus', 'summary', 'lautenbergFlag',
+          'sourceOrigin', 'sourceTitle', 'sourcePublisher', 'sourceUrl',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'officerId', 'incidentId', 'category', 'title', 'date',
+          'docketNumber', 'caseStatus', 'verificationStatus', 'summary',
+          'dvChargeDetail', 'lautenbergFlag', 'sourceId', 'sourceOrigin',
+          'sourceTitle', 'sourcePublisher', 'sourceUrl', 'publishedDate',
+          'isCommunitySubmitted', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == userId
+        && isNonEmptyString(data.officerId, 128)
+        && isNonEmptyString(data.incidentId, 128)
+        && isNonEmptyString(data.category, 64)
+        && isNonEmptyString(data.title, 300)
+        && isNonEmptyString(data.date, 32)
+        && isOptionalString(data, 'docketNumber', 120)
+        && isNonEmptyString(data.caseStatus, 64)
+        && isNonEmptyString(data.verificationStatus, 64)
+        && isNonEmptyString(data.summary, 4000)
+        && isOptionalString(data, 'dvChargeDetail', 1000)
+        && data.lautenbergFlag is bool
+        && isOptionalString(data, 'sourceId', 128)
+        && isNonEmptyString(data.sourceOrigin, 64)
+        && isNonEmptyString(data.sourceTitle, 300)
+        && isNonEmptyString(data.sourcePublisher, 200)
+        && isValidHttpsUrl(data.sourceUrl)
+        && isOptionalString(data, 'publishedDate', 32)
+        && (!('isCommunitySubmitted' in data) || data.isCommunitySubmitted is bool)
+        && isValidServerTs(data.createdAt)
+        && isValidServerTs(data.updatedAt);
+    }
+
+    function isValidAppendedLink(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'incidentId', 'origin', 'title', 'publisher', 'url',
+          'publishedDate', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'incidentId', 'origin', 'title', 'publisher', 'url',
+          'publishedDate', 'isCommunitySubmitted', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == userId
+        && isNonEmptyString(data.incidentId, 128)
+        && isNonEmptyString(data.origin, 64)
+        && isNonEmptyString(data.title, 300)
+        && isNonEmptyString(data.publisher, 200)
+        && isValidHttpsUrl(data.url)
+        && isNonEmptyString(data.publishedDate, 32)
+        && (!('isCommunitySubmitted' in data) || data.isCommunitySubmitted is bool)
+        && isValidServerTs(data.createdAt)
+        && isValidServerTs(data.updatedAt);
+    }
+
+    function isValidIceReport(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'activityType', 'city', 'stateCode', 'latitude', 'longitude',
+          'timestampMillis', 'description', 'verificationTier', 'upvotes', 'disputes',
+          'userVote', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'activityType', 'city', 'stateCode', 'zipCode', 'neighborhood',
+          'latitude', 'longitude', 'timestampMillis', 'description', 'verificationTier',
+          'upvotes', 'disputes', 'userVote', 'sourceOrigin', 'sourceLabel', 'sourceUrl',
+          'isCommunitySubmitted', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == userId
+        && isNonEmptyString(data.activityType, 40)
+        && isNonEmptyString(data.city, 100)
+        && isNonEmptyString(data.stateCode, 16)
+        && isOptionalString(data, 'zipCode', 16)
+        && isOptionalString(data, 'neighborhood', 200)
+        && data.latitude is number && data.latitude >= -90 && data.latitude <= 90
+        && data.longitude is number && data.longitude >= -180 && data.longitude <= 180
+        && data.timestampMillis is int && data.timestampMillis > 0
+        && isNonEmptyString(data.description, 2000)
+        && isNonEmptyString(data.verificationTier, 64)
+        && data.upvotes is int && data.upvotes >= 0 && data.upvotes <= 100000
+        && data.disputes is int && data.disputes >= 0 && data.disputes <= 100000
+        && data.userVote in [-1, 0, 1]
+        && isOptionalString(data, 'sourceOrigin', 64)
+        && isOptionalString(data, 'sourceLabel', 200)
+        && isOptionalHttpsUrl(data, 'sourceUrl')
+        && (!('isCommunitySubmitted' in data) || data.isCommunitySubmitted is bool)
+        && isValidServerTs(data.createdAt)
+        && isValidServerTs(data.updatedAt);
+    }
+
+    function isValidIceVote(data, userId) {
+      return data.keys().hasAll(['ownerId', 'reportId', 'userVote', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'reportId', 'userVote', 'upvotes', 'disputes',
+          'verificationTier', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == userId
+        && isNonEmptyString(data.reportId, 128)
+        && data.userVote in [-1, 0, 1]
+        && (!('upvotes' in data) || (data.upvotes is int && data.upvotes >= 0 && data.upvotes <= 100000))
+        && (!('disputes' in data) || (data.disputes is int && data.disputes >= 0 && data.disputes <= 100000))
+        && isOptionalString(data, 'verificationTier', 64)
+        && isValidServerTs(data.createdAt)
+        && isValidServerTs(data.updatedAt);
+    }
+
+    function isValidIceMisconduct(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'division', 'category', 'title', 'stateCode', 'date',
+          'verificationStatus', 'summary', 'sourceUrl', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'division', 'category', 'title', 'facilityOrLocation',
+          'stateCode', 'docketOrOigNumber', 'date', 'verificationStatus',
+          'summary', 'sourceUrl', 'sourceTitle', 'sourcePublisher',
+          'sourceLinksJson', 'isCommunitySubmitted', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == userId
+        && isNonEmptyString(data.division, 80)
+        && isNonEmptyString(data.category, 100)
+        && isNonEmptyString(data.title, 300)
+        && isOptionalString(data, 'facilityOrLocation', 200)
+        && isNonEmptyString(data.stateCode, 20)
+        && isOptionalString(data, 'docketOrOigNumber', 120)
+        && isNonEmptyString(data.date, 32)
+        && isNonEmptyString(data.verificationStatus, 64)
+        && isNonEmptyString(data.summary, 4000)
+        && isValidHttpsUrl(data.sourceUrl)
+        && isOptionalString(data, 'sourceTitle', 300)
+        && isOptionalString(data, 'sourcePublisher', 200)
+        && isOptionalString(data, 'sourceLinksJson', 12000)
+        && (!('isCommunitySubmitted' in data) || data.isCommunitySubmitted is bool)
+        && isValidServerTs(data.createdAt)
+        && isValidServerTs(data.updatedAt);
+    }
+
+    match /users/{userId}/devices/{deviceId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId) && isValidId(deviceId) && isValidDevice(request.resource.data, userId);
+      allow update: if isOwner(userId) && isValidId(deviceId)
+        && isValidDevice(request.resource.data, userId)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deviceName', 'platform', 'lastSyncedAt']);
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/dossiers/{dossierId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId) && isValidId(dossierId) && isValidDossier(request.resource.data, userId);
+      allow update: if isOwner(userId) && isValidId(dossierId)
+        && isValidDossier(request.resource.data, userId)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/appendedIncidents/{incidentDocId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId) && isValidId(incidentDocId) && isValidAppendedIncident(request.resource.data, userId);
+      allow update: if isOwner(userId) && isValidId(incidentDocId)
+        && isValidAppendedIncident(request.resource.data, userId)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/appendedLinks/{linkDocId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId) && isValidId(linkDocId) && isValidAppendedLink(request.resource.data, userId);
+      allow update: if isOwner(userId) && isValidId(linkDocId)
+        && isValidAppendedLink(request.resource.data, userId)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/iceReports/{reportId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId) && isValidId(reportId) && isValidIceReport(request.resource.data, userId);
+      allow update: if isOwner(userId) && isValidId(reportId)
+        && isValidIceReport(request.resource.data, userId)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/iceVotes/{reportId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId) && isValidId(reportId) && isValidIceVote(request.resource.data, userId);
+      allow update: if isOwner(userId) && isValidId(reportId)
+        && isValidIceVote(request.resource.data, userId)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/iceMisconduct/{recordId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(userId) && isValidId(recordId) && isValidIceMisconduct(request.resource.data, userId);
+      allow update: if isOwner(userId) && isValidId(recordId)
+        && isValidIceMisconduct(request.resource.data, userId)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId);
+    }
+
+    // Default deny for everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

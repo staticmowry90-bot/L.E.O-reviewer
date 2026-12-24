@@ -8,6 +8,10 @@
     <string name="nav_states">50 States</string>
     <string name="nav_ice">ICE Tracker</string>
     <string name="nav_sources">Sources</string>
+    <string name="nav_sync">Link &amp; Sync</string>
+
+    <!-- Companion Web App Firestore Database ID (same Firebase project my-app-491819) -->
+    <string name="web_sync_firestore_database_id" translatable="false">ai-studio-leoreviewer-02accbb9-d91a-4d7e-aa37-87857d1bcf58</string>
 
     <!-- Location -->
     <string name="location_national">All 50 States</string>

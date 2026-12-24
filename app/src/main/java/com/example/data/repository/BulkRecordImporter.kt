@@ -28,6 +28,8 @@ data class BulkRecordRow(
     val caseStatus: CaseStatus,
     val verificationStatus: EvidentiaryStatus,
     val summary: String,
+    val dvChargeDetail: String = "",
+    val lautenbergFlag: Boolean = false,
     val sourceOrigin: SourceOrigin,
     val sourceTitle: String,
     val sourcePublisher: String,
@@ -221,12 +223,19 @@ object BulkRecordImporter {
                 caseStatus = caseStatus,
                 verificationStatus = verificationStatus,
                 summary = summary,
+                dvChargeDetail = firstValue(map, DV_DETAIL_KEYS),
+                lautenbergFlag = parseBooleanFlag(firstValue(map, LAUTENBERG_KEYS)),
                 sourceOrigin = sourceOrigin,
                 sourceTitle = firstValue(map, SOURCE_TITLE_KEYS).ifBlank { title },
                 sourcePublisher = firstValue(map, PUBLISHER_KEYS).ifBlank { "Imported Public Record" },
                 sourceUrl = CivicRepository.normalizeUrl(sourceUrl),
             )
         )
+    }
+
+    private fun parseBooleanFlag(raw: String): Boolean {
+        val norm = raw.trim().lowercase()
+        return norm == "true" || norm == "1" || norm == "yes" || norm == "y"
     }
 
     private fun parseRfc4180Csv(input: String): List<List<String>> {
@@ -345,6 +354,8 @@ object BulkRecordImporter {
     private val STATUS_KEYS = listOf("case_status", "casestatus", "status", "outcome")
     private val VERIFICATION_KEYS = listOf("verification_status", "verificationstatus", "evidentiary_status", "verification_tier")
     private val SUMMARY_KEYS = listOf("summary", "description", "details", "notes")
+    private val DV_DETAIL_KEYS = listOf("dv_charge_detail", "dvchargedetail", "dv_detail", "pfa_detail", "restraining_order")
+    private val LAUTENBERG_KEYS = listOf("lautenberg_flag", "lautenbergflag", "lautenberg", "firearm_prohibition")
     private val ORIGIN_KEYS = listOf("source_origin", "sourceorigin", "origin", "source_type")
     private val SOURCE_TITLE_KEYS = listOf("source_title", "sourcetitle", "citation_title")
     private val PUBLISHER_KEYS = listOf("source_publisher", "sourcepublisher", "publisher", "outlet")

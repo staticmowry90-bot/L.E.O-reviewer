@@ -19,10 +19,12 @@ import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.NoteAdd
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.LibraryBooks
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -67,6 +69,7 @@ import com.example.ui.components.SubmitIceReportBottomSheet
 import com.example.ui.components.SubmitRecordBottomSheet
 import com.example.ui.screens.DirectoryScreen
 import com.example.ui.screens.IceTrackerScreen
+import com.example.ui.screens.LinkSyncScreen
 import com.example.ui.screens.OfficerProfileScreen
 import com.example.ui.screens.SourcesHubScreen
 import com.example.ui.screens.StateDatabaseScreen
@@ -77,6 +80,7 @@ const val ROUTE_DIRECTORY = "directory"
 const val ROUTE_STATES = "states"
 const val ROUTE_ICE = "ice_tracker"
 const val ROUTE_SOURCES = "sources"
+const val ROUTE_SYNC = "link_sync"
 const val ROUTE_OFFICER_DETAIL = "officer/{officerId}"
 
 private data class TopLevelDestination(
@@ -116,6 +120,13 @@ private val TopLevelDestinations = listOf(
         unselectedIcon = Icons.Outlined.LibraryBooks,
         testTag = "nav_tab_sources",
     ),
+    TopLevelDestination(
+        route = ROUTE_SYNC,
+        labelRes = R.string.nav_sync,
+        selectedIcon = Icons.Filled.Sync,
+        unselectedIcon = Icons.Outlined.Sync,
+        testTag = "nav_tab_sync",
+    ),
 )
 
 @Composable
@@ -132,7 +143,10 @@ fun CivicDocketApp(
     val stateOfficers by viewModel.filteredStateOfficers.collectAsStateWithLifecycle()
     val stateNearbyFallback by viewModel.stateNearbyZipFallback.collectAsStateWithLifecycle()
     val iceReports by viewModel.filteredIceReports.collectAsStateWithLifecycle()
+    val iceMisconductRecords by viewModel.filteredIceMisconduct.collectAsStateWithLifecycle()
     val localIceCount by viewModel.localIceReportsCount.collectAsStateWithLifecycle()
+    val syncUiState by viewModel.syncUiState.collectAsStateWithLifecycle()
+    val linkedDevices by viewModel.linkedDevices.collectAsStateWithLifecycle()
 
     val userLocation by viewModel.userLocation.collectAsStateWithLifecycle()
     val locationNotice by viewModel.locationStatusMessage.collectAsStateWithLifecycle()
@@ -142,6 +156,7 @@ fun CivicDocketApp(
     val directoryFilters by viewModel.directoryFilters.collectAsStateWithLifecycle()
     val stateFilters by viewModel.stateDbFilters.collectAsStateWithLifecycle()
     val iceFilters by viewModel.iceFilters.collectAsStateWithLifecycle()
+    val iceMisconductFilters by viewModel.iceMisconductFilters.collectAsStateWithLifecycle()
 
     val cooldownSeconds by viewModel.cooldownSeconds.collectAsStateWithLifecycle()
     val captcha by viewModel.captcha.collectAsStateWithLifecycle()
@@ -168,6 +183,7 @@ fun CivicDocketApp(
     }
 
     LaunchedEffect(Unit) {
+        viewModel.attemptSilentSignIn(context)
         if (!hasRequestedInitialLocation) {
             hasRequestedInitialLocation = true
             requestLocationDetection()
@@ -356,13 +372,23 @@ fun CivicDocketApp(
                         composable(ROUTE_ICE) {
                             IceTrackerScreen(
                                 reports = iceReports,
+                                misconductRecords = iceMisconductRecords,
                                 userLocation = userLocation,
                                 filters = iceFilters,
+                                misconductFilters = iceMisconductFilters,
+                                isCloudSignedIn = syncUiState.isSignedIn,
                                 onSelectType = viewModel::selectIceActivityFilter,
                                 onToggleLocalOnly = viewModel::toggleIceLocalOnly,
                                 onSelectReportOnMap = viewModel::selectIceReportOnMap,
                                 onVoteReport = viewModel::voteOnIceReport,
                                 onOpenSubmitIceReport = { showIceSubmitSheet = true },
+                                onMisconductSearchChange = viewModel::updateIceMisconductSearch,
+                                onSelectMisconductDivision = viewModel::selectIceMisconductDivision,
+                                onSelectMisconductCategory = viewModel::selectIceMisconductCategory,
+                                onSelectMisconductVerification = viewModel::selectIceMisconductVerification,
+                                onSelectMisconductState = viewModel::selectIceMisconductState,
+                                onClearMisconductFilters = viewModel::clearIceMisconductFilters,
+                                onSubmitMisconduct = viewModel::submitIceMisconductRecord,
                                 onShowMessage = viewModel::showMessage,
                             )
                         }
@@ -380,6 +406,22 @@ fun CivicDocketApp(
                                 },
                                 onOpenSubmitIceReport = { showIceSubmitSheet = true },
                                 onRequestLoadSchema = viewModel::loadSchemaPreviewIfNeeded,
+                                onShowMessage = viewModel::showMessage,
+                            )
+                        }
+
+                        composable(ROUTE_SYNC) {
+                            LinkSyncScreen(
+                                syncUiState = syncUiState,
+                                linkedDevices = linkedDevices,
+                                onSignInWithGoogle = { viewModel.signInWithGoogle(context) },
+                                onSignOut = { viewModel.signOut(context) },
+                                onSyncNow = viewModel::syncNow,
+                                onSelectDatabaseTarget = viewModel::selectDatabaseTarget,
+                                onRenameDevice = viewModel::renameLinkedDevice,
+                                onUnlinkDevice = viewModel::unlinkLinkedDevice,
+                                onExportSyncBundle = viewModel::exportSyncBundleJson,
+                                onImportSyncBundle = viewModel::importAndMergeSyncBundle,
                                 onShowMessage = viewModel::showMessage,
                             )
                         }
@@ -446,7 +488,7 @@ fun CivicDocketApp(
                     onError = onError,
                 )
             },
-            onSubmitNewIncident = { officerId, category, title, docket, status, verifStatus, summary, origin, srcTitle, srcPub, srcUrl, answer, onError ->
+            onSubmitNewIncident = { officerId, category, title, docket, status, verifStatus, summary, dvDetail, lautenberg, origin, srcTitle, srcPub, srcUrl, answer, onError ->
                 viewModel.submitNewIncidentForOfficer(
                     officerId = officerId,
                     category = category,
@@ -455,6 +497,8 @@ fun CivicDocketApp(
                     caseStatus = status,
                     verificationStatus = verifStatus,
                     summary = summary,
+                    dvChargeDetail = dvDetail,
+                    lautenbergFlag = lautenberg,
                     sourceOrigin = origin,
                     sourceTitle = srcTitle,
                     sourcePublisher = srcPub,
@@ -464,7 +508,7 @@ fun CivicDocketApp(
                     onError = onError,
                 )
             },
-            onSubmitNewOfficer = { name, badge, dept, city, state, zip, category, title, docket, status, verifStatus, summary, origin, srcTitle, srcPub, srcUrl, answer, onError ->
+            onSubmitNewOfficer = { name, badge, dept, city, state, zip, category, title, docket, status, verifStatus, summary, dvDetail, lautenberg, origin, srcTitle, srcPub, srcUrl, answer, onError ->
                 viewModel.submitNewOfficerDossier(
                     fullName = name,
                     badgeNumber = badge,
@@ -478,6 +522,8 @@ fun CivicDocketApp(
                     caseStatus = status,
                     verificationStatus = verifStatus,
                     summary = summary,
+                    dvChargeDetail = dvDetail,
+                    lautenbergFlag = lautenberg,
                     sourceOrigin = origin,
                     sourceTitle = srcTitle,
                     sourcePublisher = srcPub,

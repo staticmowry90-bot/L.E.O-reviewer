@@ -49,6 +49,8 @@ data class IncidentEntity(
     val caseStatus: String,
     val verificationStatus: String = "",
     val summary: String,
+    val dvChargeDetail: String = "",
+    val lautenbergFlag: Boolean = false,
 )
 
 @Entity(
@@ -99,6 +101,30 @@ data class IceReportEntity(
     val sourceOrigin: String,
     val sourceLabel: String,
     val sourceUrl: String,
+    val isCommunitySubmitted: Boolean,
+)
+
+@Entity(
+    tableName = "ice_misconduct",
+    indices = [
+        Index(value = ["stateCode"]),
+        Index(value = ["division"]),
+        Index(value = ["category"]),
+        Index(value = ["date"]),
+    ],
+)
+data class IceMisconductEntity(
+    @PrimaryKey val id: String,
+    val division: String,
+    val category: String,
+    val title: String,
+    val facilityOrLocation: String,
+    val stateCode: String,
+    val docketOrOigNumber: String,
+    val date: String,
+    val verificationStatus: String,
+    val summary: String,
+    val sourceLinksJson: String,
     val isCommunitySubmitted: Boolean,
 )
 

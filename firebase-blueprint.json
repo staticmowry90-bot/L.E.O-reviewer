@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "LinkedDevice": {
+      "title": "LinkedDevice",
+      "description": "A user-owned mobile or web device linked to the L.E.O reviewer sync ledger.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "platform": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastSyncedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "deviceName", "platform", "createdAt", "lastSyncedAt"]
+    },
+    "SyncedDossier": {
+      "title": "SyncedDossier",
+      "description": "User-submitted or imported law enforcement officer dossier synced across devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "badgeNumber": { "type": "string" },
+        "department": { "type": "string" },
+        "city": { "type": "string" },
+        "stateCode": { "type": "string" },
+        "zipCode": { "type": "string" },
+        "rank": { "type": "string" },
+        "employmentStatus": { "type": "string" },
+        "yearsOfService": { "type": "integer" },
+        "destination": { "type": "string" },
+        "incidentId": { "type": "string" },
+        "category": { "type": "string" },
+        "incidentTitle": { "type": "string" },
+        "date": { "type": "string" },
+        "docketNumber": { "type": "string" },
+        "caseStatus": { "type": "string" },
+        "verificationStatus": { "type": "string" },
+        "summary": { "type": "string" },
+        "dvChargeDetail": { "type": "string" },
+        "lautenbergFlag": { "type": "boolean" },
+        "sourceId": { "type": "string" },
+        "sourceOrigin": { "type": "string" },
+        "sourceTitle": { "type": "string" },
+        "sourcePublisher": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "publishedDate": { "type": "string" },
+        "isCommunitySubmitted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "fullName", "department", "city", "stateCode",
+        "destination", "incidentId", "category", "incidentTitle", "date",
+        "caseStatus", "verificationStatus", "summary", "lautenbergFlag",
+        "sourceOrigin", "sourceTitle", "sourcePublisher", "sourceUrl",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "AppendedIncident": {
+      "title": "AppendedIncident",
+      "description": "Additional incident record appended to an existing officer dossier.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "officerId": { "type": "string" },
+        "incidentId": { "type": "string" },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "docketNumber": { "type": "string" },
+        "caseStatus": { "type": "string" },
+        "verificationStatus": { "type": "string" },
+        "summary": { "type": "string" },
+        "dvChargeDetail": { "type": "string" },
+        "lautenbergFlag": { "type": "boolean" },
+        "sourceId": { "type": "string" },
+        "sourceOrigin": { "type": "string" },
+        "sourceTitle": { "type": "string" },
+        "sourcePublisher": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "publishedDate": { "type": "string" },
+        "isCommunitySubmitted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "officerId", "incidentId", "category", "title", "date",
+        "caseStatus", "verificationStatus", "summary", "lautenbergFlag",
+        "sourceOrigin", "sourceTitle", "sourcePublisher", "sourceUrl",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "AppendedLink": {
+      "title": "AppendedLink",
+      "description": "Additional HTTPS citation link attached to an existing officer incident.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "incidentId": { "type": "string" },
+        "origin": { "type": "string" },
+        "title": { "type": "string" },
+        "publisher": { "type": "string" },
+        "url": { "type": "string" },
+        "publishedDate": { "type": "string" },
+        "isCommunitySubmitted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "incidentId", "origin", "title", "publisher", "url",
+        "publishedDate", "createdAt", "updatedAt"
+      ]
+    },
+    "SyncedIceReport": {
+      "title": "SyncedIceReport",
+      "description": "User-submitted ICE live activity report synced across devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "activityType": { "type": "string" },
+        "city": { "type": "string" },
+        "stateCode": { "type": "string" },
+        "zipCode": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "timestampMillis": { "type": "integer" },
+        "description": { "type": "string" },
+        "verificationTier": { "type": "string" },
+        "upvotes": { "type": "integer" },
+        "disputes": { "type": "integer" },
+        "userVote": { "type": "integer" },
+        "sourceOrigin": { "type": "string" },
+        "sourceLabel": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "isCommunitySubmitted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "activityType", "city", "stateCode", "latitude", "longitude",
+        "timestampMillis", "description", "verificationTier", "upvotes", "disputes",
+        "userVote", "createdAt", "updatedAt"
+      ]
+    },
+    "SyncedIceVote": {
+      "title": "SyncedIceVote",
+      "description": "User corroboration or dispute vote on an ICE activity alert.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "reportId": { "type": "string" },
+        "userVote": { "type": "integer" },
+        "upvotes": { "type": "integer" },
+        "disputes": { "type": "integer" },
+        "verificationTier": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "reportId", "userVote", "createdAt", "updatedAt"]
+    },
+    "SyncedIceMisconduct": {
+      "title": "SyncedIceMisconduct",
+      "description": "ICE misconduct, federal oversight audit, or investigative news dossier.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "division": { "type": "string" },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "facilityOrLocation": { "type": "string" },
+        "stateCode": { "type": "string" },
+        "docketOrOigNumber": { "type": "string" },
+        "date": { "type": "string" },
+        "verificationStatus": { "type": "string" },
+        "summary": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "sourceTitle": { "type": "string" },
+        "sourcePublisher": { "type": "string" },
+        "sourceLinksJson": { "type": "string" },
+        "isCommunitySubmitted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "division", "category", "title", "stateCode",
+        "date", "verificationStatus", "summary", "sourceUrl",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/LinkedDevice" },
+      "description": "User's linked Android and Web devices."
+    },
+    "/users/{userId}/dossiers/{dossierId}": {
+      "schema": { "$ref": "#/entities/SyncedDossier" },
+      "description": "User's synced officer dossiers including DV and Lautenberg flags."
+    },
+    "/users/{userId}/appendedIncidents/{incidentDocId}": {
+      "schema": { "$ref": "#/entities/AppendedIncident" },
+      "description": "User's appended incidents on existing officer dossiers."
+    },
+    "/users/{userId}/appendedLinks/{linkDocId}": {
+      "schema": { "$ref": "#/entities/AppendedLink" },
+      "description": "User's appended HTTPS source links."
+    },
+    "/users/{userId}/iceReports/{reportId}": {
+      "schema": { "$ref": "#/entities/SyncedIceReport" },
+      "description": "User's submitted ICE live activity alerts."
+    },
+    "/users/{userId}/iceVotes/{reportId}": {
+      "schema": { "$ref": "#/entities/SyncedIceVote" },
+      "description": "User's ICE report corroboration and dispute votes."
+    },
+    "/users/{userId}/iceMisconduct/{recordId}": {
+      "schema": { "$ref": "#/entities/SyncedIceMisconduct" },
+      "description": "User's synced ICE misconduct and DHS OIG oversight dossiers."
+    }
+  }
+}

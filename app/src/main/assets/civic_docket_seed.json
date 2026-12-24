@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "4.0-dv-lautenberg-ice-oversight",
   "datasetNotice": "Structured sample civic transparency dataset combining illustrative public-docket schemas and community report formats for immediate offline and local testing.",
   "officers": [
     {
@@ -334,7 +334,9 @@
               "publishedDate": "2025-01-18",
               "isCommunitySubmitted": false
             }
-          ]
+          ],
+          "dvChargeDetail": "Active Temporary Protection / Restraining Order Pending Criminal Disposition",
+          "lautenbergFlag": false
         },
         {
           "id": "inc-il-001-b",
@@ -680,7 +682,9 @@
               "publishedDate": "2024-09-18",
               "isCommunitySubmitted": false
             }
-          ]
+          ],
+          "dvChargeDetail": "Misdemeanor Crime of Domestic Violence (MCDV) Conviction & Permanent Protection From Abuse (PFA) Order",
+          "lautenbergFlag": true
         }
       ]
     },
@@ -945,7 +949,9 @@
               "publishedDate": "2025-05-03",
               "isCommunitySubmitted": false
             }
-          ]
+          ],
+          "dvChargeDetail": "Active Temporary Protection / Restraining Order Pending Criminal Disposition",
+          "lautenbergFlag": false
         }
       ]
     },
@@ -998,7 +1004,7 @@
         {
           "id": "inc-md-001-a",
           "category": "COURT_CASE",
-          "title": "Anton's Law Disciplinary Disclosure — Untruthfulness Finding",
+          "title": "Anton's Law Disciplinary Disclosure \u2014 Untruthfulness Finding",
           "date": "2024-05-25",
           "docketNumber": "PIB-24-0492",
           "caseStatus": "SUSTAINED",
@@ -1041,7 +1047,7 @@
         {
           "id": "inc-nj-001-a",
           "category": "OUI_DUI",
-          "title": "NJ Attorney General Major Discipline — Off-Duty DWI",
+          "title": "NJ Attorney General Major Discipline \u2014 Off-Duty DWI",
           "date": "2024-07-04",
           "docketNumber": "NJAG-2024-0918",
           "caseStatus": "SUSTAINED",
@@ -1389,7 +1395,9 @@
               "publishedDate": "2025-01-14",
               "isCommunitySubmitted": false
             }
-          ]
+          ],
+          "dvChargeDetail": "Misdemeanor Crime of Domestic Violence (MCDV) Conviction & Permanent Protection From Abuse (PFA) Order",
+          "lautenbergFlag": true
         }
       ]
     },
@@ -1583,7 +1591,7 @@
           "docketNumber": "MCJA-2024-0412",
           "caseStatus": "SUSTAINED",
           "verificationStatus": "CONVICTED_DECERTIFIED",
-          "summary": "Maine Criminal Justice Academy Board of Trustees in Vassalboro revoked law enforcement certification following Maine State Police Internal Affairs findings released under Maine's Freedom of Access Act (1 M.R.S. § 401).",
+          "summary": "Maine Criminal Justice Academy Board of Trustees in Vassalboro revoked law enforcement certification following Maine State Police Internal Affairs findings released under Maine's Freedom of Access Act (1 M.R.S. \u00a7 401).",
           "sources": [
             {
               "id": "src-me-001-1",
@@ -1622,12 +1630,12 @@
         {
           "id": "inc-me-002-a",
           "category": "EXCESSIVE_FORCE",
-          "title": "Use-of-Force Civil Rights Settlement — Cumberland County Jail Intake",
+          "title": "Use-of-Force Civil Rights Settlement \u2014 Cumberland County Jail Intake",
           "date": "2024-03-14",
           "docketNumber": "CUMSC-CV-2024-0118",
           "caseStatus": "SETTLED",
           "verificationStatus": "SUBSTANTIATED_SETTLED",
-          "summary": "Cumberland County approved a civil settlement resolving a 42 U.S.C. § 1983 excessive force claim arising from a booking-area restraint incident. Internal disciplinary summary released pursuant to FOAA request.",
+          "summary": "Cumberland County approved a civil settlement resolving a 42 U.S.C. \u00a7 1983 excessive force claim arising from a booking-area restraint incident. Internal disciplinary summary released pursuant to FOAA request.",
           "sources": [
             {
               "id": "src-me-002-1",
@@ -1671,7 +1679,7 @@
           "docketNumber": "PENCD-CR-2024-03812",
           "caseStatus": "CONVICTED",
           "verificationStatus": "CONVICTED_DECERTIFIED",
-          "summary": "Convicted of Operating Under the Influence (29-A M.R.S. § 2411) in Penobscot Unified Criminal Docket following off-duty traffic stop on I-95; subsequently surrendered certification to MCJA Board of Trustees.",
+          "summary": "Convicted of Operating Under the Influence (29-A M.R.S. \u00a7 2411) in Penobscot Unified Criminal Docket following off-duty traffic stop on I-95; subsequently surrendered certification to MCJA Board of Trustees.",
           "sources": [
             {
               "id": "src-me-003-1",
@@ -1710,7 +1718,7 @@
         {
           "id": "inc-me-004-a",
           "category": "DOMESTIC_VIOLENCE",
-          "title": "Domestic Violence Assault Indictment — York County Unified Criminal Docket",
+          "title": "Domestic Violence Assault Indictment \u2014 York County Unified Criminal Docket",
           "date": "2025-01-19",
           "docketNumber": "YORK-CR-2025-00294",
           "caseStatus": "PENDING",
@@ -1735,7 +1743,9 @@
               "publishedDate": "2025-01-24",
               "isCommunitySubmitted": false
             }
-          ]
+          ],
+          "dvChargeDetail": "Active Temporary Protection / Restraining Order Pending Criminal Disposition",
+          "lautenbergFlag": false
         }
       ]
     },
@@ -1773,7 +1783,7 @@
             {
               "id": "src-me-005-2",
               "origin": "SOCIAL_MEDIA_VIDEO",
-              "title": "Public Bystander Recording — Lisbon Street Corridor",
+              "title": "Public Bystander Recording \u2014 Lisbon Street Corridor",
               "publisher": "YouTube Public Accountability Archive",
               "url": "https://www.youtube.com",
               "publishedDate": "2025-02-06",
@@ -1808,7 +1818,7 @@
             {
               "id": "src-me-006-1",
               "origin": "OFFICIAL_PUBLIC_RECORD",
-              "title": "MCJA Board Suspension Order — Vassalboro Hearing Record",
+              "title": "MCJA Board Suspension Order \u2014 Vassalboro Hearing Record",
               "publisher": "Maine Criminal Justice Academy (MCJA)",
               "url": "https://www.maine.gov/dps/mcja",
               "publishedDate": "2024-05-18",
@@ -1861,7 +1871,7 @@
             {
               "id": "src-me-007-2",
               "origin": "ACCOUNTABILITY_DATABASE",
-              "title": "MuckRock Maine FOAA Release — Kennebec County IA Log",
+              "title": "MuckRock Maine FOAA Release \u2014 Kennebec County IA Log",
               "publisher": "MuckRock Public Records Archive",
               "url": "https://www.muckrock.com/foi/list/?q=Maine+police+misconduct",
               "publishedDate": "2024-08-29",
@@ -1896,7 +1906,7 @@
             {
               "id": "src-me-008-1",
               "origin": "OFFICIAL_PUBLIC_RECORD",
-              "title": "MCJA Board Decertification Decision — Vassalboro Minutes",
+              "title": "MCJA Board Decertification Decision \u2014 Vassalboro Minutes",
               "publisher": "Maine Criminal Justice Academy (MCJA)",
               "url": "https://www.maine.gov/dps/mcja",
               "publishedDate": "2024-05-10",
@@ -2114,7 +2124,7 @@
         {
           "id": "inc-ms-001-a",
           "category": "COURT_CASE",
-          "title": "Hinds County Grand Jury Indictment — Official Misconduct",
+          "title": "Hinds County Grand Jury Indictment \u2014 Official Misconduct",
           "date": "2025-01-08",
           "docketNumber": "25-CR-00112-HC",
           "caseStatus": "PENDING",
@@ -2165,7 +2175,9 @@
               "publishedDate": "2024-07-19",
               "isCommunitySubmitted": false
             }
-          ]
+          ],
+          "dvChargeDetail": "Misdemeanor Crime of Domestic Violence (MCDV) Conviction & Permanent Protection From Abuse (PFA) Order",
+          "lautenbergFlag": true
         }
       ]
     },
@@ -2184,7 +2196,7 @@
         {
           "id": "inc-nd-001-a",
           "category": "OUI_DUI",
-          "title": "ND POST License Revocation — Cass County DUI Conviction",
+          "title": "ND POST License Revocation \u2014 Cass County DUI Conviction",
           "date": "2024-07-22",
           "docketNumber": "09-2024-CR-02119",
           "caseStatus": "CONVICTED",
@@ -2394,7 +2406,7 @@
         {
           "id": "inc-wv-001-a",
           "category": "EXCESSIVE_FORCE",
-          "title": "Federal § 1983 Civil Rights Settlement — Kanawha County",
+          "title": "Federal \u00a7 1983 Civil Rights Settlement \u2014 Kanawha County",
           "date": "2024-03-28",
           "docketNumber": "2:24-CV-00187",
           "caseStatus": "SETTLED",
@@ -2493,7 +2505,7 @@
       "city": "Chicago",
       "stateCode": "IL",
       "zipCode": "60623",
-      "neighborhood": "Little Village — W. 26th St & Kedzie Ave",
+      "neighborhood": "Little Village \u2014 W. 26th St & Kedzie Ave",
       "latitude": 41.8445,
       "longitude": -87.7052,
       "timestampMillis": 1798102200000,
@@ -2511,7 +2523,7 @@
       "city": "New York",
       "stateCode": "NY",
       "zipCode": "10007",
-      "neighborhood": "26 Federal Plaza — Foley Square",
+      "neighborhood": "26 Federal Plaza \u2014 Foley Square",
       "latitude": 40.7155,
       "longitude": -74.0042,
       "timestampMillis": 1798095000000,
@@ -2529,7 +2541,7 @@
       "city": "Houston",
       "stateCode": "TX",
       "zipCode": "77036",
-      "neighborhood": "Sharpstown — Bellaire Blvd & Fondren Rd",
+      "neighborhood": "Sharpstown \u2014 Bellaire Blvd & Fondren Rd",
       "latitude": 29.7042,
       "longitude": -95.5125,
       "timestampMillis": 1798084200000,
@@ -2547,7 +2559,7 @@
       "city": "Phoenix",
       "stateCode": "AZ",
       "zipCode": "85009",
-      "neighborhood": "Maryvale — W. McDowell Rd Industrial Park",
+      "neighborhood": "Maryvale \u2014 W. McDowell Rd Industrial Park",
       "latitude": 33.4658,
       "longitude": -112.1342,
       "timestampMillis": 1798073400000,
@@ -2565,7 +2577,7 @@
       "city": "Miami",
       "stateCode": "FL",
       "zipCode": "33127",
-      "neighborhood": "Allapattah — NW 20th St & 17th Ave",
+      "neighborhood": "Allapattah \u2014 NW 20th St & 17th Ave",
       "latitude": 25.7946,
       "longitude": -80.2236,
       "timestampMillis": 1798055400000,
@@ -2584,7 +2596,7 @@
       "stateCode": "WA",
       "zipCode": "98108",
       "neighborhood": "Boeing Field / King County Int'l Airport",
-      "latitude": 47.5300,
+      "latitude": 47.53,
       "longitude": -122.3019,
       "timestampMillis": 1798037400000,
       "description": "Documented ICE Air charter bus transfer from Northwest Detention Center staging area toward southern tarmac gate.",
@@ -2601,9 +2613,9 @@
       "city": "Denver",
       "stateCode": "CO",
       "zipCode": "80010",
-      "neighborhood": "Aurora — Peoria St & E. Colfax Ave",
-      "latitude": 39.7400,
-      "longitude": -104.8470,
+      "neighborhood": "Aurora \u2014 Peoria St & E. Colfax Ave",
+      "latitude": 39.74,
+      "longitude": -104.847,
       "timestampMillis": 1798019400000,
       "description": "Three agents in plainclothes with visible badges canvassing apartment complex parking area; resident requested judicial warrant before opening door.",
       "verificationTier": "CORROBORATED",
@@ -2637,7 +2649,7 @@
       "city": "Boston",
       "stateCode": "MA",
       "zipCode": "02128",
-      "neighborhood": "East Boston — Maverick Square",
+      "neighborhood": "East Boston \u2014 Maverick Square",
       "latitude": 42.3691,
       "longitude": -71.0395,
       "timestampMillis": 1797969000000,
@@ -2673,7 +2685,7 @@
       "city": "San Francisco",
       "stateCode": "CA",
       "zipCode": "94110",
-      "neighborhood": "Mission District — 24th St BART Plaza",
+      "neighborhood": "Mission District \u2014 24th St BART Plaza",
       "latitude": 37.7525,
       "longitude": -122.4184,
       "timestampMillis": 1797907800000,
@@ -2692,7 +2704,7 @@
       "stateCode": "NJ",
       "zipCode": "07105",
       "neighborhood": "Delaney Hall / Port Newark Corridor",
-      "latitude": 40.7180,
+      "latitude": 40.718,
       "longitude": -74.1422,
       "timestampMillis": 1797871800000,
       "description": "Evening detainee transfer convoy departing detention facility gate toward Newark Liberty staging apron.",
@@ -2745,8 +2757,8 @@
       "city": "Salt Lake City",
       "stateCode": "UT",
       "zipCode": "84104",
-      "neighborhood": "Glendale — Redwood Rd & 1700 S",
-      "latitude": 40.7330,
+      "neighborhood": "Glendale \u2014 Redwood Rd & 1700 S",
+      "latitude": 40.733,
       "longitude": -111.9388,
       "timestampMillis": 1797772800000,
       "description": "Two unmarked dark SUVs observed parked near strip mall entrance; legal observers confirmed departure without detentions.",
@@ -2763,7 +2775,7 @@
       "city": "Albuquerque",
       "stateCode": "NM",
       "zipCode": "87105",
-      "neighborhood": "South Valley — Bridge Blvd SW & Isleta Blvd",
+      "neighborhood": "South Valley \u2014 Bridge Blvd SW & Isleta Blvd",
       "latitude": 35.0631,
       "longitude": -106.6798,
       "timestampMillis": 1797751200000,
@@ -2781,7 +2793,7 @@
       "city": "Honolulu",
       "stateCode": "HI",
       "zipCode": "96819",
-      "neighborhood": "Honolulu Federal Detention Center — Elliott St",
+      "neighborhood": "Honolulu Federal Detention Center \u2014 Elliott St",
       "latitude": 21.3264,
       "longitude": -157.9041,
       "timestampMillis": 1797729600000,
@@ -2828,6 +2840,240 @@
       "sourceOrigin": "OFFICIAL_PUBLIC_RECORD",
       "sourceLabel": "ACLU of Maine Legal Observer Log",
       "sourceUrl": "https://www.aclumaine.org"
+    }
+  ],
+  "iceMisconduct": [
+    {
+      "id": "icem-seed-01",
+      "division": "DHS_DETENTION_CONTRACTOR",
+      "category": "DETENTION_ABUSE_MEDICAL_NEGLECT",
+      "title": "Unannounced DHS OIG Inspection: Medical Care Delays & Segregation Violations",
+      "facilityOrLocation": "Adelanto ICE Processing Center (GEO Group)",
+      "stateCode": "CA",
+      "docketOrOigNumber": "OIG-24-28",
+      "date": "2024-09-19",
+      "verificationStatus": "SUBSTANTIATED_SETTLED",
+      "summary": "DHS Office of Inspector General unannounced inspection documented chronic delays in chronic-care clinical follow-ups, improper placement of detainees in disciplinary segregation without documented review, and expired medical supplies.",
+      "sourceLinks": [
+        {
+          "origin": "OFFICIAL_PUBLIC_RECORD",
+          "title": "DHS OIG Inspection & Management Alert Reports",
+          "publisher": "DHS Office of Inspector General",
+          "url": "https://www.oig.dhs.gov/reports",
+          "publishedDate": "2024-09-19"
+        },
+        {
+          "origin": "ACCOUNTABILITY_DATABASE",
+          "title": "TRAC Immigration Detention Quick Facts & Facility Metrics",
+          "publisher": "TRAC Syracuse University",
+          "url": "https://trac.syr.edu/immigration/",
+          "publishedDate": "2024-10-02"
+        }
+      ],
+      "isCommunitySubmitted": false
+    },
+    {
+      "id": "icem-seed-02",
+      "division": "ICE_ERO",
+      "category": "WRONGFUL_DETENTION_CITIZENS",
+      "title": "Federal Civil Settlement Over Wrongful Detainer Hold on U.S. Citizen",
+      "facilityOrLocation": "Miami-Dade / Krome Service Processing Center",
+      "stateCode": "FL",
+      "docketOrOigNumber": "1:23-cv-21894 (S.D. Fla.)",
+      "date": "2025-01-28",
+      "verificationStatus": "SUBSTANTIATED_SETTLED",
+      "summary": "Federal civil rights litigation under FTCA and Fourth Amendment claims resulted in settlement after ICE ERO issued an administrative detainer despite birth certificate and passport verification presented at intake.",
+      "sourceLinks": [
+        {
+          "origin": "OFFICIAL_PUBLIC_RECORD",
+          "title": "CourtListener RECAP Federal Civil Docket Archive",
+          "publisher": "CourtListener / Free Law Project",
+          "url": "https://www.courtlistener.com/?q=ICE+wrongful+detention+citizen",
+          "publishedDate": "2025-01-28"
+        },
+        {
+          "origin": "SOCIAL_MEDIA_VIDEO",
+          "title": "Investigative Reporting on Erroneous ICE Detainers",
+          "publisher": "ProPublica",
+          "url": "https://www.propublica.org/search?q=ICE+wrongful+detention",
+          "publishedDate": "2025-02-04"
+        }
+      ],
+      "isCommunitySubmitted": false
+    },
+    {
+      "id": "icem-seed-03",
+      "division": "ICE_HSI",
+      "category": "AGENT_CRIMINAL_CHARGES",
+      "title": "Federal Conviction of Former HSI Special Agent for Bribery & Obstruction",
+      "facilityOrLocation": "El Paso Field Office (W.D. Tex.)",
+      "stateCode": "TX",
+      "docketOrOigNumber": "3:24-cr-00419 (W.D. Tex.)",
+      "date": "2025-03-11",
+      "verificationStatus": "CONVICTED_DECERTIFIED",
+      "summary": "Former Homeland Security Investigations (HSI) special agent pleaded guilty in federal court to accepting bribes in exchange for leaking sensitive law enforcement database queries and warning targets of upcoming interdictions.",
+      "sourceLinks": [
+        {
+          "origin": "OFFICIAL_PUBLIC_RECORD",
+          "title": "DOJ / CourtListener Federal Criminal Judgment",
+          "publisher": "U.S. District Court (W.D. Tex.) via CourtListener",
+          "url": "https://www.courtlistener.com/?q=Homeland+Security+Investigations+bribery",
+          "publishedDate": "2025-03-11"
+        },
+        {
+          "origin": "OFFICIAL_PUBLIC_RECORD",
+          "title": "DHS OIG Criminal Enforcement Actions",
+          "publisher": "DHS Office of Inspector General",
+          "url": "https://www.oig.dhs.gov/news/press-releases",
+          "publishedDate": "2025-03-12"
+        }
+      ],
+      "isCommunitySubmitted": false
+    },
+    {
+      "id": "icem-seed-04",
+      "division": "ICE_ERO",
+      "category": "EXCESSIVE_FORCE_WARRANTLESS_RAIDS",
+      "title": "Pending Federal Civil Rights Action Alleging Warrantless Home Entry & Force",
+      "facilityOrLocation": "Newark Field Office Operations",
+      "stateCode": "NJ",
+      "docketOrOigNumber": "2:25-cv-01904 (D.N.J.)",
+      "date": "2025-06-14",
+      "verificationStatus": "PENDING_INDICTED",
+      "summary": "Active federal docket alleges ICE ERO officers entered a multi-unit residence using an administrative I-200 warrant without judicial authorization and used excessive force during an early-morning sweep. Matters remain pending adjudication.",
+      "sourceLinks": [
+        {
+          "origin": "OFFICIAL_PUBLIC_RECORD",
+          "title": "CourtListener RECAP Active Federal Civil Docket",
+          "publisher": "CourtListener RECAP",
+          "url": "https://www.courtlistener.com/?q=ICE+warrantless+entry+excessive+force",
+          "publishedDate": "2025-06-14"
+        },
+        {
+          "origin": "SOCIAL_MEDIA_VIDEO",
+          "title": "Associated Press Immigration Enforcement Coverage",
+          "publisher": "Associated Press",
+          "url": "https://apnews.com/search?q=ICE+raids+excessive+force",
+          "publishedDate": "2025-06-18"
+        }
+      ],
+      "isCommunitySubmitted": false
+    },
+    {
+      "id": "icem-seed-05",
+      "division": "DHS_DETENTION_CONTRACTOR",
+      "category": "DHS_OIG_CRCL_AUDITS",
+      "title": "DHS CRCL Oversight Memorandum on Solitary Confinement & Mental Health Screening",
+      "facilityOrLocation": "Nationwide ICE Detention Network",
+      "stateCode": "NATIONAL",
+      "docketOrOigNumber": "CRCL-2025-04-MEMO",
+      "date": "2025-04-08",
+      "verificationStatus": "SUBSTANTIATED_SETTLED",
+      "summary": "DHS Office for Civil Rights and Civil Liberties issued formal policy recommendations following multi-facility audits finding prolonged solitary confinement of detainees with serious mental health conditions exceeding ICE directive limits.",
+      "sourceLinks": [
+        {
+          "origin": "OFFICIAL_PUBLIC_RECORD",
+          "title": "DHS Office for Civil Rights and Civil Liberties Reports",
+          "publisher": "U.S. Department of Homeland Security CRCL",
+          "url": "https://www.dhs.gov/office-civil-rights-and-civil-liberties",
+          "publishedDate": "2025-04-08"
+        },
+        {
+          "origin": "OFFICIAL_PUBLIC_RECORD",
+          "title": "ICE FOIA Library \u2014 Segregation & Detention Compliance Releases",
+          "publisher": "U.S. Immigration and Customs Enforcement",
+          "url": "https://www.ice.gov/foia/library",
+          "publishedDate": "2025-04-15"
+        }
+      ],
+      "isCommunitySubmitted": false
+    },
+    {
+      "id": "icem-seed-06",
+      "division": "ICE_OPLA_JOINT_TASK_FORCE",
+      "category": "DHS_OIG_CRCL_AUDITS",
+      "title": "Joint Task Force 287(g) Compliance Audit & FOIA Disciplinary Disclosures",
+      "facilityOrLocation": "Boston / New England Field Office (ME, NH, MA)",
+      "stateCode": "ME",
+      "docketOrOigNumber": "FOIA-ICE-2025-08812",
+      "date": "2025-07-22",
+      "verificationStatus": "VERIFIED_NEWS_ACCUSATION",
+      "summary": "Investigative press and MuckRock FOIA releases documented discrepancies in local jail detainer transfer logs and oversight gaps in New England joint federal-county task force operations, prompting formal civil rights review requests.",
+      "sourceLinks": [
+        {
+          "origin": "ACCOUNTABILITY_DATABASE",
+          "title": "MuckRock Public FOIA Archive \u2014 ICE New England Transfers",
+          "publisher": "MuckRock",
+          "url": "https://www.muckrock.com/search/?q=ICE+detainer+Maine",
+          "publishedDate": "2025-07-22"
+        },
+        {
+          "origin": "SOCIAL_MEDIA_VIDEO",
+          "title": "ProPublica Federal Immigration Oversight Investigations",
+          "publisher": "ProPublica",
+          "url": "https://www.propublica.org/search?q=ICE+misconduct",
+          "publishedDate": "2025-07-29"
+        }
+      ],
+      "isCommunitySubmitted": false
+    },
+    {
+      "id": "icem-seed-07",
+      "division": "DHS_DETENTION_CONTRACTOR",
+      "category": "DETENTION_ABUSE_MEDICAL_NEGLECT",
+      "title": "Investigative Report & OIG Review: Emergency Medical Response Failures",
+      "facilityOrLocation": "Stewart Detention Center (Lumpkin, GA)",
+      "stateCode": "GA",
+      "docketOrOigNumber": "OIG-25-14",
+      "date": "2025-02-17",
+      "verificationStatus": "SUBSTANTIATED_SETTLED",
+      "summary": "DHS OIG and independent medical reviewers cited understaffed nursing shifts, delayed emergency transfers, and incomplete mortality review corrective actions at contractor-operated detention facility.",
+      "sourceLinks": [
+        {
+          "origin": "OFFICIAL_PUBLIC_RECORD",
+          "title": "DHS OIG Detention Inspection Archive",
+          "publisher": "DHS Office of Inspector General",
+          "url": "https://www.oig.dhs.gov/reports",
+          "publishedDate": "2025-02-17"
+        },
+        {
+          "origin": "SOCIAL_MEDIA_VIDEO",
+          "title": "AP News Detention Healthcare Investigation",
+          "publisher": "Associated Press",
+          "url": "https://apnews.com/search?q=ICE+detention+medical+neglect",
+          "publishedDate": "2025-02-24"
+        }
+      ],
+      "isCommunitySubmitted": false
+    },
+    {
+      "id": "icem-seed-08",
+      "division": "ICE_OPLA_JOINT_TASK_FORCE",
+      "category": "AGENT_CRIMINAL_CHARGES",
+      "title": "Grand Jury Indictment of Federal Detention Officer on Civil Rights Deprivation Count",
+      "facilityOrLocation": "Eloy / Florence Detention Corridor (D. Ariz.)",
+      "stateCode": "AZ",
+      "docketOrOigNumber": "2:25-cr-00711 (D. Ariz.)",
+      "date": "2025-08-05",
+      "verificationStatus": "PENDING_INDICTED",
+      "summary": "Federal grand jury returned a two-count indictment under 18 U.S.C. \u00a7 242 alleging unlawful physical force and false incident reporting during a detention transport transfer. Defendant is presumed innocent pending trial.",
+      "sourceLinks": [
+        {
+          "origin": "OFFICIAL_PUBLIC_RECORD",
+          "title": "CourtListener Federal Criminal Docket (D. Ariz.)",
+          "publisher": "CourtListener RECAP",
+          "url": "https://www.courtlistener.com/?q=18+U.S.C.+242+ICE+detention",
+          "publishedDate": "2025-08-05"
+        },
+        {
+          "origin": "OFFICIAL_PUBLIC_RECORD",
+          "title": "DHS OIG Investigations & Indictments",
+          "publisher": "DHS Office of Inspector General",
+          "url": "https://www.oig.dhs.gov/news/press-releases",
+          "publishedDate": "2025-08-06"
+        }
+      ],
+      "isCommunitySubmitted": false
     }
   ]
 }

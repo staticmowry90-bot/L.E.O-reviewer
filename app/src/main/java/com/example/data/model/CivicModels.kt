@@ -92,6 +92,61 @@ enum class VerificationTier(val label: String) {
     }
 }
 
+enum class IceDivision(val label: String, val shortLabel: String) {
+    ICE_ERO("ICE ERO", "ICE ERO"),
+    ICE_HSI("ICE HSI", "ICE HSI"),
+    DHS_DETENTION_CONTRACTOR("DHS / Detention Contractor", "Detention Contractor"),
+    ICE_OPLA_JOINT_TASK_FORCE("ICE OPLA / Joint Task Force", "OPLA / Task Force");
+
+    companion object {
+        fun fromKey(key: String): IceDivision {
+            val norm = key.trim().uppercase().replace(Regex("[^A-Z0-9]+"), "_")
+            return entries.find { it.name == norm } ?: when {
+                norm.contains("HSI") -> ICE_HSI
+                norm.contains("CONTRACT") || norm.contains("DETENT") -> DHS_DETENTION_CONTRACTOR
+                norm.contains("OPLA") || norm.contains("TASK") -> ICE_OPLA_JOINT_TASK_FORCE
+                else -> ICE_ERO
+            }
+        }
+    }
+}
+
+enum class IceMisconductCategory(val label: String, val shortLabel: String) {
+    DETENTION_ABUSE_MEDICAL_NEGLECT(
+        label = "Detention Abuse & Medical Neglect",
+        shortLabel = "Detention Abuse",
+    ),
+    EXCESSIVE_FORCE_WARRANTLESS_RAIDS(
+        label = "Excessive Force & Warrantless Raids",
+        shortLabel = "Force & Raids",
+    ),
+    WRONGFUL_DETENTION_CITIZENS(
+        label = "Wrongful Detention of U.S. Citizens / Legal Residents",
+        shortLabel = "Wrongful Detention",
+    ),
+    AGENT_CRIMINAL_CHARGES(
+        label = "Agent Criminal Charges / Bribery / Abuse",
+        shortLabel = "Agent Charges",
+    ),
+    DHS_OIG_CRCL_AUDITS(
+        label = "DHS OIG / CRCL Audits & Investigative News",
+        shortLabel = "OIG / CRCL Audits",
+    );
+
+    companion object {
+        fun fromKey(key: String): IceMisconductCategory {
+            val norm = key.trim().uppercase().replace(Regex("[^A-Z0-9]+"), "_")
+            return entries.find { it.name == norm } ?: when {
+                norm.contains("MEDICAL") || norm.contains("DETENTION_ABUSE") -> DETENTION_ABUSE_MEDICAL_NEGLECT
+                norm.contains("FORCE") || norm.contains("RAID") || norm.contains("WARRANT") -> EXCESSIVE_FORCE_WARRANTLESS_RAIDS
+                norm.contains("WRONGFUL") || norm.contains("CITIZEN") -> WRONGFUL_DETENTION_CITIZENS
+                norm.contains("CRIMINAL") || norm.contains("BRIB") || norm.contains("AGENT") -> AGENT_CRIMINAL_CHARGES
+                else -> DHS_OIG_CRCL_AUDITS
+            }
+        }
+    }
+}
+
 enum class EvidentiaryStatus(
     val label: String,
     val badgeSubtitle: String,
@@ -208,6 +263,8 @@ data class IncidentRecord(
     val caseStatus: CaseStatus,
     val verificationStatus: EvidentiaryStatus,
     val summary: String,
+    val dvChargeDetail: String = "",
+    val lautenbergFlag: Boolean = false,
     val sources: List<SourceReference>,
 ) {
     val hasVerifiedOfficialSource: Boolean =
@@ -250,6 +307,17 @@ data class OfficerProfile(
         incidents.minByOrNull { it.verificationStatus.ordinal }?.verificationStatus
 
     val hasVerifiedOfficialRecord: Boolean = verifiedRecordCount > 0
+
+    val hasDomesticViolenceRecord: Boolean = incidents.any {
+        it.category == IncidentCategory.DOMESTIC_VIOLENCE ||
+            it.dvChargeDetail.isNotBlank() ||
+            it.lautenbergFlag
+    }
+
+    val hasLautenbergProhibition: Boolean = incidents.any { it.lautenbergFlag }
+
+    val primaryDvChargeDetail: String =
+        incidents.firstOrNull { it.dvChargeDetail.isNotBlank() }?.dvChargeDetail.orEmpty()
 }
 
 data class IceActivityReport(
@@ -276,6 +344,43 @@ data class IceActivityReport(
         get() = (upvotes - disputes * 2).coerceAtLeast(0)
 }
 
+@JsonClass(generateAdapter = true)
+data class IceMisconductSourceLink(
+    val origin: String = SourceOrigin.OFFICIAL_PUBLIC_RECORD.name,
+    val title: String,
+    val publisher: String,
+    val url: String,
+    val publishedDate: String = "",
+) {
+    val sourceOriginEnum: SourceOrigin
+        get() = SourceOrigin.fromKey(origin)
+}
+
+data class IceMisconductRecord(
+    val id: String,
+    val division: IceDivision,
+    val category: IceMisconductCategory,
+    val title: String,
+    val facilityOrLocation: String,
+    val stateCode: String, // 2-letter code or "NATIONAL"
+    val docketOrOigNumber: String,
+    val date: String,
+    val verificationStatus: EvidentiaryStatus,
+    val summary: String,
+    val sourceLinks: List<IceMisconductSourceLink>,
+    val isCommunitySubmitted: Boolean,
+)
+
+data class LinkedDeviceInfo(
+    val id: String,
+    val ownerId: String,
+    val deviceName: String,
+    val platform: String,
+    val createdAtMillis: Long,
+    val lastSyncedAtMillis: Long,
+    val isCurrentDevice: Boolean = false,
+)
+
 // --- Moshi JSON Seed DTOs ---
 
 @JsonClass(generateAdapter = true)
@@ -284,6 +389,7 @@ data class SeedDatasetDto(
     val datasetNotice: String,
     val officers: List<SeedOfficerDto>,
     val iceReports: List<SeedIceReportDto>,
+    val iceMisconduct: List<SeedIceMisconductDto> = emptyList(),
 )
 
 @JsonClass(generateAdapter = true)
@@ -311,6 +417,8 @@ data class SeedIncidentDto(
     val caseStatus: String,
     val verificationStatus: String? = null,
     val summary: String,
+    val dvChargeDetail: String? = null,
+    val lautenbergFlag: Boolean = false,
     val sources: List<SeedSourceDto>,
 )
 
@@ -343,4 +451,20 @@ data class SeedIceReportDto(
     val sourceOrigin: String,
     val sourceLabel: String,
     val sourceUrl: String,
+)
+
+@JsonClass(generateAdapter = true)
+data class SeedIceMisconductDto(
+    val id: String,
+    val division: String,
+    val category: String,
+    val title: String,
+    val facilityOrLocation: String,
+    val stateCode: String,
+    val docketOrOigNumber: String,
+    val date: String,
+    val verificationStatus: String,
+    val summary: String,
+    val sourceLinks: List<IceMisconductSourceLink>,
+    val isCommunitySubmitted: Boolean = false,
 )

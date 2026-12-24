@@ -33,18 +33,29 @@ import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.ThumbUp
+import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.Policy
+import androidx.compose.material.icons.filled.TravelExplore
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -59,8 +70,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.model.EvidentiaryStatus
 import com.example.data.model.IceActivityReport
 import com.example.data.model.IceActivityType
+import com.example.data.model.IceDivision
+import com.example.data.model.IceMisconductCategory
+import com.example.data.model.IceMisconductRecord
+import com.example.data.model.SourceOrigin
 import com.example.data.model.UserLocation
 import com.example.ui.components.CivicEmptyStateCard
 import com.example.ui.components.IceActivityTypePill
@@ -70,26 +86,56 @@ import com.example.ui.theme.LocalCivicColors
 import com.example.ui.theme.MonoBadgeStyle
 import com.example.ui.theme.MonoDocketStyle
 import com.example.ui.viewmodel.IceFilterState
+import com.example.ui.viewmodel.IceMisconductFilterState
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlin.math.hypot
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun IceTrackerScreen(
     reports: List<IceActivityReport>,
+    misconductRecords: List<IceMisconductRecord>,
     userLocation: UserLocation,
     filters: IceFilterState,
+    misconductFilters: IceMisconductFilterState,
+    isCloudSignedIn: Boolean,
     onSelectType: (IceActivityType?) -> Unit,
     onToggleLocalOnly: (Boolean) -> Unit,
     onSelectReportOnMap: (String?) -> Unit,
     onVoteReport: (reportId: String, direction: Int) -> Unit,
     onOpenSubmitIceReport: () -> Unit,
+    onMisconductSearchChange: (String) -> Unit,
+    onSelectMisconductDivision: (IceDivision?) -> Unit,
+    onSelectMisconductCategory: (IceMisconductCategory?) -> Unit,
+    onSelectMisconductVerification: (EvidentiaryStatus?) -> Unit,
+    onSelectMisconductState: (String?) -> Unit,
+    onClearMisconductFilters: () -> Unit,
+    onSubmitMisconduct: (
+        division: IceDivision,
+        category: IceMisconductCategory,
+        title: String,
+        facilityOrLocation: String,
+        stateCode: String,
+        docketOrOigNumber: String,
+        date: String,
+        verificationStatus: EvidentiaryStatus,
+        summary: String,
+        sourceOrigin: SourceOrigin,
+        sourceTitle: String,
+        sourcePublisher: String,
+        sourceUrl: String,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit,
+    ) -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val civic = LocalCivicColors.current
+    // 0 = Misconduct & News Dossiers, 1 = Live Activity Map & Feed, 2 = DHS OIG & News Lookup
+    var activeSubView by rememberSaveable { mutableIntStateOf(0) }
     val selectedReport = remember(reports, filters.selectedReportId) {
         reports.firstOrNull { it.id == filters.selectedReportId } ?: reports.firstOrNull()
     }
@@ -115,103 +161,169 @@ fun IceTrackerScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "ICE Activity Tracker",
+                                text = "ICE Oversight & Tracker",
                                 style = MaterialTheme.typography.headlineSmall,
                                 color = MaterialTheme.colorScheme.onBackground,
                             )
                             Text(
-                                text = "Timestamped community sightings, checkpoints & legal-aid alerts",
+                                text = "DHS OIG misconduct dossiers, live activity map & federal public records",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        Spacer(Modifier.width(8.dp))
-                        Button(
-                            onClick = onOpenSubmitIceReport,
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = civic.alertInk,
-                                contentColor = Color.White,
-                            ),
-                            modifier = Modifier.testTag("ice_report_button"),
-                        ) {
-                            Icon(Icons.Filled.AddAlert, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text("Report")
+                        if (activeSubView == 1) {
+                            Spacer(Modifier.width(8.dp))
+                            Button(
+                                onClick = onOpenSubmitIceReport,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = civic.alertInk,
+                                    contentColor = Color.White,
+                                ),
+                                modifier = Modifier.testTag("ice_report_button"),
+                            ) {
+                                Icon(Icons.Filled.AddAlert, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text("Report")
+                            }
                         }
                     }
 
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (!userLocation.isNational) {
-                            item {
+                    SingleChoiceSegmentedButtonRow(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("ice_subview_tabs"),
+                    ) {
+                        SegmentedButton(
+                            selected = activeSubView == 0,
+                            onClick = { activeSubView = 0 },
+                            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 3),
+                            icon = { Icon(Icons.Filled.Policy, contentDescription = null, modifier = Modifier.size(15.dp)) },
+                            modifier = Modifier.testTag("ice_tab_misconduct"),
+                        ) {
+                            Text("Dossiers", maxLines = 1)
+                        }
+                        SegmentedButton(
+                            selected = activeSubView == 1,
+                            onClick = { activeSubView = 1 },
+                            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 3),
+                            icon = { Icon(Icons.Filled.Map, contentDescription = null, modifier = Modifier.size(15.dp)) },
+                            modifier = Modifier.testTag("ice_tab_live_map"),
+                        ) {
+                            Text("Live Map", maxLines = 1)
+                        }
+                        SegmentedButton(
+                            selected = activeSubView == 2,
+                            onClick = { activeSubView = 2 },
+                            shape = SegmentedButtonDefaults.itemShape(index = 2, count = 3),
+                            icon = { Icon(Icons.Filled.TravelExplore, contentDescription = null, modifier = Modifier.size(15.dp)) },
+                            modifier = Modifier.testTag("ice_tab_oig_lookup"),
+                        ) {
+                            Text("OIG Lookup", maxLines = 1)
+                        }
+                    }
+                }
+            }
+
+            when (activeSubView) {
+                0 -> {
+                    iceMisconductDossiersItems(
+                        records = misconductRecords,
+                        filters = misconductFilters,
+                        userLocation = userLocation,
+                        isCloudSignedIn = isCloudSignedIn,
+                        onSearchChange = onMisconductSearchChange,
+                        onSelectDivision = onSelectMisconductDivision,
+                        onSelectCategory = onSelectMisconductCategory,
+                        onSelectVerification = onSelectMisconductVerification,
+                        onSelectState = onSelectMisconductState,
+                        onClearFilters = onClearMisconductFilters,
+                        onSubmitMisconduct = onSubmitMisconduct,
+                        onOpenUrl = { url -> openExternalUrl(context, url, onShowMessage) },
+                    )
+                }
+
+                1 -> {
+                    item(key = "ice_live_filters") {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (!userLocation.isNational) {
+                                item {
+                                    FilterChip(
+                                        selected = filters.localOnly,
+                                        onClick = { onToggleLocalOnly(!filters.localOnly) },
+                                        label = {
+                                            Text(if (filters.localOnly) "${userLocation.stateCode} Only" else "All States")
+                                        },
+                                        modifier = Modifier.testTag("ice_filter_local"),
+                                    )
+                                }
+                            }
+                            items(IceActivityType.entries) { type ->
                                 FilterChip(
-                                    selected = filters.localOnly,
-                                    onClick = { onToggleLocalOnly(!filters.localOnly) },
-                                    label = {
-                                        Text(if (filters.localOnly) "${userLocation.stateCode} Only" else "All States")
-                                    },
-                                    modifier = Modifier.testTag("ice_filter_local"),
+                                    selected = filters.selectedType == type,
+                                    onClick = { onSelectType(type) },
+                                    label = { Text(type.shortLabel) },
+                                    modifier = Modifier.testTag("ice_filter_${type.name.lowercase()}"),
                                 )
                             }
                         }
-                        items(IceActivityType.entries) { type ->
-                            FilterChip(
-                                selected = filters.selectedType == type,
-                                onClick = { onSelectType(type) },
-                                label = { Text(type.shortLabel) },
-                                modifier = Modifier.testTag("ice_filter_${type.name.lowercase()}"),
+                    }
+
+                    item(key = "interactive_map") {
+                        IceActivityMapCard(
+                            reports = reports,
+                            selectedReport = selectedReport,
+                            onSelectReport = onSelectReportOnMap,
+                            onUpvoteSelected = { id -> onVoteReport(id, 1) },
+                        )
+                    }
+
+                    item(key = "feed_label") {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = "CHRONOLOGICAL ACTIVITY FEED (${reports.size})",
+                                style = MonoDocketStyle,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                text = "UPVOTE TO CORROBORATE",
+                                style = MonoDocketStyle,
+                                color = civic.docketCobalt,
+                            )
+                        }
+                    }
+
+                    if (reports.isEmpty()) {
+                        item(key = "empty_ice") {
+                            CivicEmptyStateCard(
+                                title = "No ICE activity alerts matching your filter",
+                                body = "Switch to All States or submit an anonymous timestamped report if you have observed verified activity.",
+                                icon = Icons.Filled.AddAlert,
+                                secondaryActionLabel = if (filters.localOnly) "Show National Feed" else null,
+                                onSecondaryAction = if (filters.localOnly) { { onToggleLocalOnly(false) } } else null,
+                                primaryActionLabel = stringResource(R.string.action_report_ice),
+                                onPrimaryAction = onOpenSubmitIceReport,
+                            )
+                        }
+                    } else {
+                        items(reports, key = { it.id }) { report ->
+                            IceActivityFeedCard(
+                                report = report,
+                                isHighlighted = report.id == filters.selectedReportId,
+                                onUpvote = { onVoteReport(report.id, 1) },
+                                onDispute = { onVoteReport(report.id, -1) },
+                                onOpenUrl = { url -> openExternalUrl(context, url, onShowMessage) },
                             )
                         }
                     }
                 }
-            }
 
-            item(key = "interactive_map") {
-                IceActivityMapCard(
-                    reports = reports,
-                    selectedReport = selectedReport,
-                    onSelectReport = onSelectReportOnMap,
-                    onUpvoteSelected = { id -> onVoteReport(id, 1) },
-                )
-            }
-
-            item(key = "feed_label") {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = "CHRONOLOGICAL ACTIVITY FEED (${reports.size})",
-                        style = MonoDocketStyle,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Text(
-                        text = "UPVOTE TO CORROBORATE",
-                        style = MonoDocketStyle,
-                        color = civic.docketCobalt,
-                    )
-                }
-            }
-
-            if (reports.isEmpty()) {
-                item(key = "empty_ice") {
-                    CivicEmptyStateCard(
-                        title = "No ICE activity alerts matching your filter",
-                        body = "Switch to All States or submit an anonymous timestamped report if you have observed verified activity.",
-                        icon = Icons.Filled.AddAlert,
-                        secondaryActionLabel = if (filters.localOnly) "Show National Feed" else null,
-                        onSecondaryAction = if (filters.localOnly) { { onToggleLocalOnly(false) } } else null,
-                        primaryActionLabel = stringResource(R.string.action_report_ice),
-                        onPrimaryAction = onOpenSubmitIceReport,
-                    )
-                }
-            } else {
-                items(reports, key = { it.id }) { report ->
-                    IceActivityFeedCard(
-                        report = report,
-                        isHighlighted = report.id == filters.selectedReportId,
-                        onUpvote = { onVoteReport(report.id, 1) },
-                        onDispute = { onVoteReport(report.id, -1) },
+                2 -> {
+                    iceOigAndNewsLookupItems(
+                        userLocation = userLocation,
                         onOpenUrl = { url -> openExternalUrl(context, url, onShowMessage) },
                     )
                 }

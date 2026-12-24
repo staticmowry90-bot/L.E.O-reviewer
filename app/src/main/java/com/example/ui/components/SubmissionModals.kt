@@ -36,6 +36,7 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -100,6 +101,8 @@ fun SubmitRecordBottomSheet(
         caseStatus: CaseStatus,
         verificationStatus: EvidentiaryStatus,
         summary: String,
+        dvChargeDetail: String,
+        lautenbergFlag: Boolean,
         sourceOrigin: SourceOrigin,
         sourceTitle: String,
         sourcePublisher: String,
@@ -120,6 +123,8 @@ fun SubmitRecordBottomSheet(
         caseStatus: CaseStatus,
         verificationStatus: EvidentiaryStatus,
         summary: String,
+        dvChargeDetail: String,
+        lautenbergFlag: Boolean,
         sourceOrigin: SourceOrigin,
         sourceTitle: String,
         sourcePublisher: String,
@@ -161,6 +166,8 @@ fun SubmitRecordBottomSheet(
     var verificationStatus by remember { mutableStateOf(EvidentiaryStatus.PENDING_INDICTED) }
     var userManuallyPickedVerification by remember { mutableStateOf(false) }
     var summary by remember { mutableStateOf("") }
+    var dvChargeDetail by remember { mutableStateOf("") }
+    var lautenbergFlag by remember { mutableStateOf(false) }
 
     // Source link fields
     var sourceOrigin by remember { mutableStateOf(SourceOrigin.OFFICIAL_PUBLIC_RECORD) }
@@ -392,6 +399,68 @@ fun SubmitRecordBottomSheet(
                         minLines = 3,
                         modifier = Modifier.fillMaxWidth().testTag("submit_summary"),
                     )
+
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(8.dp),
+                        color = if (category == IncidentCategory.DOMESTIC_VIOLENCE || lautenbergFlag) {
+                            civic.alertSurface.copy(alpha = 0.5f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                        },
+                        border = BorderStroke(
+                            1.dp,
+                            if (category == IncidentCategory.DOMESTIC_VIOLENCE || lautenbergFlag) {
+                                civic.alertInk.copy(alpha = 0.4f)
+                            } else {
+                                civic.hairline
+                            },
+                        ),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text(
+                                text = "DOMESTIC VIOLENCE & FIREARM PROHIBITION (OPTIONAL)",
+                                style = MonoDocketStyle,
+                                color = civic.alertInk,
+                            )
+                            OutlinedTextField(
+                                value = dvChargeDetail,
+                                onValueChange = { dvChargeDetail = it },
+                                label = { Text("DV Charge, PFA, or Restraining Order Details") },
+                                singleLine = false,
+                                maxLines = 3,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("submit_dv_charge_detail"),
+                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                                    Text(
+                                        text = "Lautenberg Firearm Prohibition",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                    )
+                                    Text(
+                                        text = "Federal firearm prohibition under 18 U.S.C. § 922(g)(9)",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                Switch(
+                                    checked = lautenbergFlag,
+                                    onCheckedChange = { lautenbergFlag = it },
+                                    modifier = Modifier.testTag("submit_lautenberg_switch"),
+                                )
+                            }
+                        }
+                    }
                 }
 
                 Text("SUPPORTING SOURCE REFERENCE", style = MonoDocketStyle, color = MaterialTheme.colorScheme.primary)
@@ -634,6 +703,8 @@ fun SubmitRecordBottomSheet(
                                 caseStatus,
                                 verificationStatus,
                                 summary,
+                                dvChargeDetail,
+                                lautenbergFlag,
                                 sourceOrigin,
                                 sourceTitle,
                                 sourcePublisher,
@@ -654,6 +725,8 @@ fun SubmitRecordBottomSheet(
                                 caseStatus,
                                 verificationStatus,
                                 summary,
+                                dvChargeDetail,
+                                lautenbergFlag,
                                 sourceOrigin,
                                 sourceTitle,
                                 sourcePublisher,

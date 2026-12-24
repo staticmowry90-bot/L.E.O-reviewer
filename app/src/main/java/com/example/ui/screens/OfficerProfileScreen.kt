@@ -60,8 +60,10 @@ import com.example.data.model.OfficerProfile
 import com.example.data.model.SourceOrigin
 import com.example.ui.components.BadgeNumberPlate
 import com.example.ui.components.CaseStatusBadge
+import com.example.ui.components.DomesticViolenceDetailCallout
 import com.example.ui.components.EmploymentStatusBadge
 import com.example.ui.components.EvidentiaryStatusBadge
+import com.example.ui.components.LautenbergProhibitionBadge
 import com.example.ui.components.SourceLinkCard
 import com.example.ui.components.openExternalUrl
 import com.example.ui.theme.LocalCivicColors
@@ -299,6 +301,13 @@ private fun OfficerHeaderDossierCard(
                 )
             }
 
+            if (officer.hasLautenbergProhibition) {
+                LautenbergProhibitionBadge(
+                    compact = false,
+                    modifier = Modifier.testTag("profile_lautenberg_badge"),
+                )
+            }
+
             HorizontalDivider(thickness = 1.dp, color = civic.hairline)
 
             // 3-tier Provenance Metrics
@@ -485,6 +494,12 @@ private fun IncidentLogCard(
                 text = incident.summary,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
+            )
+
+            DomesticViolenceDetailCallout(
+                dvChargeDetail = incident.dvChargeDetail,
+                lautenbergFlag = incident.lautenbergFlag,
+                modifier = Modifier.testTag("incident_dv_callout_${incident.id}"),
             )
 
             HorizontalDivider(thickness = 1.dp, color = civic.hairline.copy(alpha = 0.7f))

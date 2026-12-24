@@ -216,8 +216,10 @@ fun CivicEmptyStateCard(
 
 private val LIVE_LOOKUP_KEYWORDS = listOf(
     "police excessive force",
+    "officer domestic violence",
     "officer OUI",
     "42 U.S.C. § 1983",
+    "ICE misconduct DHS OIG",
     "police misconduct",
 )
 
@@ -686,6 +688,64 @@ fun EvidentiaryStatusBadge(
                     color = civic.communityInk,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                 )
+            }
+        }
+    }
+}
+
+@Composable
+fun LautenbergProhibitionBadge(
+    compact: Boolean = false,
+    modifier: Modifier = Modifier,
+) {
+    val civic = LocalCivicColors.current
+    StatusPill(
+        text = if (compact) {
+            "18 U.S.C. § 922(g)(9) Firearm Prohibition"
+        } else {
+            "LAUTENBERG AMENDMENT · 18 U.S.C. § 922(g)(9) FIREARM PROHIBITION"
+        },
+        inkColor = civic.alertInk,
+        containerColor = civic.alertSurface,
+        icon = Icons.Filled.Gavel,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun DomesticViolenceDetailCallout(
+    dvChargeDetail: String,
+    lautenbergFlag: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    if (dvChargeDetail.isBlank() && !lautenbergFlag) return
+    val civic = LocalCivicColors.current
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(8.dp),
+        color = civic.alertSurface.copy(alpha = 0.65f),
+        border = BorderStroke(1.dp, civic.alertInk.copy(alpha = 0.35f)),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = "DOMESTIC VIOLENCE & PROTECTIVE ORDER TRACKING",
+                style = MonoDocketStyle,
+                color = civic.alertInk,
+            )
+            if (dvChargeDetail.isNotBlank()) {
+                Text(
+                    text = dvChargeDetail,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+            if (lautenbergFlag) {
+                LautenbergProhibitionBadge(compact = false)
             }
         }
     }

@@ -13,8 +13,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         IncidentEntity::class,
         SourceLinkEntity::class,
         IceReportEntity::class,
+        IceMisconductEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = false,
 )
 abstract class CivicDatabase : RoomDatabase() {
@@ -49,13 +50,55 @@ abstract class CivicDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE incidents ADD COLUMN dvChargeDetail TEXT NOT NULL DEFAULT ''"
+                )
+                db.execSQL(
+                    "ALTER TABLE incidents ADD COLUMN lautenbergFlag INTEGER NOT NULL DEFAULT 0"
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `ice_misconduct` (
+                        `id` TEXT NOT NULL,
+                        `division` TEXT NOT NULL,
+                        `category` TEXT NOT NULL,
+                        `title` TEXT NOT NULL,
+                        `facilityOrLocation` TEXT NOT NULL,
+                        `stateCode` TEXT NOT NULL,
+                        `docketOrOigNumber` TEXT NOT NULL,
+                        `date` TEXT NOT NULL,
+                        `verificationStatus` TEXT NOT NULL,
+                        `summary` TEXT NOT NULL,
+                        `sourceLinksJson` TEXT NOT NULL,
+                        `isCommunitySubmitted` INTEGER NOT NULL,
+                        PRIMARY KEY(`id`)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_ice_misconduct_stateCode` ON `ice_misconduct` (`stateCode`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_ice_misconduct_division` ON `ice_misconduct` (`division`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_ice_misconduct_category` ON `ice_misconduct` (`category`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_ice_misconduct_date` ON `ice_misconduct` (`date`)"
+                )
+            }
+        }
+
         fun getInstance(context: Context): CivicDatabase =
             INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
                     CivicDatabase::class.java,
                     "civic_docket.db",
-                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { INSTANCE = it }
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build().also { INSTANCE = it }
             }
     }
 }

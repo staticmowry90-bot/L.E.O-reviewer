@@ -8,8 +8,13 @@ import com.example.data.local.CivicDatabase
 import com.example.data.location.ProximityTier
 import com.example.data.location.ZipProximity
 import com.example.data.model.EvidentiaryStatus
+import com.example.data.model.IceDivision
+import com.example.data.model.IceMisconductCategory
+import com.example.data.model.SourceOrigin
 import com.example.data.repository.BulkRecordImporter
 import com.example.data.repository.CivicRepository
+import com.example.data.sync.FirebaseSyncRepository
+import com.example.data.sync.QrCodeMatrix
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -140,8 +145,8 @@ class ExampleRobolectricTest {
             .build()
         try {
             val repo = CivicRepository(context, db.civicDao())
-            val importedCount = repo.bulkImportRecords(csvResult.validRows, tagAsCommunityQueue = true)
-            assertEquals(2, importedCount)
+            val imported = repo.bulkImportRecords(csvResult.validRows, tagAsCommunityQueue = true)
+            assertEquals(2, imported.size)
             val officers = repo.officersFlow.first()
             assertEquals(2, officers.size)
             assertTrue(officers.all { it.stateCode == "ME" })
@@ -243,9 +248,13 @@ class ExampleRobolectricTest {
             )
             rawDb.close()
 
-            // Open with Room v3 migrations 1->2->3 and confirm data survives intact
+            // Open with Room v4 migrations 1->2->3->4 and confirm data survives intact
             val migratedDb = Room.databaseBuilder(context, CivicDatabase::class.java, dbName)
-                .addMigrations(CivicDatabase.MIGRATION_1_2, CivicDatabase.MIGRATION_2_3)
+                .addMigrations(
+                    CivicDatabase.MIGRATION_1_2,
+                    CivicDatabase.MIGRATION_2_3,
+                    CivicDatabase.MIGRATION_3_4,
+                )
                 .allowMainThreadQueries()
                 .build()
             try {
@@ -254,6 +263,8 @@ class ExampleRobolectricTest {
                 assertEquals(1, officers.size)
                 assertEquals("Legacy Officer", officers.first().fullName)
                 assertEquals(EvidentiaryStatus.CONVICTED_DECERTIFIED, officers.first().incidents.first().verificationStatus)
+                assertEquals("", officers.first().incidents.first().dvChargeDetail)
+                assertFalse(officers.first().incidents.first().lautenbergFlag)
             } finally {
                 migratedDb.close()
             }
@@ -261,4 +272,109 @@ class ExampleRobolectricTest {
             context.deleteDatabase(dbName)
         }
     }
+
+    @Test
+    fun `seeded domestic violence Lautenberg records and ICE misconduct dossiers persist and round-trip via JSON sync bundle`() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val sourceDb = Room.inMemoryDatabaseBuilder(context, CivicDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
+        val targetDb = Room.inMemoryDatabaseBuilder(context, CivicDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val sourceRepo = CivicRepository(context, sourceDb.civicDao())
+            sourceRepo.ensureSeeded()
+
+            val officers = sourceRepo.officersFlow.first()
+            val dvOfficers = officers.filter { it.hasDomesticViolenceRecord }
+            val lautenbergOfficers = officers.filter { it.hasLautenbergProhibition }
+            assertTrue("Expected seeded domestic violence records", dvOfficers.size >= 5)
+            assertTrue("Expected seeded 18 U.S.C. 922(g)(9) Lautenberg records", lautenbergOfficers.size >= 3)
+            assertTrue(
+                "Expected Maine DV record with charge detail",
+                dvOfficers.any { it.stateCode == "ME" && it.incidents.any { inc -> inc.dvChargeDetail.isNotBlank() } },
+            )
+
+            val seededIceMisconduct = sourceRepo.iceMisconductFlow.first()
+            assertTrue("Expected at least 8 seeded ICE misconduct dossiers", seededIceMisconduct.size >= 8)
+            assertEquals(IceDivision.entries.toSet(), seededIceMisconduct.map { it.division }.toSet())
+            assertEquals(IceMisconductCategory.entries.toSet(), seededIceMisconduct.map { it.category }.toSet())
+            assertEquals(EvidentiaryStatus.entries.toSet(), seededIceMisconduct.map { it.verificationStatus }.toSet())
+
+            // Submit a new ICE misconduct record & a new DV officer dossier with Lautenberg flag
+            sourceRepo.submitIceMisconductRecord(
+                division = IceDivision.ICE_ERO,
+                category = IceMisconductCategory.DETENTION_ABUSE_MEDICAL_NEGLECT,
+                title = "Test OIG Detention Inspection",
+                facilityOrLocation = "Test Facility, TX",
+                stateCode = "TX",
+                docketOrOigNumber = "OIG-25-TEST",
+                date = "2026-01-15",
+                verificationStatus = EvidentiaryStatus.SUBSTANTIATED_SETTLED,
+                summary = "Verified inspection summary for round-trip sync testing.",
+                sourceOrigin = SourceOrigin.OFFICIAL_PUBLIC_RECORD,
+                sourceTitle = "DHS OIG Inspection PDF",
+                sourcePublisher = "DHS Office of Inspector General",
+                sourceUrl = "https://www.oig.dhs.gov/reports/test",
+            )
+            sourceRepo.submitNewOfficerRecord(
+                fullName = "Test DV Officer",
+                badgeNumber = "ME-999",
+                department = "Test Police Department",
+                city = "Portland",
+                stateCode = "ME",
+                zipCode = "04101",
+                category = com.example.data.model.IncidentCategory.DOMESTIC_VIOLENCE,
+                incidentTitle = "DV Assault Conviction",
+                docketNumber = "ME-CR-2026-101",
+                caseStatus = com.example.data.model.CaseStatus.CONVICTED,
+                verificationStatus = EvidentiaryStatus.CONVICTED_DECERTIFIED,
+                summary = "Guilty plea to misdemeanor domestic violence assault.",
+                dvChargeDetail = "Class D Domestic Violence Assault & Final PFA Order",
+                lautenbergFlag = true,
+                sourceOrigin = SourceOrigin.OFFICIAL_PUBLIC_RECORD,
+                sourceTitle = "Maine Superior Court Docket",
+                sourcePublisher = "Maine Judicial Branch",
+                sourceUrl = "https://www.courts.maine.gov/dockets/test",
+            )
+
+            // Export zero-account JSON sync bundle and import-merge into an empty target DB
+            val sourceSync = FirebaseSyncRepository(context, sourceDb.civicDao(), sourceRepo)
+            val bundleJson = sourceSync.exportJsonSyncBundle()
+            assertTrue(bundleJson.contains("leo-reviewer-sync-v1"))
+            assertTrue(bundleJson.contains("Test DV Officer"))
+            assertTrue(bundleJson.contains("Test OIG Detention Inspection"))
+
+            val targetRepo = CivicRepository(context, targetDb.civicDao())
+            val targetSync = FirebaseSyncRepository(context, targetDb.civicDao(), targetRepo)
+            val mergedCount = targetSync.importAndMergeJsonSyncBundle(bundleJson).getOrThrow()
+            assertTrue("Expected at least 2 merged records, got $mergedCount", mergedCount >= 2)
+
+            val mergedOfficers = targetRepo.officersFlow.first()
+            val mergedDv = mergedOfficers.first { it.fullName == "Test DV Officer" }
+            assertTrue(mergedDv.hasLautenbergProhibition)
+            assertTrue(mergedDv.incidents.first().dvChargeDetail.contains("Final PFA"))
+
+            val mergedIce = targetRepo.iceMisconductFlow.first()
+            assertTrue(mergedIce.any { it.title == "Test OIG Detention Inspection" })
+        } finally {
+            sourceDb.close()
+            targetDb.close()
+        }
+    }
+
+    @Test
+    fun `qr code matrix encoder generates valid square pairing matrix with finder patterns`() {
+        val url = "https://leo-reviewer.web.app/sync?project=my-app-491819&db=ai-studio-leoreviewer-02accbb9-d91a-4d7e-aa37-87857d1bcf58&mode=google"
+        val matrix = QrCodeMatrix.encode(url)
+        assertTrue("Expected QR matrix dimension >= 21", matrix.size >= 21)
+        assertTrue("Expected square QR matrix", matrix.all { it.size == matrix.size })
+        // Top-left finder pattern center (3,3) and border (0,0) must be dark
+        assertTrue(matrix[0][0])
+        assertTrue(matrix[3][3])
+        // Separator cell (7,0) must be light
+        assertFalse(matrix[7][0])
+    }
 }
+

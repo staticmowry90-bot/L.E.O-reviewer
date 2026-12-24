@@ -68,6 +68,7 @@ import com.example.ui.components.EmploymentStatusBadge
 import com.example.ui.components.EvidentiaryStatusBadge
 import com.example.ui.components.ExpandedStateRecordsSearchCard
 import com.example.ui.components.IndependentPortalBanner
+import com.example.ui.components.LautenbergProhibitionBadge
 import com.example.ui.components.StatusPill
 import com.example.ui.components.openExternalUrl
 import com.example.ui.theme.LocalCivicColors
@@ -166,6 +167,47 @@ fun DirectoryScreen(
                         modifier = Modifier.testTag("directory_search_input"),
                         clearButtonTag = "directory_search_clear",
                     )
+
+                    val dvFilterActive = filters.selectedCategory == IncidentCategory.DOMESTIC_VIOLENCE
+                    Surface(
+                        onClick = { onSelectCategory(IncidentCategory.DOMESTIC_VIOLENCE) },
+                        shape = RoundedCornerShape(8.dp),
+                        color = if (dvFilterActive) civic.alertSurface else MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(
+                            1.dp,
+                            if (dvFilterActive) civic.alertInk else civic.alertInk.copy(alpha = 0.4f),
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .minimumInteractiveComponentSize()
+                            .testTag("directory_quick_dv_filter_btn"),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Domestic Violence Reports",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = civic.alertInk,
+                                )
+                                Text(
+                                    text = "Filter DV charges, PFAs, restraining orders & 18 U.S.C. § 922(g)(9) Lautenberg flags",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            StatusPill(
+                                text = if (dvFilterActive) "ACTIVE" else "FILTER",
+                                inkColor = if (dvFilterActive) Color.White else civic.alertInk,
+                                containerColor = if (dvFilterActive) civic.alertInk else civic.alertSurface,
+                            )
+                        }
+                    }
 
                     LazyRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -678,6 +720,21 @@ fun OfficerDossierCard(
                     text = "${officer.city}, ${officer.stateCode}$zipSuffix · ${officer.rank}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            if (officer.hasLautenbergProhibition) {
+                LautenbergProhibitionBadge(
+                    compact = true,
+                    modifier = Modifier.testTag("officer_lautenberg_${officer.id}"),
+                )
+            }
+
+            if (officer.primaryDvChargeDetail.isNotBlank()) {
+                Text(
+                    text = "DV / PFA: ${officer.primaryDvChargeDetail}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = civic.alertInk,
                 )
             }
 
